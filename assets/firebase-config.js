@@ -6,10 +6,6 @@
 // You can also configure it live inside control.html -> Admin Setup -> Cloud Sync (Firebase).
 
 window.KBPL_FIREBASE_CONFIG = {
-  databaseURL: "", // Example: "https://kbpl-season-1-default-rtdb.asia-southeast1.firebasedatabase.app"
+  databaseURL: "https://kbpl-auction-s1-default-rtdb.asia-southeast1.firebasedatabase.app",
   room: "kbpl-season-1",
-  // Optional extra Firebase web app keys (not required for Realtime Database URL-only setup):
-  // apiKey: "",
-  // authDomain: "",
-  // projectId: "",
 };
