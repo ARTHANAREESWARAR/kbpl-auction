@@ -163,12 +163,16 @@
       `).join("");
     }
 
-    fetch("/api/info", { cache: "no-store" })
-      .then(r => (r.ok ? r.json() : Promise.reject()))
-      .then(info => renderWifiLinks(info.lanIp || "192.168.1.2", info.port || 8080, true))
-      .catch(() => {
-        document.getElementById("wifiBox").style.display = "none";
-      });
+    if (location.hostname.endsWith("github.io")) {
+      document.getElementById("wifiBox").style.display = "none";
+    } else {
+      fetch("/api/info", { cache: "no-store" })
+        .then(r => (r.ok ? r.json() : Promise.reject()))
+        .then(info => renderWifiLinks(info.lanIp || "192.168.1.2", info.port || 8080, true))
+        .catch(() => {
+          document.getElementById("wifiBox").style.display = "none";
+        });
+    }
   </script>
 </body>
 </html>

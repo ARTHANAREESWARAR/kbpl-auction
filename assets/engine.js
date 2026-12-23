@@ -4,7 +4,11 @@
   const CHANNEL_NAME = "kbpl_auction_live_v1";
   const channel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
   const IS_HTTP = location.protocol === "http:" || location.protocol === "https:";
+  const IS_STATIC_HOST = location.hostname.endsWith("github.io");
   let _syncOnline = false;
+  let _hasPulledServer = false;
+  let _pendingPushes = 0;
+  let _lastServerRaw = "";
   let _clientId = Math.random().toString(36).slice(2);
   let _lastRemoteTs = 0;
 
@@ -74,21 +78,29 @@
   }
 
   function pushToServer(state) {
-    if (!IS_HTTP) return;
+    if (!IS_HTTP || IS_STATIC_HOST) return;
+    const raw = JSON.stringify(state);
+    _lastServerRaw = raw;
+    _pendingPushes++;
     fetch("/api/state", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(state),
+      body: raw,
     })
       .then((r) => {
         if (r.ok) _syncOnline = true;
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => {
+        _pendingPushes = Math.max(0, _pendingPushes - 1);
+      });
   }
 
   function saveState(state, broadcast = true) {
     state.auction.updatedAt = Date.now();
-    _lastRemoteTs = state.auction.updatedAt;
+    if (broadcast) {
+      _lastRemoteTs = state.auction.updatedAt;
+    }
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {
@@ -481,24 +493,30 @@
   }
 
   function pullFromServer(callback) {
-    if (!IS_HTTP) return;
+    if (!IS_HTTP || IS_STATIC_HOST) return;
+    if (_pendingPushes > 0) return;
+    const pushEpoch = _lastRemoteTs;
     fetch("/api/state", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((remote) => {
-        if (!remote || !remote.players || !remote.teams || !remote.auction) {
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((raw) => {
+        if (_pendingPushes > 0 || (_hasPulledServer && pushEpoch !== _lastRemoteTs)) return;
+        if (!raw || raw.trim() === "null") {
           // Server has no state yet — seed it with our local state once!
           pushToServer(loadState());
           return;
         }
+        if (_hasPulledServer && raw === _lastServerRaw) return;
+        const remote = JSON.parse(raw);
+        if (!remote || !remote.players || !remote.teams || !remote.auction) return;
         const norm = normalizeLoadedState(remote);
         const remoteTs = norm.auction.updatedAt || 0;
-        if (_lastRemoteTs === 0 || remoteTs > _lastRemoteTs) {
-          _lastRemoteTs = remoteTs || Date.now();
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(norm));
-          } catch (e) {}
-          callback(norm);
-        }
+        _hasPulledServer = true;
+        _lastServerRaw = raw;
+        _lastRemoteTs = remoteTs || Date.now();
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(norm));
+        } catch (e) {}
+        callback(norm);
       })
       .catch(() => {});
   }
@@ -510,7 +528,7 @@
     window.addEventListener("storage", (e) => {
       if (e.key === STORAGE_KEY) callback(loadState());
     });
-    if (IS_HTTP) {
+    if (IS_HTTP && !IS_STATIC_HOST) {
       // Only enable live server sync when running via server.py (prevents 404 spam on GitHub Pages)
       fetch("/api/info", { cache: "no-store" })
         .then((r) => (r.ok ? r.json() : null))
@@ -524,7 +542,7 @@
               es.onmessage = (evt) => {
                 try {
                   const msg = JSON.parse(evt.data);
-                  if (msg && msg.ts && msg.ts > _lastRemoteTs) {
+                  if (msg && msg.type === "STATE_UPDATE") {
                     pullFromServer(callback);
                   }
                 } catch (e) {}
