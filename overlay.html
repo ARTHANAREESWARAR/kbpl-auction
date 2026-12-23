@@ -213,10 +213,11 @@
     }
     .ov-cam-media.cam-auctioneer { height: 68%; align-self: end; }
     .ov-cam-media.cam-teams { height: 100%; }
-    .ov-cam-iframe {
+    .ov-cam-iframe, .ov-cam-video {
       position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2;
       border: 0; background: transparent !important; pointer-events: auto;
     }
+    .ov-cam-video { object-fit: cover; pointer-events: none; }
     .ov-cam-connecting {
       position: absolute; inset: 0; z-index: 1;
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
@@ -284,6 +285,27 @@
     function mountCam(elId, viewId, muted) {
       const box = document.getElementById(elId);
       if (!box || !viewId) return;
+      const lower = viewId.toLowerCase();
+      if (lower === "webcam" || lower === "local" || lower === "laptop") {
+        box.innerHTML = `<div class="ov-cam-connecting">Starting laptop camera…<span>Click Allow if prompted</span></div><video class="ov-cam-video" autoplay playsinline muted></video>`;
+        const video = box.querySelector("video");
+        const msg = box.querySelector(".ov-cam-connecting");
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          msg.innerHTML = `Camera API unavailable<span>Open on HTTPS or localhost</span>`;
+          return;
+        }
+        navigator.mediaDevices.getUserMedia({
+          video: { width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false
+        }).then((stream) => {
+          video.srcObject = stream;
+          video.play().catch(() => {});
+          if (msg) msg.style.display = "none";
+        }).catch((err) => {
+          msg.innerHTML = `Camera unavailable or busy<span>Close VDO.Ninja tab &amp; allow camera (${(err && err.name) || "error"})</span>`;
+        });
+        return;
+      }
       const src = `https://vdo.ninja/?view=${encodeURIComponent(viewId)}&cleanoutput&cover&transparent&autostart${muted ? "&speakermute&noaudio" : ""}`;
       box.innerHTML = `<div class="ov-cam-connecting">Waiting for camera stream…<span>ID: ${viewId}</span></div><iframe class="ov-cam-iframe" src="${src}" allow="autoplay; fullscreen; picture-in-picture; camera; microphone; display-capture"></iframe>`;
     }
