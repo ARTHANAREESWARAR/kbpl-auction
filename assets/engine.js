@@ -470,11 +470,7 @@
       const squadCount = iconPlayers.length + soldPlayers.length;
       const needed = Math.max(0, minSq - squadCount);
       const isFull = squadCount >= maxSq;
-      const maxAllowedBid = isFull
-        ? 0
-        : needed > 0
-          ? Math.max(0, remaining - (needed - 1) * basePts)
-          : Math.max(0, remaining);
+      const maxAllowedBid = isFull ? 0 : Math.max(0, remaining);
 
       const squadAll = [...iconPlayers, ...soldPlayers];
       const skills = { Batter: 0, Bowler: 0, "All-rounder": 0, Keeper: 0 };
@@ -570,8 +566,8 @@
     if (team.isFull) return { ok: false, reason: `${team.name} squad is FULL.` };
 
     const nextBid = getNextBidAmount(state);
-    if (nextBid > team.maxAllowedBid) {
-      return { ok: false, reason: `Max bid lock: ${team.name} can bid up to ${formatPts(team.maxAllowedBid)}.` };
+    if (nextBid > team.remaining) {
+      return { ok: false, reason: `Insufficient purse: ${team.name} has ${formatPts(team.remaining)} pts left.` };
     }
 
     pushHistory(state);

@@ -455,7 +455,7 @@
 
   <script src="assets/data.js"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js"></script>
+  <script src="assets/engine.js?v=21"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -633,17 +633,17 @@
       const nextBid = KBPL.getNextBidAmount(state);
       document.getElementById("teamGrid").innerHTML = tStats.map((t, idx) => {
         const isLead = state.auction.leadingTeamId === t.id;
-        const canBid = p && auction.phase === "bidding" && !isLead && !t.isFull && nextBid <= t.maxAllowedBid;
+        const canBid = p && auction.phase === "bidding" && !isLead && !t.isFull && nextBid <= t.remaining;
         let reason = "";
         if (t.isFull) reason = "FULL";
         else if (isLead) reason = "LEADING BID";
-        else if (p && auction.phase === "bidding" && nextBid > t.maxAllowedBid) reason = "MAX BID LOCK";
+        else if (p && auction.phase === "bidding" && nextBid > t.remaining) reason = "NO PURSE LEFT";
         return `
           <button class="team-btn ${isLead ? 'leading' : ''}" ${canBid ? '' : 'disabled'} onclick="handleBid('${t.id}')">
             <span class="stripe" style="background:${t.color}"></span>
             <div class="tb-top"><span class="tb-name">${t.name}</span><span class="tb-key">${idx + 1}</span></div>
             <div class="tb-pts">${KBPL.formatPts(t.remaining)} pts</div>
-            <div class="tb-sub">Sq: ${t.squadCount}/${rules.maxSquad} · Max: ${KBPL.formatPts(t.maxAllowedBid)}</div>
+            <div class="tb-sub">Sq: ${t.squadCount}/${rules.maxSquad}</div>
             <div class="purse-bar"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
             <div class="tb-next">${reason || (p && auction.phase === 'bidding' ? `Bid → ${KBPL.formatPts(nextBid)}` : t.code)}</div>
           </button>
