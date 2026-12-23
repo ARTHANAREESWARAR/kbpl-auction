@@ -203,6 +203,21 @@
       justify-content: center; align-items: center; text-align: center; gap: 12px;
     }
 
+    /* Persistent Live Camera Layer (stays mounted so bids NEVER reload video!) */
+    #camLayer { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    #root { position: relative; z-index: 2; }
+    .ov-cam-media {
+      position: relative; width: 100%; height: 100%; min-height: 0;
+      border: 3px solid transparent; border-radius: 22px; overflow: hidden;
+      background: transparent !important;
+    }
+    .ov-cam-media.cam-auctioneer { height: 68%; align-self: end; }
+    .ov-cam-media.cam-teams { height: 100%; }
+    .ov-cam-iframe {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      border: 0; background: transparent !important; pointer-events: none;
+    }
+
     /* Full 1920x1080 Broadcast Stacking inside Tall Player Card */
     @media (min-height: 820px) {
       .ov-profile-body {
@@ -223,6 +238,13 @@
   </style>
 </head>
 <body>
+  <div id="camLayer">
+    <div class="ov-stage-3col">
+      <div class="ov-cam-media cam-auctioneer" id="cam1Media"></div>
+      <div></div>
+      <div class="ov-cam-media cam-teams" id="cam2Media"></div>
+    </div>
+  </div>
   <div id="root"></div>
   <div id="stampLayer"></div>
   <div class="ticker-bar" id="tickerBar">
@@ -235,6 +257,37 @@
   <script src="assets/engine.js"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1;
+
+    // Live VDO.Ninja camera embeds (override via ?cam1=ID&cam2=ID, add &audio=1 to unmute cam1)
+    const _params = new URLSearchParams(location.search);
+    const DEFAULT_CAM1_ID = "gPEpGxn";
+    const DEFAULT_CAM2_ID = "";
+    function extractVdoId(val) {
+      if (!val) return "";
+      const s = val.trim();
+      if (s === "off" || s === "none") return "";
+      const m = s.match(/[?&]view=([^&]+)/i);
+      return m ? decodeURIComponent(m[1]) : s;
+    }
+    const cam1Id = _params.has("cam1") ? extractVdoId(_params.get("cam1")) : DEFAULT_CAM1_ID;
+    const cam2Id = _params.has("cam2") ? extractVdoId(_params.get("cam2")) : DEFAULT_CAM2_ID;
+    const camAudio = _params.get("audio") === "1";
+
+    function mountCam(elId, viewId, muted) {
+      const box = document.getElementById(elId);
+      if (!box || !viewId) return;
+      const src = `https://vdo.ninja/?view=${encodeURIComponent(viewId)}&cleanoutput&cover&transparent${muted ? "&muted" : ""}`;
+      box.innerHTML = `<iframe class="ov-cam-iframe" src="${src}" allow="autoplay; fullscreen; picture-in-picture; camera; microphone" referrerpolicy="no-referrer"></iframe>`;
+    }
+    mountCam("cam1Media", cam1Id, !camAudio);
+    mountCam("cam2Media", cam2Id, true);
+
+    function setCamLayerVisible(visible) {
+      const layer = document.getElementById("camLayer");
+      if (!layer) return;
+      layer.style.visibility = visible ? "visible" : "hidden";
+      layer.style.opacity = visible ? "1" : "0";
+    }
 
     function render(state) {
       const root = document.getElementById("root");
@@ -249,8 +302,12 @@
 
       if (mode === "hide") {
         root.innerHTML = ""; stamp.innerHTML = ""; ticker.style.display = "none";
+        setCamLayerVisible(false);
         return;
       }
+
+      const showLiveCams = !["hide", "teams", "squads", "prize", "sponsors", "topbuys"].includes(mode);
+      setCamLayerVisible(showLiveCams);
 
       const soldCount = state.players.filter(x => x.status === "Sold").length;
       const unsoldCount = state.players.filter(x => x.status === "Unsold").length;
