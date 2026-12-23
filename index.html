@@ -115,7 +115,7 @@
         <li>Open <strong>Auction Control</strong> and <strong>Display Graphics</strong> side-by-side in Chrome — every click updates Display &amp; OBS Overlay <strong>instantly</strong>.</li>
         <li>Click <strong>🎯 Adjust Face Focus</strong> on any player to drag/zoom directly onto their face (auto-saved per player &amp; synced live to all screens!).</li>
         <li><strong>Fast Operator Keys</strong> inside <code>control.html</code>: <code>1</code>–<code>8</code> Team Bid · <code>S</code> SOLD · <code>U</code> UNSOLD · <code>Z</code> UNDO · <code>R</code> Random Player.</li>
-        <li>For OBS Studio, add a <strong>Browser Source</strong> pointing to <code>http://localhost:8080/overlay.html</code> (<code>1920×1080</code>).</li>
+        <li>For OBS Studio, add a <strong>Browser Source</strong> pointing to <code id="obsHintUrl">overlay.html</code> (<code>1920×1080</code>).</li>
         <li><strong>Admin Setup PIN:</strong> <code>kbpl2027</code> (editable inside Admin Setup → Rules).</li>
       </ol>
     </div>
@@ -163,12 +163,17 @@
       `).join("");
     }
 
+    const obsHint = document.getElementById("obsHintUrl");
+    if (obsHint) {
+      obsHint.textContent = new URL("overlay.html", location.href).href;
+    }
+
     if (location.hostname.endsWith("github.io")) {
       document.getElementById("wifiBox").style.display = "none";
     } else {
       fetch("/api/info", { cache: "no-store" })
         .then(r => (r.ok ? r.json() : Promise.reject()))
-        .then(info => renderWifiLinks(info.lanIp || "192.168.1.2", info.port || 8080, true))
+        .then(info => renderWifiLinks(info.lanIp || location.hostname || "localhost", info.port || 8080, true))
         .catch(() => {
           document.getElementById("wifiBox").style.display = "none";
         });
