@@ -144,7 +144,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P001",
       "name": "Sowndhar",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -158,7 +158,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P002",
       "name": "JEEVAVENKATRAMANAN K",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -172,7 +172,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P003",
       "name": "Maniprabhu",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -186,7 +186,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P004",
       "name": "Anbu Aravindh",
-      "skill": "Keeper",
+      "skill": "Batsman, Wicket Keeper",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brother's Cricket Club, Salangapalayam",
       "basePoints": 100,
@@ -200,7 +200,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P005",
       "name": "VISHNU",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Tcc returns",
       "basePoints": 100,
@@ -214,7 +214,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P006",
       "name": "Kavin CS",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Arasu Memorable Cricket Club",
       "basePoints": 100,
@@ -228,7 +228,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P007",
       "name": "Arun.CS",
-      "skill": "Keeper",
+      "skill": "Batsman, Wicket Keeper",
       "alsoWk": false,
       "boxTeam": "Arasu Memorable Cricket Club",
       "basePoints": 100,
@@ -242,7 +242,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P008",
       "name": "Marimuthu",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -256,7 +256,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P009",
       "name": "Jayabharathi",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "GFCC",
       "basePoints": 100,
@@ -270,7 +270,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P010",
       "name": "Kuruvi",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "P.Mettupalayam",
       "basePoints": 100,
@@ -284,7 +284,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P011",
       "name": "Karthik KK",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "GFCC",
       "basePoints": 100,
@@ -298,7 +298,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P012",
       "name": "Gowtham M",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "YECC",
       "basePoints": 100,
@@ -312,8 +312,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P013",
       "name": "Prithivi Raj",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "YECC",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1xmPdQZ7Fgd-uiwJoZQYFynzfgVr5gXYv&sz=w800",
@@ -340,7 +340,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P015",
       "name": "Boomesh",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -354,7 +354,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P016",
       "name": "PRAVEEN D",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Junior vk legends",
       "basePoints": 100,
@@ -382,7 +382,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P018",
       "name": "PAVISH K",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Arasu Memorable Cricket Club",
       "basePoints": 100,
@@ -396,7 +396,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P019",
       "name": "SATHISHKUMAR",
-      "skill": "Keeper",
+      "skill": "Batsman, Wicket Keeper",
       "alsoWk": false,
       "boxTeam": "RAINA BOYS CRICKET CLUB",
       "basePoints": 100,
@@ -410,7 +410,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P020",
       "name": "Kalaiyarasan",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -424,7 +424,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P021",
       "name": "Gowri Sankar",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -438,8 +438,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P022",
       "name": "Gowtham",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Yecc Kavindapadi-pudur",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1GkwCtVq-EYYLlpCvT40tSmAMmpJ1GHLR&sz=w800",
@@ -452,7 +452,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P023",
       "name": "Raj",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "RBCC",
       "basePoints": 100,
@@ -466,7 +466,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P024",
       "name": "NAVEEN",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "GFCC",
       "basePoints": 100,
@@ -480,7 +480,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P025",
       "name": "Thavasi",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -494,7 +494,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P026",
       "name": "Bhuvanes",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -508,8 +508,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P027",
       "name": "KALYAN",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "KAVINDAPADI",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1yh0LHV_7pevUJmG8g4oVCVBfl9rjER2j&sz=w800",
@@ -522,8 +522,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P028",
       "name": "Logu",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1nNdFL9Q0jZQbMnsm_QQV3iHXDGBvUsR_&sz=w800",
@@ -536,7 +536,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P029",
       "name": "Nitheeshkumar",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "GFCC",
       "basePoints": 100,
@@ -550,8 +550,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P030",
       "name": "Sasikumar G",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Gokul Friend Cricket Club",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Gie2FwPGRa7I1lwV_dKc4aXTSFLJjSJ4&sz=w800",
@@ -564,8 +564,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P031",
       "name": "SabariRaj D",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Gokul Friends Cricket Club (GFCC)",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1VUp-jo_AiPxLBeHaqxcYCHwC4m3mxZB5&sz=w800",
@@ -578,8 +578,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P032",
       "name": "VETHA",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1pF_MgweXqWNOB3QGm6_arFRw2obWi1_V&sz=w800",
@@ -592,7 +592,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P033",
       "name": "Karthik",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Kavindapadi",
       "basePoints": 100,
@@ -620,7 +620,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P035",
       "name": "Navaneetha Krishnan",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -634,7 +634,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P036",
       "name": "Aswinth K",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Kavindapadi",
       "basePoints": 100,
@@ -648,7 +648,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P037",
       "name": "Sivasankaran",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "YECC",
       "basePoints": 100,
@@ -662,8 +662,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P038",
       "name": "PRASANTH SHARMA",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Raina Boys",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1t5W2N4By8kZdNVM2yF38-aR14fM9QpwU&sz=w800",
@@ -676,7 +676,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P039",
       "name": "Saravanan",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "PMCC",
       "basePoints": 100,
@@ -704,7 +704,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P041",
       "name": "RAVIKUMAR",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -718,7 +718,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P042",
       "name": "Karthik rajan",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "GFCC",
       "basePoints": 100,
@@ -732,7 +732,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P043",
       "name": "Harish",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu brothers",
       "basePoints": 100,
@@ -760,7 +760,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P045",
       "name": "Manikandan s",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Yecc",
       "basePoints": 100,
@@ -788,7 +788,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P047",
       "name": "Manoj.M",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Siva brothers p.mettuppalayam",
       "basePoints": 100,
@@ -802,7 +802,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P048",
       "name": "M. S. Pasupathi",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -816,7 +816,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P049",
       "name": "Naveen",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "GFCC",
       "basePoints": 100,
@@ -830,8 +830,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P050",
       "name": "Balaji sabari",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Vasu agathiyan brothers",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=19GAiVCfBKrnw-q5JR41fcLSbzA8t0C0q&sz=w800",
@@ -858,7 +858,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P052",
       "name": "Manoj",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "YECC",
       "basePoints": 100,
@@ -872,7 +872,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P053",
       "name": "Gowtham",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -900,7 +900,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P055",
       "name": "S.YOKESH",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "Ajith Memorial",
       "basePoints": 100,
@@ -914,7 +914,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P056",
       "name": "Anandhakrishna N",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "GFCC",
       "basePoints": 100,
@@ -928,7 +928,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P057",
       "name": "Gunasekaran",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Hcc minnavettuvampalayam",
       "basePoints": 100,
@@ -942,8 +942,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P058",
       "name": "Raghu",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Raina Boys",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1qVW9x5tjnUdGuBHTTjR_unIRBLSnZCpR&sz=w800",
@@ -956,7 +956,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P059",
       "name": "BOOPATHI V",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "RainA BoYs",
       "basePoints": 100,
@@ -970,7 +970,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P060",
       "name": "Ragul",
-      "skill": "Keeper",
+      "skill": "Batsman, Wicket Keeper",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -984,7 +984,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P061",
       "name": "Parama",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -998,7 +998,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P062",
       "name": "Shankar Dhurai",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1012,8 +1012,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P063",
       "name": "Pradeep",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Raavanan sports",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1LkxaOKV--lFlfT2Uyt6cncWSajzgy89d&sz=w800",
@@ -1040,7 +1040,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P065",
       "name": "Sathish KR",
-      "skill": "Keeper",
+      "skill": "Batsman, Wicket Keeper",
       "alsoWk": false,
       "boxTeam": "HRCC",
       "basePoints": 100,
@@ -1054,8 +1054,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P066",
       "name": "Kavin A",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Kavindapadi",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1CcbE1e5kceLOjzHtTIDvkUWFS50AG1NM&sz=w800",
@@ -1068,7 +1068,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P067",
       "name": "P.S.Karthi",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1082,7 +1082,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P068",
       "name": "Praveen",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -1138,7 +1138,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P072",
       "name": "Boopathi",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -1152,8 +1152,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P073",
       "name": "Venkatachalapathi",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1VaaQlT58sH5KcMyUN8qutXE9rhLzqFO3&sz=w800",
@@ -1166,7 +1166,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P074",
       "name": "VEERAMANIKANDAN.S",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -1180,8 +1180,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P075",
       "name": "GOWTHAM V",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1xXmhUU3xRuxGjJHUY0_B0YLAcdiWOfPt&sz=w800",
@@ -1194,7 +1194,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P076",
       "name": "Thamarai",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -1208,8 +1208,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P077",
       "name": "MAHILESH V",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1LRrZRQdY37izPMHEB9fD_2VpT8lr0m2h&sz=w800",
@@ -1222,7 +1222,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P078",
       "name": "Sowbaraneesh",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1236,8 +1236,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P079",
       "name": "Gobi S",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Raina boys",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1UGcS48Mr83z5O8RvtgLfHlXZt4zddw6V&sz=w800",
@@ -1250,8 +1250,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P080",
       "name": "Ramesh M",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "PMCC",
       "basePoints": 100,
       "photoUrl": "https://drive.google.com/thumbnail?id=1TOLUp9RjHwXS6XKUjVFIhV6NxbTG-Pjl&sz=w800",
@@ -1264,7 +1264,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P081",
       "name": "Manikandan",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "PMCC",
       "basePoints": 100,
@@ -1278,7 +1278,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P082",
       "name": "BASKAR K",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "SKCC",
       "basePoints": 100,
@@ -1292,7 +1292,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P083",
       "name": "Kamalesh",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1306,7 +1306,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P084",
       "name": "POOMANIKANDAN V",
-      "skill": "Keeper",
+      "skill": "Batsman, Wicket Keeper",
       "alsoWk": false,
       "boxTeam": "PMCC",
       "basePoints": 100,
@@ -1334,7 +1334,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P086",
       "name": "Mohan",
-      "skill": "Keeper",
+      "skill": "Batsman, Wicket Keeper",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1348,7 +1348,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P087",
       "name": "Dineshkumar",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -1362,7 +1362,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P088",
       "name": "Mahendiran sadhasivam",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -1376,7 +1376,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P089",
       "name": "Sakthi",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1404,8 +1404,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P091",
       "name": "Mathi",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
       "photoUrl": "",
@@ -1418,7 +1418,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P092",
       "name": "Mari",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1432,7 +1432,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P093",
       "name": "Krishnaraj",
-      "skill": "Batter",
+      "skill": "Batsman",
       "alsoWk": false,
       "boxTeam": "Vasu Agathiyan Brothers",
       "basePoints": 100,
@@ -1446,7 +1446,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P094",
       "name": "Satheshkumar M",
-      "skill": "All-rounder",
+      "skill": "Batsman, Bowler",
       "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
@@ -1460,8 +1460,8 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "P095",
       "name": "KAJA",
-      "skill": "All-rounder",
-      "alsoWk": true,
+      "skill": "Batsman, Bowler, Wicket Keeper",
+      "alsoWk": false,
       "boxTeam": "DFCC",
       "basePoints": 100,
       "photoUrl": "",

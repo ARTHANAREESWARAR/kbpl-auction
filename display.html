@@ -290,10 +290,10 @@
                   <div class="purse-bar" style="margin:8px 0"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
                   <div class="tc-meta">Squad: <strong>${t.squadCount}/${state.rules.maxSquad}</strong> · Max Bid: <strong>${KBPL.formatPts(t.maxAllowedBid)}</strong></div>
                   <div class="skill-pills">
-                    <span class="sk-pill">🏏 ${t.skills.Batter}</span>
-                    <span class="sk-pill">🎯 ${t.skills.Bowler}</span>
-                    <span class="sk-pill">⚡ ${t.skills["All-rounder"]}</span>
-                    <span class="sk-pill">🧤 ${t.skills.Keeper}</span>
+                    <span class="sk-pill" title="Batsman">🏏 ${t.skills.Batter}</span>
+                    <span class="sk-pill" title="Bowler">🎯 ${t.skills.Bowler}</span>
+                    <span class="sk-pill" title="Batsman, Bowler">⚡ ${t.skills["All-rounder"]}</span>
+                    <span class="sk-pill" title="Wicket Keeper">🧤 ${t.skills.Keeper}</span>
                   </div>
                   ${t.iconPlayers.length ? `<div class="tc-icon">⭐ ICON: ${t.iconPlayers[0].name}</div>` : ''}
                 </div>

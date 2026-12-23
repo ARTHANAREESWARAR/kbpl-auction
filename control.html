@@ -875,7 +875,7 @@
         <tr>
           <td>${p.id}</td>
           <td><input id="pn_${i}" value="${p.name}" style="width:155px" /></td>
-          <td><select id="ps_${i}">${["Batter","Bowler","All-rounder","Keeper","TBD"].map(s => `<option ${p.skill===s?'selected':''}>${s}</option>`).join("")}</select></td>
+          <td><select id="ps_${i}">${["Batsman","Bowler","Batsman, Bowler","Batsman, Wicket Keeper","Batsman, Bowler, Wicket Keeper","TBD"].map(s => `<option ${p.skill===s?'selected':''}>${s}</option>`).join("")}${!["Batsman","Bowler","Batsman, Bowler","Batsman, Wicket Keeper","Batsman, Bowler, Wicket Keeper","TBD"].includes(p.skill) ? `<option selected>${p.skill}</option>` : ""}</select></td>
           <td><input id="pb_${i}" value="${p.boxTeam || ''}" style="width:130px" /></td>
           <td><input id="pbase_${i}" type="number" value="${p.basePoints || 100}" style="width:65px" /></td>
           <td><input id="pset_${i}" value="${p.set || ''}" list="setOptions" placeholder="Set 1..." style="width:100px" /></td>
@@ -938,7 +938,7 @@
     function addBlankPlayer() {
       const n = state.players.length + 1;
       state.players.push({
-        id: `P${String(n).padStart(3, "0")}`, name: `New Player ${n}`, skill: "All-rounder", alsoWk: false,
+        id: `P${String(n).padStart(3, "0")}`, name: `New Player ${n}`, skill: "Batsman", alsoWk: false,
         boxTeam: "", basePoints: state.rules.basePoints, photoUrl: "", photoRaw: "",
         crop: { ...KBPL.DEFAULT_CROP }, set: "", status: "Available", teamId: "", soldPoints: 0,
       });

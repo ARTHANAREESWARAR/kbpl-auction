@@ -659,7 +659,7 @@
                     </div>
                     <div class="ov-cstat ${newPlayer ? 'anim-pop-3' : ''}">
                       <div class="ov-cstat-lbl">Role</div>
-                      <div class="ov-cstat-val" style="font-size:clamp(12px,1.55vh,16px);color:var(--white)">${p.skill || 'TBD'}${p.alsoWk ? '/WK' : ''}</div>
+                      <div class="ov-cstat-val" style="font-size:clamp(9.5px,1.2vh,13px);color:var(--white);white-space:normal;line-height:1.18">${p.skill || 'TBD'}${p.alsoWk && !String(p.skill || '').toLowerCase().includes('keeper') ? ', Wicket Keeper' : ''}</div>
                     </div>
                     <div class="ov-cstat ${newPlayer ? 'anim-pop-4' : ''}">
                       <div class="ov-cstat-lbl">Status</div>

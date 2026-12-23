@@ -441,10 +441,14 @@
   }
 
   function skillIcon(skill) {
-    if (skill === "Batter") return "🏏";
-    if (skill === "Bowler") return "🎯";
-    if (skill === "All-rounder") return "⚡";
-    if (skill === "Keeper") return "🧤";
+    const s = String(skill || "").toLowerCase();
+    const hasBat = s.includes("batsman") || s.includes("batter");
+    const hasBowl = s.includes("bowler");
+    const hasWk = s.includes("wicket keeper") || s.includes("keeper") || s.includes("wk");
+    if (hasBat && hasBowl) return "⚡";
+    if (hasWk && !hasBowl) return "🧤";
+    if (hasBowl) return "🎯";
+    if (hasBat) return "🏏";
     return "👤";
   }
 
@@ -475,7 +479,14 @@
       const squadAll = [...iconPlayers, ...soldPlayers];
       const skills = { Batter: 0, Bowler: 0, "All-rounder": 0, Keeper: 0 };
       squadAll.forEach((p) => {
-        if (skills[p.skill] !== undefined) skills[p.skill]++;
+        const s = String(p.skill || "").toLowerCase();
+        const hasBat = s.includes("batsman") || s.includes("batter");
+        const hasBowl = s.includes("bowler");
+        const hasWk = s.includes("wicket keeper") || s.includes("keeper") || p.alsoWk;
+        if (hasBat && hasBowl) skills["All-rounder"]++;
+        else if (hasBowl) skills.Bowler++;
+        else if (hasBat) skills.Batter++;
+        if (hasWk) skills.Keeper++;
       });
 
       return {
