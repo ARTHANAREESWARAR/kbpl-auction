@@ -1,7 +1,9 @@
-// KBPL Live Auction Engine v2 (Face-focus crop, bid trail, live sync, Web Audio SFX)
+// KBPL Live Auction Engine v3 (Firebase Cloud Sync, LAN SSE Sync, Face-focus crop, Web Audio SFX)
 (function () {
   const STORAGE_KEY = "kbpl_auction_state_v1";
+  const FB_STORAGE_KEY = "kbpl_firebase_config_v1";
   const CHANNEL_NAME = "kbpl_auction_live_v1";
+  const FB_SDK_VERSION = "10.14.1";
   const channel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
   const IS_HTTP = location.protocol === "http:" || location.protocol === "https:";
   const IS_STATIC_HOST = location.hostname.endsWith("github.io");
@@ -11,6 +13,19 @@
   let _lastServerRaw = "";
   let _clientId = Math.random().toString(36).slice(2);
   let _lastRemoteTs = 0;
+
+  // Firebase Realtime Database state
+  let _fbDb = null;
+  let _fbRef = null;
+  let _fbEnabled = false;
+  let _fbConnected = false;
+  let _fbInitStarted = false;
+  let _fbLastWrittenSeq = "";
+  let _fbPendingWrites = 0;
+  let _fbRoom = "kbpl-season-1";
+  let _fbUrl = "";
+  let _fbError = "";
+  let _syncListeners = [];
 
   const DEFAULT_CROP = { zoom: 1.22, x: 50, y: 18 };
 
@@ -77,6 +92,260 @@
     }
   }
 
+  function getSyncStatus() {
+    if (_fbConnected) return { mode: "firebase", label: `☁️ Cloud Live (${_fbRoom})`, room: _fbRoom, databaseURL: _fbUrl, error: "" };
+    if (_fbEnabled && _fbError) return { mode: "firebase-error", label: "⚠️ Cloud Sync Error", room: _fbRoom, databaseURL: _fbUrl, error: _fbError };
+    if (_fbEnabled) return { mode: "connecting", label: "☁️ Connecting…", room: _fbRoom, databaseURL: _fbUrl, error: "" };
+    if (_syncOnline) return { mode: "lan", label: "📶 Wi-Fi Live", room: "", databaseURL: "", error: "" };
+    return { mode: "local", label: "💻 Local Only", room: "", databaseURL: "", error: "" };
+  }
+
+  function emitSyncStatus() {
+    const st = getSyncStatus();
+    _syncListeners.forEach((fn) => {
+      try {
+        fn(st);
+      } catch (e) {}
+    });
+  }
+
+  function onSyncStatus(fn) {
+    if (typeof fn !== "function") return;
+    _syncListeners.push(fn);
+    try {
+      fn(getSyncStatus());
+    } catch (e) {}
+  }
+
+  function isValidFirebaseUrl(url) {
+    if (!url || typeof url !== "string") return false;
+    try {
+      const u = new URL(url.trim());
+      if (u.protocol !== "https:") return false;
+      return u.hostname.endsWith(".firebaseio.com") || u.hostname.endsWith(".firebasedatabase.app");
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function sanitizeRoom(room) {
+    const r = String(room || "kbpl-season-1").trim().toLowerCase().replace(/[^a-z0-9_-]+/g, "-").replace(/^-+|-+$/g, "");
+    return r || "kbpl-season-1";
+  }
+
+  function cleanDatabaseUrl(url) {
+    try {
+      const u = new URL(String(url || "").trim());
+      return `${u.protocol}//${u.host}`;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  function getFirebaseConfig() {
+    // 1. Check shareable URL params (?fb=<databaseURL>&room=<room>)
+    try {
+      const params = new URLSearchParams(location.search);
+      const urlParam = params.get("fb");
+      if (urlParam && isValidFirebaseUrl(urlParam)) {
+        const cfg = {
+          databaseURL: cleanDatabaseUrl(urlParam),
+          room: sanitizeRoom(params.get("room") || "kbpl-season-1"),
+        };
+        try {
+          localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(cfg));
+        } catch (e) {}
+        return cfg;
+      }
+    } catch (e) {}
+
+    // 2. Check localStorage override (set in Admin Setup -> Cloud Sync)
+    try {
+      const saved = JSON.parse(localStorage.getItem(FB_STORAGE_KEY) || "null");
+      if (saved && isValidFirebaseUrl(saved.databaseURL)) {
+        return {
+          ...saved,
+          databaseURL: cleanDatabaseUrl(saved.databaseURL),
+          room: sanitizeRoom(saved.room),
+        };
+      }
+    } catch (e) {}
+
+    // 3. Check repo default (assets/firebase-config.js)
+    const def = window.KBPL_FIREBASE_CONFIG;
+    if (def && isValidFirebaseUrl(def.databaseURL)) {
+      return {
+        ...def,
+        databaseURL: cleanDatabaseUrl(def.databaseURL),
+        room: sanitizeRoom(def.room),
+      };
+    }
+
+    return { databaseURL: "", room: "kbpl-season-1" };
+  }
+
+  function setFirebaseConfig(cfg) {
+    if (!cfg || !isValidFirebaseUrl(cfg.databaseURL)) {
+      return { ok: false, reason: "Enter a valid Firebase Realtime Database HTTPS URL (ending in .firebaseio.com or .firebasedatabase.app)." };
+    }
+    const clean = {
+      ...cfg,
+      databaseURL: cleanDatabaseUrl(cfg.databaseURL),
+      room: sanitizeRoom(cfg.room),
+    };
+    try {
+      localStorage.setItem(FB_STORAGE_KEY, JSON.stringify(clean));
+    } catch (e) {}
+    return { ok: true, config: clean };
+  }
+
+  function clearFirebaseConfig() {
+    try {
+      localStorage.removeItem(FB_STORAGE_KEY);
+    } catch (e) {}
+    _fbEnabled = false;
+    _fbConnected = false;
+    _fbError = "";
+    emitSyncStatus();
+  }
+
+  function buildCloudPayload(state) {
+    // Strip heavy undo history (saves ~90% free-tier bandwidth!) and keep last 25 log lines
+    const shallowAuction = { ...state.auction };
+    const ts = shallowAuction.updatedAt || Date.now();
+    return {
+      event: state.event,
+      rules: state.rules,
+      teams: state.teams,
+      sets: state.sets || [],
+      prizePool: state.prizePool || [],
+      sponsors: state.sponsors || [],
+      players: state.players || [],
+      auction: shallowAuction,
+      log: (state.log || []).slice(0, 25),
+      _meta: {
+        updatedAt: ts,
+        from: _clientId,
+      },
+    };
+  }
+
+  function pushToFirebase(state) {
+    if (!_fbRef || !_fbEnabled) return;
+    const payload = buildCloudPayload(state);
+    const sig = `${payload._meta.updatedAt}:${_clientId}`;
+    _fbLastWrittenSeq = sig;
+    _fbPendingWrites++;
+    _fbRef
+      .set(payload)
+      .then(() => {
+        _fbError = "";
+        _fbConnected = true;
+        emitSyncStatus();
+      })
+      .catch((err) => {
+        _fbError = (err && err.message) || "Write failed (check Firebase Realtime Database Rules)";
+        emitSyncStatus();
+      })
+      .finally(() => {
+        _fbPendingWrites = Math.max(0, _fbPendingWrites - 1);
+      });
+  }
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) {
+        resolve();
+        return;
+      }
+      const s = document.createElement("script");
+      s.src = src;
+      s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => reject(new Error(`Failed to load ${src}`));
+      document.head.appendChild(s);
+    });
+  }
+
+  function initFirebaseSync(callback) {
+    const cfg = getFirebaseConfig();
+    if (!cfg || !cfg.databaseURL || _fbInitStarted) return;
+    _fbInitStarted = true;
+    _fbEnabled = true;
+    _fbUrl = cfg.databaseURL;
+    _fbRoom = cfg.room;
+    emitSyncStatus();
+
+    const base = `https://www.gstatic.com/firebasejs/${FB_SDK_VERSION}`;
+    loadScriptOnce(`${base}/firebase-app-compat.js`)
+      .then(() => loadScriptOnce(`${base}/firebase-database-compat.js`))
+      .then(() => {
+        if (!window.firebase) throw new Error("Firebase SDK unavailable");
+        const appCfg = {
+          databaseURL: cfg.databaseURL,
+        };
+        if (cfg.apiKey) appCfg.apiKey = cfg.apiKey;
+        if (cfg.authDomain) appCfg.authDomain = cfg.authDomain;
+        if (cfg.projectId) appCfg.projectId = cfg.projectId;
+        const app = window.firebase.apps && window.firebase.apps.length
+          ? window.firebase.app()
+          : window.firebase.initializeApp(appCfg);
+        _fbDb = window.firebase.database(app);
+        _fbRef = _fbDb.ref(`kbpl/${_fbRoom}/state`);
+
+        // Connection status indicator
+        _fbDb.ref(".info/connected").on("value", (snap) => {
+          _fbConnected = !!snap.val();
+          if (_fbConnected) _fbError = "";
+          emitSyncStatus();
+        });
+
+        _fbRef.on(
+          "value",
+          (snap) => {
+            const remote = snap.val();
+            if (!remote || !remote.players || !remote.teams || !remote.auction) {
+              // Room is empty in Firebase — only seed if this device actually has auction state
+              const local = loadState();
+              if (local.auction.activePlayerId || (local.log && local.log.length > 0) || local.players.some((p) => p.status !== "Available")) {
+                pushToFirebase(local);
+              }
+              return;
+            }
+            const meta = remote._meta || {};
+            const sig = `${meta.updatedAt || 0}:${meta.from || ""}`;
+            if (_fbPendingWrites > 0 || (meta.from === _clientId && sig === _fbLastWrittenSeq)) {
+              return;
+            }
+            // Preserve local undo history on this device so operator Undo still works!
+            const localExisting = loadState();
+            const merged = normalizeLoadedState({
+              ...remote,
+              history: Array.isArray(localExisting.history) ? localExisting.history : [],
+              log: Array.isArray(remote.log) ? remote.log : [],
+            });
+            delete merged._meta;
+            _lastRemoteTs = (merged.auction && merged.auction.updatedAt) || Date.now();
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+            } catch (e) {}
+            _fbConnected = true;
+            _fbError = "";
+            emitSyncStatus();
+            callback(merged);
+          },
+          (err) => {
+            _fbError = (err && err.message) || "Permission denied (check Firebase rules)";
+            emitSyncStatus();
+          }
+        );
+      })
+      .catch((err) => {
+        _fbError = (err && err.message) || "Could not connect to Firebase";
+        emitSyncStatus();
+      });
+  }
+
   function pushToServer(state) {
     if (!IS_HTTP || IS_STATIC_HOST) return;
     const raw = JSON.stringify(state);
@@ -88,7 +357,10 @@
       body: raw,
     })
       .then((r) => {
-        if (r.ok) _syncOnline = true;
+        if (r.ok) {
+          _syncOnline = true;
+          emitSyncStatus();
+        }
       })
       .catch(() => {})
       .finally(() => {
@@ -112,6 +384,7 @@
           channel.postMessage({ type: "STATE_UPDATE", ts: state.auction.updatedAt, from: _clientId });
         } catch (e) {}
       }
+      if (_fbEnabled && _fbRef) pushToFirebase(state);
       if (_syncOnline) pushToServer(state);
     }
   }
@@ -528,6 +801,9 @@
     window.addEventListener("storage", (e) => {
       if (e.key === STORAGE_KEY) callback(loadState());
     });
+    // 1. Free Firebase Realtime Database cloud sync (works across Phone, TV, OBS, GitHub Pages!)
+    initFirebaseSync(callback);
+    // 2. Local Wi-Fi server.py sync (works offline on same Wi-Fi network)
     if (IS_HTTP && !IS_STATIC_HOST) {
       // Only enable live server sync when running via server.py (prevents 404 spam on GitHub Pages)
       fetch("/api/info", { cache: "no-store" })
@@ -535,26 +811,30 @@
         .then((info) => {
           if (!info || !info.sync) return;
           _syncOnline = true;
-          pullFromServer(callback);
+          emitSyncStatus();
+          if (!_fbEnabled) pullFromServer(callback);
           if ("EventSource" in window) {
             try {
               const es = new EventSource("/api/events");
               es.onmessage = (evt) => {
                 try {
                   const msg = JSON.parse(evt.data);
-                  if (msg && msg.type === "STATE_UPDATE") {
+                  if (msg && msg.type === "STATE_UPDATE" && !_fbEnabled) {
                     pullFromServer(callback);
                   }
                 } catch (e) {}
               };
               es.onopen = () => {
                 _syncOnline = true;
-                pullFromServer(callback);
+                emitSyncStatus();
+                if (!_fbEnabled) pullFromServer(callback);
               };
             } catch (e) {}
           }
           // Safety fallback poll every 2.5s for Smart TV browsers that sleep EventSource
-          setInterval(() => pullFromServer(callback), 2500);
+          setInterval(() => {
+            if (!_fbEnabled) pullFromServer(callback);
+          }, 2500);
         })
         .catch(() => {});
     }
@@ -587,6 +867,16 @@
     parseCSV,
     exportSquadsCSV,
     subscribe,
+    getSyncStatus,
+    onSyncStatus,
+    getFirebaseConfig,
+    setFirebaseConfig,
+    clearFirebaseConfig,
+    pushCurrentStateToCloud() {
+      if (!_fbRef || !_fbEnabled) return false;
+      pushToFirebase(loadState());
+      return true;
+    },
     SFX,
     resetAll() {
       const init = createInitialState();

@@ -9,7 +9,19 @@ Broadcast-style live player auction app for the **Kavindapadi Box Premier League
 - **Display Graphics (1920×1080):** https://arthanareeswarar.github.io/kbpl-auction/display.html
 - **OBS Broadcast Overlay:** https://arthanareeswarar.github.io/kbpl-auction/overlay.html
 
-> **Note:** GitHub Pages hosts static files only — `BroadcastChannel` + `localStorage` sync tabs inside the **same browser on the same device**. For live cross-device sync (Phone ↔ Smart TV ↔ OBS) over local Wi-Fi, run the included Python server below.
+> **Note:** GitHub Pages hosts static files only. To sync **Phone ↔ Smart TV ↔ OBS** live over the internet for **\$0**, enable the built-in **Firebase Realtime Database (Spark Plan)** setup below — or run `start_kbpl.bat` for local Wi-Fi sync.
+
+## Free Cloud Sync Setup (Firebase Spark Plan — \$0/month, No Credit Card)
+
+1. Go to [Firebase Console](https://console.firebase.google.com/) → **Create a project** (free Spark plan).
+2. Open **Build → Realtime Database → Create Database** (pick **Singapore / `asia-southeast1`**, start in **Test mode** for quick testing).
+3. Copy your **Database URL** (looks like `https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app`).
+4. Paste it into **either**:
+   - **No-code option:** Open `control.html` → **Admin Setup & Edit** → **0. Free Cloud Sync** → paste URL → **Save & Connect**, then copy the **One-Tap Share Links** to your Phone, TV, and OBS.
+   - **Permanent option (best):** Paste it into `assets/firebase-config.js` and push to GitHub so every device auto-connects automatically.
+5. In Firebase Console → **Realtime Database → Rules**, paste the contents of `database.rules.json` (after the auction ends, change `".write": true` to `".write": false` to lock the final squads).
+
+*Bandwidth optimization:* Undo `history` stays local on the operator's device and only the last 25 log entries are synced, keeping each update around **~45 KB** (easily inside Firebase's free 10 GB/month limit).
 
 ## Local Wi-Fi Live Sync Server
 

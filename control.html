@@ -233,6 +233,7 @@
       <button class="tab-btn" id="tabAdminBtn" onclick="switchTab('admin')">Admin Setup &amp; Edit</button>
       <a class="btn btn-dark" href="display.html" target="_blank">📺 Display</a>
       <a class="btn btn-dark" href="overlay.html" target="_blank">🎥 OBS Overlay</a>
+      <span class="kbpl-badge badge-dark" id="syncPill" style="font-size:11.5px;padding:6px 12px;text-transform:none">💻 Local Only</span>
       <button class="btn btn-purple" id="soundBtn" onclick="toggleSound()">🔊 SFX: ON</button>
     </div>
   </div>
@@ -306,6 +307,27 @@
 
   <!-- ADMIN SETUP TAB -->
   <div id="tabAdmin" class="admin-wrap" style="display:none;">
+    <div class="panel" style="border-color:rgba(0,230,118,0.45)">
+      <h3>
+        <span>0. Free Cloud Sync (Firebase Realtime DB — $0 Spark Plan)</span>
+        <span class="kbpl-badge badge-dark" id="fbStatusBadge" style="font-size:11px;text-transform:none">Not configured</span>
+      </h3>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.5;margin-bottom:10px;">
+        Paste your free Firebase Realtime Database HTTPS URL below to sync <strong>Phone Control, Smart TV Display &amp; OBS Overlay</strong> live over the internet on <code>github.io</code> (no <code>192.168.x.x</code> needed).
+        Undo history stays local on this device to save ~90% free-tier bandwidth.
+      </p>
+      <div class="form-grid" style="grid-template-columns:2fr 1fr;">
+        <div class="field"><label>Firebase Realtime Database URL</label><input id="fb_url" placeholder="https://your-project-default-rtdb.asia-southeast1.firebasedatabase.app" /></div>
+        <div class="field"><label>Auction Room Name</label><input id="fb_room" placeholder="kbpl-season-1" value="kbpl-season-1" /></div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="saveFirebaseUI()">☁️ Save &amp; Connect</button>
+        <button class="btn btn-gold" onclick="pushCloudNow()">⬆ Push Current State Now</button>
+        <button class="btn btn-dark" onclick="disconnectFirebaseUI()">Disconnect</button>
+      </div>
+      <div id="fbShareLinks" style="margin-top:12px;display:none;"></div>
+    </div>
+
     <div class="panel">
       <h3>1. Editable Auction Rules &amp; Temporary Points</h3>
       <div class="form-grid" id="rulesForm"></div>
@@ -432,6 +454,7 @@
   <div class="toast" id="toast"></div>
 
   <script src="assets/data.js"></script>
+  <script src="assets/firebase-config.js"></script>
   <script src="assets/engine.js"></script>
   <script>
     let state = KBPL.loadState();
@@ -755,7 +778,64 @@
     }
 
     // ---------- ADMIN ----------
+    function renderCloudAdmin() {
+      const cfg = KBPL.getFirebaseConfig();
+      const st = KBPL.getSyncStatus();
+      const urlEl = document.getElementById("fb_url");
+      const roomEl = document.getElementById("fb_room");
+      const badge = document.getElementById("fbStatusBadge");
+      const share = document.getElementById("fbShareLinks");
+      if (urlEl) urlEl.value = cfg.databaseURL || "";
+      if (roomEl) roomEl.value = cfg.room || "kbpl-season-1";
+      if (badge) {
+        badge.textContent = st.label + (st.error ? ` — ${st.error}` : "");
+        badge.style.borderColor = st.mode === "firebase" ? "#00e676" : st.mode === "firebase-error" ? "#ff3f66" : "rgba(255,255,255,0.25)";
+        badge.style.color = st.mode === "firebase" ? "#69f0ae" : st.mode === "firebase-error" ? "#ff809a" : "#efe7fa";
+      }
+      if (share && cfg.databaseURL) {
+        const base = new URL(".", location.href).href;
+        const q = `?fb=${encodeURIComponent(cfg.databaseURL)}&room=${encodeURIComponent(cfg.room || "kbpl-season-1")}`;
+        const links = [
+          { lbl: "📱 Phone Control", url: `${base}control.html${q}` },
+          { lbl: "📺 Smart TV Display", url: `${base}display.html${q}` },
+          { lbl: "🎥 OBS Overlay", url: `${base}overlay.html${q}` },
+        ];
+        share.style.display = "block";
+        share.innerHTML = `<div style="font-size:11.5px;color:var(--gold-bright);font-weight:800;margin-bottom:6px;">One-Tap Share Links (auto-connects every device):</div>` +
+          links.map(l => `
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;background:rgba(0,0,0,0.3);padding:6px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);">
+              <span style="font-size:12px;font-weight:800;min-width:130px">${l.lbl}</span>
+              <input value="${l.url}" readonly style="flex:1;font-size:11px;min-width:0" />
+              <button class="btn btn-gold" style="padding:4px 10px;font-size:11px" onclick="navigator.clipboard.writeText('${l.url}').then(()=>toast('Link copied!'))">Copy</button>
+            </div>
+          `).join("");
+      } else if (share) {
+        share.style.display = "none";
+      }
+    }
+
+    function saveFirebaseUI() {
+      const url = document.getElementById("fb_url").value.trim();
+      const room = document.getElementById("fb_room").value.trim() || "kbpl-season-1";
+      const res = KBPL.setFirebaseConfig({ databaseURL: url, room });
+      if (!res.ok) { toast(res.reason); return; }
+      toast("Firebase saved! Reloading to connect…");
+      setTimeout(() => location.reload(), 650);
+    }
+
+    function pushCloudNow() {
+      const ok = KBPL.pushCurrentStateToCloud();
+      toast(ok ? "Pushed current auction state to Firebase!" : "Connect Firebase first (Save & Connect).");
+    }
+
+    function disconnectFirebaseUI() {
+      KBPL.clearFirebaseConfig();
+      toast("Cloud sync disconnected. Reloading…");
+      setTimeout(() => location.reload(), 550);
+    }
+
     function renderAdmin() {
+      renderCloudAdmin();
       const r = state.rules;
       document.getElementById("rulesForm").innerHTML = `
         <div class="field"><label>Min Squad (incl. Icon)</label><input id="r_minSquad" type="number" value="${r.minSquad}" /></div>
@@ -937,6 +1017,16 @@
       renderLog();
     }
 
+    KBPL.onSyncStatus((st) => {
+      const pill = document.getElementById("syncPill");
+      if (pill) {
+        pill.textContent = st.label;
+        pill.title = st.error || st.databaseURL || "Sync mode";
+        pill.style.borderColor = st.mode === "firebase" || st.mode === "lan" ? "#00e676" : st.mode === "firebase-error" ? "#ff3f66" : "rgba(255,255,255,0.22)";
+        pill.style.color = st.mode === "firebase" || st.mode === "lan" ? "#69f0ae" : st.mode === "firebase-error" ? "#ff809a" : "#efe7fa";
+      }
+      if (currentTab === "admin") renderCloudAdmin();
+    });
     KBPL.subscribe((next) => { state = next; renderAll(); });
     renderAll();
   </script>

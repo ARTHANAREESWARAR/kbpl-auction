@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "kbpl": {
+      "$room": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+}
