@@ -25,15 +25,64 @@
       font-weight: 900; font-size: 17px; color: var(--gold-bright); letter-spacing: 1px;
     }
 
+    /* Broadcast Polish Animations */
+    @keyframes ovShimmer {
+      0% { transform: translateX(-130%) skewX(-22deg); }
+      45%, 100% { transform: translateX(260%) skewX(-22deg); }
+    }
+    @keyframes ovGoldPulse {
+      0%, 100% { box-shadow: 0 0 22px rgba(244, 180, 0, 0.24), 0 22px 55px rgba(0, 0, 0, 0.7); }
+      50% { box-shadow: 0 0 38px rgba(255, 217, 91, 0.48), 0 22px 55px rgba(0, 0, 0, 0.72); }
+    }
+    @keyframes ovCamPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(20, 5, 39, 0.85), 0 0 18px rgba(244, 180, 0, 0.2), 0 18px 46px rgba(0, 0, 0, 0.45); }
+      50% { box-shadow: 0 0 0 2px rgba(20, 5, 39, 0.85), 0 0 34px rgba(255, 217, 91, 0.4), 0 18px 46px rgba(0, 0, 0, 0.45); }
+    }
+    @keyframes ovDotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.38); opacity: 0.65; }
+    }
+    @keyframes ovPhotoIn {
+      0% { opacity: 0; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes ovPopUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes ovBidFlash {
+      0% { box-shadow: 0 0 0 0 rgba(255, 217, 91, 0.75); transform: scale(1); }
+      35% { box-shadow: 0 0 28px 6px rgba(255, 217, 91, 0.55); transform: scale(1.06); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 217, 91, 0); transform: scale(1); }
+    }
+    @keyframes ovWaitBreath {
+      0%, 100% { opacity: 0.86; border-color: rgba(255, 217, 91, 0.22); }
+      50% { opacity: 1; border-color: rgba(255, 217, 91, 0.55); }
+    }
+    .anim-photo-in { animation: ovPhotoIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pop-1 { animation: ovPopUp 0.4s 0.06s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pop-2 { animation: ovPopUp 0.4s 0.13s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pop-3 { animation: ovPopUp 0.4s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-pop-4 { animation: ovPopUp 0.4s 0.27s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .anim-bid-flash { animation: ovBidFlash 0.48s cubic-bezier(0.2, 1.35, 0.4, 1); }
+
     /* Face-Focused Broadcast Lower-Third */
     .lower-third {
       position: fixed; left: 34px; right: 34px; bottom: 76px; height: 184px;
-      display: flex; align-items: center; gap: 24px;
+      display: flex; align-items: center; gap: 24px; overflow: hidden;
       background: linear-gradient(100deg, rgba(22, 5, 42, 0.95) 0%, rgba(56, 18, 99, 0.93) 58%, rgba(20, 4, 38, 0.96) 100%);
       border: 3px solid var(--gold-main); border-radius: 24px;
       padding: 14px 26px 14px 18px;
       box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+      animation: ovGoldPulse 4s ease-in-out infinite;
     }
+    .lower-third::after, .ov-center-card::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 28%;
+      background: linear-gradient(90deg, transparent, rgba(255, 224, 120, 0.1), transparent);
+      pointer-events: none; z-index: 1;
+      animation: ovShimmer 5.5s ease-in-out infinite;
+    }
+    .lower-third > *, .ov-center-card > * { position: relative; z-index: 2; }
     .ov-photo { width: 138px; height: 158px; border-radius: 18px; border-width: 3px; }
     .ov-info { flex: 1; min-width: 0; }
     .ov-name { font-size: 44px; font-weight: 900; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -97,7 +146,7 @@
     .ov-cam-slot.cam-teams {
       height: 100%;
       border-color: var(--gold-bright);
-      box-shadow: 0 0 0 2px rgba(20, 5, 39, 0.85), 0 0 24px rgba(244, 180, 0, 0.22), 0 18px 46px rgba(0, 0, 0, 0.45);
+      animation: ovCamPulse 3.8s ease-in-out infinite;
     }
     .ov-cam-label {
       position: absolute; top: 12px; left: 14px;
@@ -108,7 +157,7 @@
       text-transform: uppercase;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
-    .ov-cam-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ov-cam-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; animation: ovDotPulse 1.6s ease-in-out infinite; }
 
     /* Luxury Player Profile Card */
     .ov-center-card {
@@ -121,7 +170,7 @@
       border: 3px solid var(--gold-main); border-radius: 22px;
       padding: clamp(10px, 1.3vh, 16px) clamp(12px, 1vw, 18px);
       display: flex; flex-direction: column; gap: clamp(7px, 1vh, 12px);
-      box-shadow: 0 0 28px rgba(244, 180, 0, 0.24), 0 22px 55px rgba(0, 0, 0, 0.7);
+      animation: ovGoldPulse 3.4s ease-in-out infinite;
     }
     .ov-center-head {
       flex-shrink: 0;
@@ -160,45 +209,47 @@
     }
     .ov-profile-info {
       min-width: 0; min-height: 0;
-      display: flex; flex-direction: column; justify-content: space-between; gap: clamp(5px, 0.8vh, 10px);
+      display: flex; flex-direction: column; justify-content: center; gap: clamp(7px, 1.1vh, 11px);
     }
     .ov-center-name {
-      font-size: clamp(14px, 2.15vh, 24px); font-weight: 900; line-height: 1.12;
+      font-size: clamp(16px, 2.6vh, 27px); font-weight: 900; line-height: 1.08;
       background: linear-gradient(180deg, #ffffff 25%, #ffd95b 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
       overflow-wrap: break-word;
     }
     .ov-center-club {
-      font-size: clamp(10.5px, 1.35vh, 13.5px); color: var(--muted); font-weight: 700; line-height: 1.25;
+      font-size: clamp(11px, 1.45vh, 14px); color: var(--muted); font-weight: 700; line-height: 1.2;
       display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     }
     .ov-gold-divider {
-      height: 1px; width: 100%; flex-shrink: 0;
-      background: linear-gradient(90deg, rgba(255, 217, 91, 0.7), rgba(255, 217, 91, 0.08));
+      height: 1.5px; width: 100%; flex-shrink: 0;
+      background: linear-gradient(90deg, rgba(255, 217, 91, 0.78), rgba(255, 217, 91, 0.1));
     }
     .ov-center-stats {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(5px, 0.75vh, 9px);
+      gap: clamp(6px, 0.9vh, 10px);
     }
     .ov-cstat {
-      background: rgba(0, 0, 0, 0.42); border: 1.5px solid rgba(255, 217, 91, 0.28);
-      border-radius: 11px; padding: clamp(5px, 0.85vh, 10px) 7px; text-align: center;
+      background: rgba(0, 0, 0, 0.44); border: 1.5px solid rgba(255, 217, 91, 0.3);
+      border-radius: 12px; padding: clamp(7px, 1.1vh, 12px) 8px; text-align: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .ov-cstat.highlight {
-      background: linear-gradient(145deg, rgba(244, 180, 0, 0.18), rgba(0, 0, 0, 0.46));
-      border-color: rgba(255, 217, 91, 0.78);
+      background: linear-gradient(145deg, rgba(244, 180, 0, 0.22), rgba(0, 0, 0, 0.48));
+      border-color: rgba(255, 217, 91, 0.85);
     }
-    .ov-cstat-lbl { font-size: clamp(8.5px, 0.95vh, 10px); letter-spacing: 0.9px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
-    .ov-cstat-val { font-size: clamp(12.5px, 1.75vh, 19px); font-weight: 900; color: var(--gold-bright); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+    .ov-cstat-lbl { font-size: clamp(9px, 1vh, 10.5px); letter-spacing: 0.9px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+    .ov-cstat-val { font-size: clamp(14px, 1.95vh, 21px); font-weight: 900; color: var(--gold-bright); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
     .ov-leader-strip {
       flex-shrink: 0;
       display: flex; align-items: center; justify-content: center; gap: 7px;
-      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px; padding: clamp(4px, 0.65vh, 7px) 12px;
-      font-size: clamp(10px, 1.15vh, 12.5px); font-weight: 800; color: #f2e8ff;
+      background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 217, 91, 0.28);
+      border-radius: 999px; padding: clamp(6px, 0.85vh, 9px) 12px;
+      font-size: clamp(10.5px, 1.25vh, 13.5px); font-weight: 800; color: #f2e8ff;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
+    .ov-leader-strip.waiting { animation: ovWaitBreath 2.4s ease-in-out infinite; }
     .ov-center-idle {
       justify-content: center; align-items: center; text-align: center; gap: 12px;
     }
@@ -265,7 +316,21 @@
   <script src="assets/firebase-config.js"></script>
   <script src="assets/engine.js"></script>
   <script>
-    let lastPlayerSeq = -1, lastBidSeq = -1;
+    let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
+
+    function spawnConfetti(color = "#ffd95b") {
+      const colors = [color, "#ffd95b", "#00e676", "#ffffff", "#9e70d6"];
+      for (let i = 0; i < 48; i++) {
+        const d = document.createElement("div");
+        d.className = "confetti-piece";
+        d.style.left = Math.random() * 100 + "vw";
+        d.style.background = colors[i % colors.length];
+        d.style.animationDuration = (1.8 + Math.random() * 1.4) + "s";
+        d.style.animationDelay = (Math.random() * 0.25) + "s";
+        document.body.appendChild(d);
+        setTimeout(() => d.remove(), 3600);
+      }
+    }
 
     // Live VDO.Ninja camera embeds (override via ?cam1=ID&cam2=ID, add &audio=1 to unmute cam1)
     const _params = new URLSearchParams(location.search);
@@ -368,11 +433,13 @@
             </div>
           </div>
         `;
+        if (lastPhase !== "sold") spawnConfetti(lastSold.teamColor);
       } else if ((mode === "live" || mode === "player") && state.auction.phase === "unsold" && p) {
         stamp.innerHTML = `<div class="sold-stamp-overlay" style="background:rgba(12,3,24,0.34)"><div class="unsold-stamp">UNSOLD</div><div class="sold-banner-detail"><div class="s-player">${p.name}</div></div></div>`;
       } else {
         stamp.innerHTML = "";
       }
+      lastPhase = state.auction.phase || "";
 
       if (mode === "teams") {
         root.innerHTML = topHud + `
@@ -485,35 +552,35 @@
                 ${p.set ? `<span class="kbpl-badge badge-purple" style="font-size:10.5px;padding:3px 10px">${p.set}</span>` : `<span class="kbpl-badge badge-gold" style="font-size:10.5px;padding:3px 10px">${p.id || 'LOT'}</span>`}
               </div>
               <div class="ov-profile-body">
-                <div class="ov-photo-wrap">
+                <div class="ov-photo-wrap ${newPlayer ? 'anim-photo-in' : ''}">
                   ${KBPL.renderPhotoHTML(p, "ov-center-photo", 64)}
                   <div class="ov-photo-role">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk ? ' · WK' : ''}</div>
                 </div>
                 <div class="ov-profile-info">
-                  <div>
+                  <div class="${newPlayer ? 'anim-right' : ''}">
                     <div class="ov-center-name">${p.name}</div>
                     <div class="ov-center-club" style="margin-top:3px">🏏 ${p.boxTeam || '—'}</div>
                   </div>
                   <div class="ov-gold-divider"></div>
                   <div class="ov-center-stats">
-                    <div class="ov-cstat">
+                    <div class="ov-cstat ${newPlayer ? 'anim-pop-1' : ''}">
                       <div class="ov-cstat-lbl">Base</div>
                       <div class="ov-cstat-val">${KBPL.formatPts(basePts)}</div>
                     </div>
-                    <div class="ov-cstat highlight">
+                    <div class="ov-cstat highlight ${newPlayer ? 'anim-pop-2' : (newBid ? 'anim-bid-flash' : '')}">
                       <div class="ov-cstat-lbl">${lead ? 'Next Bid' : 'Opening'}</div>
-                      <div class="ov-cstat-val">${KBPL.formatPts(nextBid)}</div>
+                      <div class="ov-cstat-val ${newBid ? 'anim-bid-pop' : ''}">${KBPL.formatPts(nextBid)}</div>
                     </div>
-                    <div class="ov-cstat">
+                    <div class="ov-cstat ${newPlayer ? 'anim-pop-3' : ''}">
                       <div class="ov-cstat-lbl">Role</div>
-                      <div class="ov-cstat-val" style="font-size:clamp(11px,1.45vh,15px);color:var(--white)">${p.skill || 'TBD'}${p.alsoWk ? '/WK' : ''}</div>
+                      <div class="ov-cstat-val" style="font-size:clamp(12px,1.55vh,16px);color:var(--white)">${p.skill || 'TBD'}${p.alsoWk ? '/WK' : ''}</div>
                     </div>
-                    <div class="ov-cstat">
+                    <div class="ov-cstat ${newPlayer ? 'anim-pop-4' : ''}">
                       <div class="ov-cstat-lbl">Status</div>
-                      <div class="ov-cstat-val" style="font-size:clamp(11px,1.45vh,15px);color:${statusColor}">${statusLabel}</div>
+                      <div class="ov-cstat-val" style="font-size:clamp(12px,1.55vh,16px);color:${statusColor}">${statusLabel}</div>
                     </div>
                   </div>
-                  <div class="ov-leader-strip" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}40,rgba(0,0,0,0.45))` : ''}">
+                  <div class="ov-leader-strip ${!lead ? 'waiting' : (newBid ? 'anim-bid-flash' : '')}" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}40,rgba(0,0,0,0.45))` : ''}">
                     ${lead ? `<span class="ov-cam-dot" style="background:${lead.color};border:1px solid #fff"></span><span>${lead.name} · ${KBPL.formatPts(state.auction.currentBid)}</span>` : `<span>Waiting for first bid…</span>`}
                   </div>
                 </div>
@@ -524,8 +591,8 @@
             </div>
           </div>
           <div class="lower-third ${newPlayer ? 'anim-up' : ''}">
-            ${KBPL.renderPhotoHTML(p, "ov-photo", 48)}
-            <div class="ov-info">
+            ${KBPL.renderPhotoHTML(p, `ov-photo ${newPlayer ? 'anim-photo-in' : ''}`, 48)}
+            <div class="ov-info ${newPlayer ? 'anim-right' : ''}">
               <div style="display:flex;gap:8px;margin-bottom:5px;">
                 <span class="kbpl-badge badge-gold">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk ? ' · WK' : ''}</span>
                 ${p.set ? `<span class="kbpl-badge badge-purple">${p.set}</span>` : ''}
@@ -534,11 +601,11 @@
               <div class="ov-sub">${p.boxTeam || '—'} · Base: ${KBPL.formatPts(Math.max(p.basePoints || 0, state.rules.basePoints))} pts</div>
               ${trail ? `<div class="ov-trail">${trail}</div>` : ''}
             </div>
-            <div class="ov-bid-block" style="${lead ? `border-color:${lead.color}` : ''}">
+            <div class="ov-bid-block ${newBid ? 'anim-bid-flash' : ''}" style="${lead ? `border-color:${lead.color}` : ''}">
               <div class="ov-bid-lbl">${!lead ? 'Opening Bid' : 'Current Bid'}</div>
               <div class="ov-bid-num ${newBid ? 'anim-bid-pop' : ''}">${KBPL.formatPts(state.auction.currentBid)}</div>
             </div>
-            <div class="ov-lead-block" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}44,rgba(0,0,0,0.48))` : ''}">
+            <div class="ov-lead-block ${newBid && lead ? 'anim-bid-flash' : ''}" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}44,rgba(0,0,0,0.48))` : ''}">
               <div class="ov-lead-name">${lead ? lead.name : 'Waiting for bid…'}</div>
               ${lead ? `<div class="ov-lead-left">Left if wins: <strong class="tnum">${KBPL.formatPts(afterPts)}</strong></div>` : ''}
             </div>
