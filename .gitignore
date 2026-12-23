@@ -1,0 +1,5 @@
+auction_state.json
+*.tmp
+__pycache__/
+.DS_Store
+Thumbs.db

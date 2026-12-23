@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KBPL Season 1 — Transparent OBS Overlay</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    /* TRUE TRANSPARENT BACKGROUND FOR OBS BROWSER SOURCE */
+    html, body { width: 1920px; height: 1080px; background: transparent !important; overflow: hidden; }
+    .ov-top-left {
+      position: fixed; top: 24px; left: 32px;
+      background: rgba(20, 5, 39, 0.9); border: 2px solid rgba(255, 217, 91, 0.55);
+      border-radius: 999px; padding: 8px 20px; font-weight: 900; font-size: 16px;
+      box-shadow: var(--shadow);
+    }
+    .ov-top-left strong { color: var(--gold-bright); }
+    .ov-top-right {
+      position: fixed; top: 24px; right: 32px;
+      display: flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, rgba(35, 9, 66, 0.92), rgba(75, 29, 120, 0.9));
+      border: 2px solid var(--gold-main); border-radius: 999px;
+      padding: 8px 22px; box-shadow: var(--shadow);
+      font-weight: 900; font-size: 17px; color: var(--gold-bright); letter-spacing: 1px;
+    }
+
+    /* Face-Focused Broadcast Lower-Third */
+    .lower-third {
+      position: fixed; left: 34px; right: 34px; bottom: 76px; height: 184px;
+      display: flex; align-items: center; gap: 24px;
+      background: linear-gradient(100deg, rgba(22, 5, 42, 0.95) 0%, rgba(56, 18, 99, 0.93) 58%, rgba(20, 4, 38, 0.96) 100%);
+      border: 3px solid var(--gold-main); border-radius: 24px;
+      padding: 14px 26px 14px 18px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7);
+    }
+    .ov-photo { width: 138px; height: 158px; border-radius: 18px; border-width: 3px; }
+    .ov-info { flex: 1; min-width: 0; }
+    .ov-name { font-size: 44px; font-weight: 900; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ov-sub { font-size: 19px; color: var(--muted); margin-top: 6px; font-weight: 700; }
+    .ov-trail { display: flex; gap: 6px; margin-top: 8px; }
+    .ov-tp {
+      font-size: 13px; font-weight: 800; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 2px 10px;
+    }
+    .ov-bid-block {
+      flex: 0 0 285px; text-align: center;
+      background: rgba(0, 0, 0, 0.48); border: 2px solid var(--gold-main);
+      border-radius: 18px; padding: 12px 18px;
+    }
+    .ov-bid-lbl { font-size: 13px; letter-spacing: 1.5px; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+    .ov-bid-num { font-size: 56px; font-weight: 900; color: var(--gold-bright); line-height: 1.02; font-variant-numeric: tabular-nums; }
+    .ov-lead-block {
+      flex: 0 0 340px; text-align: center; border-radius: 18px; padding: 14px 18px;
+      background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+    .ov-lead-name { font-size: 29px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ov-lead-left { font-size: 16px; color: #ece3fa; margin-top: 5px; }
+    .ov-lead-left strong { color: var(--gold-bright); font-size: 21px; }
+
+    /* Break Overlay Panel */
+    .ov-break-panel {
+      position: fixed; inset: 90px 70px 90px 70px;
+      background: linear-gradient(155deg, rgba(22, 5, 42, 0.95), rgba(50, 16, 92, 0.94));
+      border: 4px solid var(--gold-main); border-radius: 26px; padding: 34px 40px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: center; gap: 20px;
+    }
+    .ov-break-title { text-align: center; font-size: 40px; font-weight: 900; color: var(--gold-bright); text-transform: uppercase; }
+    .ov-tgrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .ov-tcard {
+      background: rgba(255, 255, 255, 0.08); border: 2px solid rgba(255, 217, 91, 0.42);
+      border-top-width: 7px; border-radius: 16px; padding: 16px;
+    }
+    .ov-sq-item { display: flex; justify-content: space-between; font-size: 13px; background: rgba(255,255,255,0.06); padding: 3px 7px; border-radius: 5px; margin-top: 3px; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <div id="stampLayer"></div>
+  <div class="ticker-bar" id="tickerBar">
+    <div class="ticker-label">KBPL S1</div>
+    <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
+  </div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script>
+    let lastPlayerSeq = -1, lastBidSeq = -1;
+
+    function render(state) {
+      const root = document.getElementById("root");
+      const stamp = document.getElementById("stampLayer");
+      const ticker = document.getElementById("tickerBar");
+      const mode = state.auction.displayMode;
+      const tStats = KBPL.computeTeamStats(state);
+      const p = KBPL.getActivePlayer(state);
+      const lead = tStats.find(t => t.id === state.auction.leadingTeamId);
+      const newPlayer = state.auction.playerSequence !== lastPlayerSeq;
+      const newBid = state.auction.bidSequence !== lastBidSeq;
+
+      if (mode === "hide") {
+        root.innerHTML = ""; stamp.innerHTML = ""; ticker.style.display = "none";
+        return;
+      }
+
+      const soldCount = state.players.filter(x => x.status === "Sold").length;
+      const unsoldCount = state.players.filter(x => x.status === "Unsold").length;
+      const topHud = `
+        <div class="ov-top-left">SOLD <strong>${soldCount}/${state.players.length}</strong> · UNSOLD <strong>${unsoldCount}</strong></div>
+        <div class="ov-top-right"><span class="live-dot"></span><span>KBPL S1 · LIVE AUCTION</span></div>
+      `;
+
+      ticker.style.display = "flex";
+      const items = tStats.map(t => `
+        <span class="ticker-item">
+          <span class="ticker-dot" style="background:${t.color}"></span>
+          <span>${t.name}</span>
+          <span class="ticker-pts">${KBPL.formatPts(t.remaining)}</span>
+          <span class="ticker-sq">${t.squadCount}/${state.rules.maxSquad}</span>
+        </span>
+      `).join("");
+      document.getElementById("tickerTrack").innerHTML = items + items;
+
+      const lastSold = state.auction.lastSoldInfo;
+      if ((mode === "live" || mode === "player") && state.auction.phase === "sold" && lastSold) {
+        stamp.innerHTML = `
+          <div class="sold-stamp-overlay" style="background:rgba(12,3,24,0.34)">
+            <div class="sold-stamp">SOLD!</div>
+            <div class="sold-banner-detail">
+              <div class="s-team" style="color:${lastSold.teamColor}">${lastSold.teamName} — ${KBPL.formatPts(lastSold.points)} PTS</div>
+              <div class="s-player">${lastSold.playerName}</div>
+            </div>
+          </div>
+        `;
+      } else if ((mode === "live" || mode === "player") && state.auction.phase === "unsold" && p) {
+        stamp.innerHTML = `<div class="sold-stamp-overlay" style="background:rgba(12,3,24,0.34)"><div class="unsold-stamp">UNSOLD</div><div class="sold-banner-detail"><div class="s-player">${p.name}</div></div></div>`;
+      } else {
+        stamp.innerHTML = "";
+      }
+
+      if (mode === "teams") {
+        root.innerHTML = topHud + `
+          <div class="ov-break-panel anim-up">
+            <div class="ov-break-title">Franchise Purses &amp; Squads</div>
+            <div class="ov-tgrid">
+              ${tStats.map(t => `
+                <div class="ov-tcard" style="border-top-color:${t.color}">
+                  <div style="font-size:21px;font-weight:900">${t.name}</div>
+                  <div style="font-size:32px;font-weight:900;color:var(--gold-bright);margin:5px 0">${KBPL.formatPts(t.remaining)}</div>
+                  <div class="purse-bar" style="margin-bottom:6px"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
+                  <div style="font-size:14px;color:var(--muted)">Squad ${t.squadCount}/${state.rules.maxSquad} · Max ${KBPL.formatPts(t.maxAllowedBid)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (mode === "squads") {
+        root.innerHTML = topHud + `
+          <div class="ov-break-panel anim-up">
+            <div class="ov-break-title">Team Squads</div>
+            <div class="ov-tgrid">
+              ${tStats.map(t => `
+                <div class="ov-tcard" style="border-top-color:${t.color};padding:12px;">
+                  <div style="font-size:17px;font-weight:900;margin-bottom:5px;display:flex;justify-content:space-between"><span>${t.name}</span><span style="color:var(--gold-bright)">${t.squadCount}/${state.rules.maxSquad}</span></div>
+                  ${t.squadAll.slice(0, 12).map(sp => `<div class="ov-sq-item"><span>${sp.status==='ICON'?'⭐ ':''}${sp.name}</span><strong>${KBPL.formatPts(sp.soldPoints)}</strong></div>`).join("") || `<div style="font-size:12px;color:var(--muted)">No players yet</div>`}
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (mode === "prize") {
+        const cups = ["🏆", "🥈", "🥉", "🏅"];
+        root.innerHTML = topHud + `
+          <div class="ov-break-panel anim-up">
+            <div class="ov-break-title">KBPL Season 1 — Prize Pool</div>
+            <div class="ov-tgrid">
+              ${state.prizePool.map((pr, i) => `
+                <div class="ov-tcard" style="border-top-color:#f4b400;text-align:center;padding:30px 16px;">
+                  <div style="font-size:64px">${cups[i] || '🏆'}</div>
+                  <div style="font-size:21px;color:var(--muted);font-weight:800;margin-top:8px">${pr.place}</div>
+                  <div style="font-size:42px;color:var(--gold-bright);font-weight:900;margin-top:6px">${pr.amount}</div>
+                  <div style="font-size:15px;margin-top:4px">${pr.cup}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (mode === "sponsors") {
+        root.innerHTML = topHud + `
+          <div class="ov-break-panel anim-up">
+            <div class="ov-break-title">Our Proud Sponsors</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:22px;">
+              ${state.sponsors.map(sp => `
+                <div class="ov-tcard" style="border-top-color:#f4b400;text-align:center;padding:34px;">
+                  <div style="color:var(--gold-bright);font-size:15px;letter-spacing:2px;font-weight:800;text-transform:uppercase">${sp.tier}</div>
+                  <div style="font-size:34px;font-weight:900;margin-top:8px">${sp.name}</div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      } else if (mode === "topbuys") {
+        const top = state.players.filter(x => (x.status === "Sold" || x.status === "ICON") && x.soldPoints > 0).sort((a,b) => b.soldPoints - a.soldPoints).slice(0, 8);
+        const tMap = {}; state.teams.forEach(t => (tMap[t.id] = t));
+        root.innerHTML = topHud + `
+          <div class="ov-break-panel anim-up">
+            <div class="ov-break-title">Top Buys</div>
+            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
+              ${top.map((x, i) => `
+                <div class="ov-tcard" style="border-top-width:2px;border-left:6px solid ${tMap[x.teamId]?.color || '#f4b400'};display:flex;justify-content:space-between;align-items:center;">
+                  <div><strong style="font-size:21px">#${i+1} ${x.name}</strong><div style="font-size:14px;color:var(--muted)">${tMap[x.teamId]?.name || ''}</div></div>
+                  <strong style="font-size:28px;color:var(--gold-bright)">${KBPL.formatPts(x.soldPoints)}</strong>
+                </div>
+              `).join("") || `<div style="text-align:center;font-size:26px;color:var(--muted);grid-column:1/-1">Waiting for first sale…</div>`}
+            </div>
+          </div>
+        `;
+      } else if (!p) {
+        root.innerHTML = topHud;
+      } else {
+        const afterPts = lead ? lead.remaining - state.auction.currentBid : null;
+        const trail = (state.auction.bidTrail || []).slice(0, 3).map(b => `<span class="ov-tp">${b.teamCode} ${KBPL.formatPts(b.amount)}</span>`).join("");
+        root.innerHTML = topHud + `
+          <div class="lower-third ${newPlayer ? 'anim-up' : ''}">
+            ${KBPL.renderPhotoHTML(p, "ov-photo", 48)}
+            <div class="ov-info">
+              <div style="display:flex;gap:8px;margin-bottom:5px;">
+                <span class="kbpl-badge badge-gold">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk ? ' · WK' : ''}</span>
+                ${p.set ? `<span class="kbpl-badge badge-purple">${p.set}</span>` : ''}
+              </div>
+              <div class="ov-name">${p.name}</div>
+              <div class="ov-sub">${p.boxTeam || '—'} · Base: ${KBPL.formatPts(Math.max(p.basePoints || 0, state.rules.basePoints))} pts</div>
+              ${trail ? `<div class="ov-trail">${trail}</div>` : ''}
+            </div>
+            <div class="ov-bid-block" style="${lead ? `border-color:${lead.color}` : ''}">
+              <div class="ov-bid-lbl">${!lead ? 'Opening Bid' : 'Current Bid'}</div>
+              <div class="ov-bid-num ${newBid ? 'anim-bid-pop' : ''}">${KBPL.formatPts(state.auction.currentBid)}</div>
+            </div>
+            <div class="ov-lead-block" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}44,rgba(0,0,0,0.48))` : ''}">
+              <div class="ov-lead-name">${lead ? lead.name : 'Waiting for bid…'}</div>
+              ${lead ? `<div class="ov-lead-left">Left if wins: <strong class="tnum">${KBPL.formatPts(afterPts)}</strong></div>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      lastPlayerSeq = state.auction.playerSequence;
+      lastBidSeq = state.auction.bidSequence;
+    }
+
+    KBPL.subscribe(render);
+    render(KBPL.loadState());
+  </script>
+</body>
+</html>

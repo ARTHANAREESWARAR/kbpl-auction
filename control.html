@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KBPL — Auction Control &amp; Admin</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <style>
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(120, 62, 190, 0.25), transparent 40%),
+        linear-gradient(160deg, #130425 0%, #220840 60%, #10031e 100%);
+      font-size: 13.5px;
+    }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 18px;
+      background: #120324; border-bottom: 2px solid var(--gold-main);
+      position: sticky; top: 0; z-index: 30;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 17px; color: var(--gold-bright); }
+    .tabs { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .tab-btn {
+      padding: 7px 14px; border-radius: 999px;
+      border: 1px solid rgba(255, 217, 91, 0.35); background: rgba(255, 255, 255, 0.06);
+      color: var(--white); font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-main), var(--gold-bright));
+      color: #1f0738; border-color: var(--gold-bright);
+    }
+
+    /* Live KPI Ribbon */
+    .kpi-ribbon {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 8px; padding: 10px 18px;
+      background: rgba(24, 7, 46, 0.92); border-bottom: 1px solid rgba(255, 217, 91, 0.24);
+    }
+    @media (max-width: 960px) { .kpi-ribbon { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-box {
+      background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px; padding: 7px 10px; text-align: center;
+    }
+    .kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); font-weight: 800; }
+    .kpi-val { font-size: 19px; font-weight: 900; color: var(--gold-bright); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-box.warn { background: rgba(255, 179, 0, 0.16); border-color: #ffb300; }
+    .kpi-box.ok { background: rgba(0, 230, 118, 0.14); border-color: #00e676; }
+
+    .main-grid {
+      display: grid; grid-template-columns: 335px 1fr;
+      gap: 14px; padding: 14px 18px 36px;
+    }
+    @media (max-width: 1080px) { .main-grid { grid-template-columns: 1fr; } }
+    .panel {
+      background: rgba(28, 8, 54, 0.9);
+      border: 1px solid rgba(255, 217, 91, 0.28);
+      border-radius: 16px; padding: 14px;
+    }
+    .panel h3 {
+      font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.9px;
+      color: var(--gold-bright); margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .filter-row { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    input, select, textarea {
+      background: #120424; color: var(--white);
+      border: 1px solid rgba(255, 217, 91, 0.35); border-radius: 8px;
+      padding: 7px 9px; font-size: 13px; font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--gold-bright); }
+    .player-list {
+      max-height: calc(100vh - 305px); min-height: 290px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 6px; padding-right: 4px;
+    }
+    .p-row {
+      display: flex; align-items: center; gap: 9px;
+      background: rgba(255, 255, 255, 0.045); border: 1px solid transparent;
+      border-radius: 10px; padding: 6px 8px; cursor: pointer;
+    }
+    .p-row:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 217, 91, 0.42); }
+    .p-row.active { background: rgba(244, 180, 0, 0.2); border-color: var(--gold-bright); }
+    .p-thumb { width: 38px; height: 42px; border-radius: 8px; border-width: 2px; }
+    .p-name { font-weight: 800; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-meta { font-size: 11px; color: var(--muted); }
+    .status-chip {
+      font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px;
+      text-transform: uppercase; white-space: nowrap; margin-left: auto;
+    }
+    .st-Available { background: #1e3a5f; color: #90caf9; }
+    .st-Sold { background: #0f3d23; color: #69f0ae; }
+    .st-Unsold { background: #4a1220; color: #ff8a9e; }
+    .st-ICON { background: #4e3b00; color: #ffd95b; }
+
+    /* Stage Hero */
+    .stage-top {
+      display: grid; grid-template-columns: 162px 1fr 245px;
+      gap: 16px; align-items: center;
+      background: linear-gradient(135deg, #2b0c52, #180530);
+      border: 2px solid var(--gold-main); border-radius: 16px;
+      padding: 14px; margin-bottom: 12px;
+    }
+    @media (max-width: 820px) { .stage-top { grid-template-columns: 1fr; text-align: center; } }
+    .stage-photo { width: 152px; height: 184px; border-radius: 14px; margin: 0 auto; cursor: pointer; }
+    .stage-photo-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .stage-bid-box {
+      text-align: center; background: rgba(0, 0, 0, 0.42);
+      border: 2px solid rgba(255, 217, 91, 0.5); border-radius: 14px; padding: 12px;
+    }
+    .stage-bid-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
+    .stage-bid-val { font-size: 42px; font-weight: 900; color: var(--gold-bright); line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .stage-lead { font-size: 14px; font-weight: 800; margin-top: 6px; }
+
+    /* Bid Trail Pills */
+    .trail-row {
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      margin-top: 10px; min-height: 24px;
+    }
+    .trail-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 999px; padding: 3px 9px; font-size: 11.5px; font-weight: 700;
+    }
+    .trail-pill.top { border-color: var(--gold-bright); background: rgba(244, 180, 0, 0.18); }
+
+    /* 8 Team Bid Buttons */
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 9px; margin-bottom: 12px;
+    }
+    @media (max-width: 820px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    .team-btn {
+      position: relative; text-align: left; border-radius: 13px;
+      padding: 10px 10px 10px 15px; border: 2px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.055); color: var(--white);
+      cursor: pointer; transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+      overflow: hidden;
+    }
+    .team-btn .stripe { position: absolute; left: 0; top: 0; bottom: 0; width: 6px; }
+    .team-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--gold-bright); background: rgba(255, 255, 255, 0.12); }
+    .team-btn:active:not(:disabled) { transform: scale(0.97); }
+    .team-btn.leading { border-color: #00e676; background: rgba(0, 200, 83, 0.18); }
+    .team-btn:disabled { opacity: 0.34; cursor: not-allowed; }
+    .tb-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .tb-key {
+      font-size: 10px; font-weight: 900; background: rgba(0, 0, 0, 0.45);
+      color: var(--gold-bright); border: 1px solid rgba(255, 217, 91, 0.4);
+      border-radius: 5px; padding: 1px 5px;
+    }
+    .tb-name { font-weight: 900; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tb-pts { font-size: 13px; color: var(--gold-bright); font-weight: 900; margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .tb-sub { font-size: 10.5px; color: var(--muted); margin: 2px 0 5px; }
+    .tb-next {
+      margin-top: 5px; font-size: 11px; font-weight: 900;
+      background: rgba(244, 180, 0, 0.18); color: var(--gold-bright);
+      padding: 2px 7px; border-radius: 6px; display: inline-block;
+    }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .action-bar .btn { font-size: 14.5px; padding: 11px 16px; flex: 1; min-width: 118px; }
+    .mode-bar { display: flex; flex-wrap: wrap; gap: 7px; }
+    .mode-btn.active { background: var(--gold-main); color: #1f0738; border-color: var(--gold-bright); }
+    .shortcut-hint { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .shortcut-hint code { background: rgba(0,0,0,0.45); color: var(--gold-bright); padding: 1px 5px; border-radius: 4px; }
+
+    .log-box { max-height: 135px; overflow-y: auto; font-size: 12px; color: #e4daf5; display: flex; flex-direction: column; gap: 4px; }
+    .log-line { padding: 4px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.04); }
+    .log-line.sold { background: rgba(0, 200, 83, 0.16); color: #9bffbe; }
+    .log-line.unsold { background: rgba(255, 59, 92, 0.16); color: #ff9eb0; }
+
+    /* Admin */
+    .admin-wrap { padding: 16px 18px 60px; max-width: 1360px; margin: 0 auto; display: grid; gap: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 11px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 700; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { border-bottom: 1px solid rgba(255, 255, 255, 0.12); padding: 6px 5px; text-align: left; }
+    th { color: var(--gold-bright); background: #21073f; position: sticky; top: 0; z-index: 2; }
+    .table-scroll { max-height: 440px; overflow-y: auto; }
+
+    /* Photo Check Gallery */
+    .gallery-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px; max-height: 520px; overflow-y: auto; padding-right: 4px;
+    }
+    .g-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,217,91,0.3);
+      border-radius: 12px; padding: 8px; text-align: center; cursor: pointer;
+    }
+    .g-card:hover { border-color: var(--gold-bright); background: rgba(255,255,255,0.1); }
+    .g-photo { width: 100%; aspect-ratio: 4/5; border-radius: 8px; border-width: 2px; margin-bottom: 6px; }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(12, 3, 24, 0.88); backdrop-filter: blur(4px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: #250a47; border: 2px solid var(--gold-main); border-radius: 20px;
+      padding: 24px; max-width: 96vw; box-shadow: var(--shadow);
+    }
+    .crop-layout { display: grid; grid-template-columns: 270px 260px; gap: 22px; align-items: center; }
+    @media (max-width: 620px) { .crop-layout { grid-template-columns: 1fr; } }
+    .crop-preview-box {
+      width: 260px; height: 320px; border-radius: 18px; border: 5px solid var(--gold-main);
+      margin: 0 auto; cursor: grab; user-select: none; touch-action: none;
+    }
+    .crop-preview-box:active { cursor: grabbing; }
+    .crop-guide {
+      position: absolute; top: 10%; left: 18%; right: 18%; height: 50%;
+      border: 2px dashed rgba(255, 217, 91, 0.55); border-radius: 50%;
+      pointer-events: none; z-index: 3;
+    }
+    .slider-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .slider-row label { font-size: 12px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+    .slider-row input[type=range] { width: 100%; accent-color: var(--gold-main); padding: 0; border: none; }
+    .preset-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #1f0738;
+      border: 2px solid var(--gold-main); color: var(--white);
+      padding: 11px 18px; border-radius: 12px; font-weight: 700;
+      box-shadow: var(--shadow); z-index: 120; display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🏆 KBPL LIVE AUCTION CONTROL</div>
+    <div class="tabs">
+      <button class="tab-btn active" id="tabLiveBtn" onclick="switchTab('live')">Live Auction</button>
+      <button class="tab-btn" id="tabAdminBtn" onclick="switchTab('admin')">Admin Setup &amp; Edit</button>
+      <a class="btn btn-dark" href="display.html" target="_blank">📺 Display</a>
+      <a class="btn btn-dark" href="overlay.html" target="_blank">🎥 OBS Overlay</a>
+      <button class="btn btn-purple" id="soundBtn" onclick="toggleSound()">🔊 SFX: ON</button>
+    </div>
+  </div>
+
+  <!-- Live KPI Ribbon -->
+  <div class="kpi-ribbon" id="kpiRibbon"></div>
+
+  <!-- LIVE AUCTION TAB -->
+  <div id="tabLive" class="main-grid">
+    <div class="panel">
+      <h3>
+        <span>Players (<span id="poolCount">0</span>)</span>
+        <div style="display:flex;gap:4px;">
+          <button class="btn btn-dark" style="padding:4px 8px;font-size:11px" onclick="stepPlayer(-1)" title="Previous">◀</button>
+          <button class="btn btn-dark" style="padding:4px 8px;font-size:11px" onclick="stepPlayer(1)" title="Next">▶</button>
+          <button class="btn btn-gold" style="padding:4px 9px;font-size:11px" onclick="pickRandom()">🎲 Random</button>
+        </div>
+      </h3>
+      <div class="filter-row">
+        <input id="searchBox" placeholder="Search name, skill, box team..." style="flex:1" oninput="renderPlayerList()" />
+      </div>
+      <div class="filter-row">
+        <select id="filterSet" style="flex:1" onchange="renderPlayerList()"></select>
+        <select id="filterStatus" style="width:108px" onchange="renderPlayerList()">
+          <option value="Available">Available</option>
+          <option value="Unsold">Unsold</option>
+          <option value="Sold">Sold</option>
+          <option value="ICON">ICON</option>
+          <option value="ALL">All</option>
+        </select>
+      </div>
+      <div class="player-list" id="playerList"></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+      <div class="panel">
+        <div class="stage-top" id="stageTop"></div>
+
+        <h3>
+          <span>Tap Team Button to Bid (Auto Increment)</span>
+          <span style="color:var(--muted);font-size:11px;text-transform:none" id="incRuleHint"></span>
+        </h3>
+        <div class="team-grid" id="teamGrid"></div>
+
+        <div class="action-bar">
+          <button class="btn btn-green" id="btnSold" onclick="handleSold()">✅ SOLD! (S)</button>
+          <button class="btn btn-red" id="btnUnsold" onclick="handleUnsold()">❌ UNSOLD (U)</button>
+          <button class="btn btn-dark" id="btnUndo" onclick="handleUndo()">↩️ UNDO (Z)</button>
+          <button class="btn btn-purple" onclick="openIconQuick()">⭐ Assign ICON</button>
+        </div>
+        <div class="shortcut-hint">Shortcuts: <code>1</code>–<code>8</code> Team Bid · <code>S</code> Sold · <code>U</code> Unsold · <code>Z</code> Undo · <code>R</code> Random Player</div>
+      </div>
+
+      <div class="panel">
+        <h3>
+          <span>Screen / OBS Overlay Switcher (One Click)</span>
+          <span style="font-size:11px;color:var(--muted);text-transform:none">Updates Display &amp; OBS Overlay instantly</span>
+        </h3>
+        <div class="mode-bar" id="modeBar"></div>
+      </div>
+
+      <div class="panel">
+        <h3>
+          <span>Live Auction Log</span>
+          <button class="btn btn-dark" style="padding:4px 10px;font-size:11px" onclick="KBPL.exportSquadsCSV(state)">⬇ Export Squads CSV</button>
+        </h3>
+        <div class="log-box" id="logBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN SETUP TAB -->
+  <div id="tabAdmin" class="admin-wrap" style="display:none;">
+    <div class="panel">
+      <h3>1. Editable Auction Rules &amp; Temporary Points</h3>
+      <div class="form-grid" id="rulesForm"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="saveRules()">💾 Save Rules</button>
+        <button class="btn btn-dark" onclick="KBPL.exportSquadsCSV(state)">⬇ Export Squads CSV</button>
+        <button class="btn btn-purple" onclick="document.getElementById('csvImport').click()">⬆ Import Players CSV</button>
+        <input type="file" id="csvImport" accept=".csv" style="display:none" onchange="importPlayersCSV(event)" />
+        <button class="btn btn-red" onclick="resetBids()">🔄 Reset Bids</button>
+        <button class="btn btn-dark" onclick="fullReset()">⚠️ Restore Default</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>2. Edit 8 Franchises (Names, Colours, Owners &amp; Logo Links)</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Team Name</th><th>Code</th><th>Colour</th><th>Owner Name</th><th>Logo URL</th><th>Remaining</th><th>Squad</th></tr></thead>
+          <tbody id="adminTeamsBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;"><button class="btn btn-gold" onclick="saveTeams()">💾 Save All Teams</button></div>
+    </div>
+
+    <div class="panel">
+      <h3>
+        <span>3. Face Focus Photo Gallery (Click Any Player to Crop / Focus Face)</span>
+        <button class="btn btn-purple" style="padding:4px 10px;font-size:11.5px" onclick="applyFaceZoomAll()">🎯 Apply Default Face Focus to All</button>
+      </h3>
+      <div class="gallery-grid" id="photoGallery"></div>
+    </div>
+
+    <div class="panel">
+      <h3>
+        <span>4. Manage Players, Custom Sets &amp; ICON Players</span>
+        <button class="btn btn-purple" style="padding:5px 12px;font-size:12px" onclick="addBlankPlayer()">+ Add Player</button>
+      </h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>ID</th><th>Player Name</th><th>Skill</th><th>Box Team</th><th>Base</th><th>Set / Lot</th><th>Status</th><th>Team</th><th>Pts</th><th>Face</th><th>Photo URL</th></tr></thead>
+          <tbody id="adminPlayersBody"></tbody>
+        </table>
+      </div>
+      <div style="margin-top:10px;"><button class="btn btn-gold" onclick="savePlayers()">💾 Save Players Changes</button></div>
+    </div>
+
+    <div class="panel">
+      <h3>5. Edit Prize Pool &amp; Sponsors (Break Slides)</h3>
+      <div class="form-grid" id="prizeSponsorsForm"></div>
+      <div style="margin-top:10px;"><button class="btn btn-gold" onclick="savePrizeSponsors()">💾 Save Prize Pool &amp; Sponsors</button></div>
+    </div>
+  </div>
+
+  <!-- Admin PIN Modal -->
+  <div class="modal-overlay" id="pinOverlay">
+    <div class="modal-box" style="width:340px;text-align:center;">
+      <h2 style="color:var(--gold-bright);margin-bottom:8px;">🔒 Admin Access</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Enter PIN to edit rules, teams &amp; players.<br/>(Default: <code>kbpl2027</code>)</p>
+      <input type="password" id="pinInput" placeholder="Enter PIN" style="width:100%;text-align:center;font-size:18px;margin-bottom:12px;" onkeydown="if(event.key==='Enter') checkPin()" />
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn btn-gold" onclick="checkPin()">Unlock</button>
+        <button class="btn btn-dark" onclick="closeModal('pinOverlay')">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Face Focus / Crop Modal -->
+  <div class="modal-overlay" id="cropModal">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <h2 style="color:var(--gold-bright);font-size:20px;">🎯 Focus Face — <span id="cropPlayerName"></span></h2>
+        <button class="btn btn-dark" style="padding:4px 10px" onclick="closeModal('cropModal')">✕</button>
+      </div>
+      <div class="crop-layout">
+        <div>
+          <div class="photo-frame crop-preview-box" id="cropPreview">
+            <img id="cropImg" alt="" referrerpolicy="no-referrer" />
+            <div class="crop-guide"></div>
+          </div>
+          <div style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;">Drag on the photo to center the face inside the oval!</div>
+        </div>
+        <div>
+          <div class="preset-grid">
+            <button class="btn btn-purple" style="font-size:12px" onclick="setCropPreset(1.65, 50, 15)">Face Close-Up</button>
+            <button class="btn btn-purple" style="font-size:12px" onclick="setCropPreset(1.22, 50, 18)">Upper Body</button>
+            <button class="btn btn-purple" style="font-size:12px" onclick="setCropPreset(1.45, 50, 8)">High Head</button>
+            <button class="btn btn-dark" style="font-size:12px" onclick="setCropPreset(1.0, 50, 50)">Full Photo</button>
+          </div>
+          <div class="slider-row">
+            <label><span>Zoom</span><span id="cropZoomVal">1.22x</span></label>
+            <input type="range" id="cropZoom" min="1" max="2.6" step="0.02" value="1.22" oninput="previewCrop()" />
+          </div>
+          <div class="slider-row">
+            <label><span>Left ↔ Right (X)</span><span id="cropXVal">50%</span></label>
+            <input type="range" id="cropX" min="0" max="100" step="1" value="50" oninput="previewCrop()" />
+          </div>
+          <div class="slider-row">
+            <label><span>Top ↕ Bottom (Y)</span><span id="cropYVal">18%</span></label>
+            <input type="range" id="cropY" min="0" max="100" step="1" value="18" oninput="previewCrop()" />
+          </div>
+          <div style="display:flex;gap:8px;margin-top:14px;">
+            <button class="btn btn-gold" style="flex:1" onclick="saveCrop()">💾 Save &amp; Sync Live</button>
+            <button class="btn btn-dark" onclick="closeModal('cropModal')">Cancel</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Icon Modal -->
+  <div class="modal-overlay" id="iconModal">
+    <div class="modal-box" style="width:400px;">
+      <h2 style="color:var(--gold-bright);margin-bottom:12px;">⭐ Assign Icon Player</h2>
+      <div class="field" style="margin-bottom:10px;"><label>Select Player</label><select id="iconPlayerSel" style="width:100%"></select></div>
+      <div class="field" style="margin-bottom:10px;"><label>Select Team</label><select id="iconTeamSel" style="width:100%"></select></div>
+      <div class="field" style="margin-bottom:14px;"><label>Icon Points (Deducted from Team Purse)</label><input type="number" id="iconPtsInput" value="1500" min="0" style="width:100%" /></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button class="btn btn-dark" onclick="closeModal('iconModal')">Cancel</button>
+        <button class="btn btn-gold" onclick="confirmIcon()">Save as ICON</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/engine.js"></script>
+  <script>
+    let state = KBPL.loadState();
+    let adminUnlocked = false;
+    let currentTab = "live";
+    let cropTargetId = null;
+
+    const MODES = [
+      { id: "live", label: "🏏 Live Auction" },
+      { id: "player", label: "🃏 Player Card" },
+      { id: "teams", label: "📊 Purses Summary" },
+      { id: "squads", label: "👥 Team Squads" },
+      { id: "topbuys", label: "🔥 Top Buys" },
+      { id: "unsold", label: "📋 Unsold List" },
+      { id: "prize", label: "🏆 Prize Pool" },
+      { id: "sponsors", label: "🤝 Sponsors" },
+      { id: "hide", label: "🙈 Clean Camera" },
+    ];
+
+    function closeModal(id) { document.getElementById(id).style.display = "none"; }
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => (el.style.display = "none"), 2400);
+    }
+    function playSFX(name) { if (state.auction.soundEnabled && KBPL.SFX[name]) KBPL.SFX[name](); }
+    function toggleSound() { state.auction.soundEnabled = !state.auction.soundEnabled; KBPL.saveState(state); renderSoundBtn(); }
+    function renderSoundBtn() { document.getElementById("soundBtn").textContent = state.auction.soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF"; }
+
+    function switchTab(tab) {
+      if (tab === "admin" && !adminUnlocked) {
+        document.getElementById("pinInput").value = "";
+        document.getElementById("pinOverlay").style.display = "flex";
+        document.getElementById("pinInput").focus();
+        return;
+      }
+      currentTab = tab;
+      document.getElementById("tabLive").style.display = tab === "live" ? "grid" : "none";
+      document.getElementById("tabAdmin").style.display = tab === "admin" ? "grid" : "none";
+      document.getElementById("tabLiveBtn").classList.toggle("active", tab === "live");
+      document.getElementById("tabAdminBtn").classList.toggle("active", tab === "admin");
+      if (tab === "admin") renderAdmin();
+    }
+
+    function checkPin() {
+      if (document.getElementById("pinInput").value.trim() === (state.event.adminPin || "kbpl2027")) {
+        adminUnlocked = true; closeModal("pinOverlay"); switchTab("admin");
+      } else { playSFX("warn"); toast("Incorrect PIN!"); }
+    }
+
+    function renderKPIs() {
+      const total = state.players.length;
+      const avail = state.players.filter(p => p.status === "Available").length;
+      const sold = state.players.filter(p => p.status === "Sold").length;
+      const unsold = state.players.filter(p => p.status === "Unsold").length;
+      const icons = state.players.filter(p => p.status === "ICON").length;
+      const spent = state.players.filter(p => p.status === "Sold" || p.status === "ICON").reduce((s, p) => s + (Number(p.soldPoints) || 0), 0);
+      const under = KBPL.computeTeamStats(state).filter(t => t.needed > 0).length;
+
+      document.getElementById("kpiRibbon").innerHTML = `
+        <div class="kpi-box"><div class="kpi-lbl">Total Players</div><div class="kpi-val">${total}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Available</div><div class="kpi-val" style="color:#90caf9">${avail}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Sold</div><div class="kpi-val" style="color:#69f0ae">${sold}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Unsold</div><div class="kpi-val" style="color:#ff8a9e">${unsold}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">ICONs</div><div class="kpi-val">${icons}</div></div>
+        <div class="kpi-box"><div class="kpi-lbl">Total Spent</div><div class="kpi-val">${KBPL.formatPts(spent)}</div></div>
+        <div class="kpi-box ${under > 0 ? 'warn' : 'ok'}"><div class="kpi-lbl">Below Min (${state.rules.minSquad})</div><div class="kpi-val" style="color:${under > 0 ? '#ffd54f' : '#69f0ae'}">${under === 0 ? 'READY' : under + ' Teams'}</div></div>
+      `;
+    }
+
+    function populateSetFilter() {
+      const sel = document.getElementById("filterSet");
+      const prev = sel.value || "ALL";
+      const customSets = Array.from(new Set([...(state.sets || []), ...state.players.map(p => p.set).filter(Boolean)]));
+      sel.innerHTML = `<option value="ALL">All Sets</option><option value="__UNASSIGNED__">Not Assigned</option>` +
+        customSets.map(s => `<option value="${s}">${s}</option>`).join("");
+      sel.value = prev;
+    }
+
+    function getFilteredPlayers() {
+      const q = (document.getElementById("searchBox").value || "").toLowerCase().trim();
+      const setF = document.getElementById("filterSet").value || "ALL";
+      const stF = document.getElementById("filterStatus").value || "Available";
+      return state.players.filter(p => {
+        if (stF !== "ALL" && p.status !== stF) return false;
+        if (setF === "__UNASSIGNED__" && p.set) return false;
+        if (setF !== "ALL" && setF !== "__UNASSIGNED__" && p.set !== setF) return false;
+        if (q && !(`${p.name} ${p.skill} ${p.boxTeam} ${p.id}`.toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function renderPlayerList() {
+      const list = getFilteredPlayers();
+      document.getElementById("poolCount").textContent = list.length;
+      const box = document.getElementById("playerList");
+      if (!list.length) {
+        box.innerHTML = `<div style="color:var(--muted);padding:16px;text-align:center;">No players match this filter.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(p => `
+        <div class="p-row ${p.id === state.auction.activePlayerId ? 'active' : ''}" onclick="loadPlayer('${p.id}')">
+          ${KBPL.renderPhotoHTML(p, "p-thumb", 13, false)}
+          <div style="min-width:0;flex:1;">
+            <div class="p-name">${p.name}</div>
+            <div class="p-meta">${p.id} · ${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk ? ' (WK)' : ''}${p.set ? ' · ' + p.set : ''}</div>
+          </div>
+          <span class="status-chip st-${p.status}">${p.status}</span>
+        </div>
+      `).join("");
+    }
+
+    function loadPlayer(id) { KBPL.selectPlayer(state, id); renderAll(); }
+    function stepPlayer(dir) {
+      const list = getFilteredPlayers();
+      if (!list.length) return;
+      const idx = list.findIndex(p => p.id === state.auction.activePlayerId);
+      const next = list[(idx + dir + list.length) % list.length];
+      loadPlayer(next.id);
+    }
+    function pickRandom() {
+      const pool = getFilteredPlayers().filter(p => p.status !== "ICON");
+      if (!pool.length) { toast("No eligible players in this filter!"); return; }
+      loadPlayer(pool[Math.floor(Math.random() * pool.length)].id);
+    }
+
+    function renderStage() {
+      const box = document.getElementById("stageTop");
+      const p = KBPL.getActivePlayer(state);
+      const tStats = KBPL.computeTeamStats(state);
+      const lead = tStats.find(t => t.id === state.auction.leadingTeamId);
+      const { rules, auction } = state;
+
+      document.getElementById("incRuleHint").textContent =
+        `+${rules.bidInc1} up to ${KBPL.formatPts(rules.bidSwitchAt)}, then +${rules.bidInc2}`;
+
+      if (!p) {
+        box.innerHTML = `
+          <div class="stage-photo-wrap"><div class="photo-frame stage-photo"><span class="photo-initials" style="font-size:32px">KBPL</span></div></div>
+          <div>
+            <div style="font-size:23px;font-weight:900;color:var(--gold-bright)">Select a player to start bidding</div>
+            <div style="color:var(--muted);margin-top:6px">Click a player on the left or press <strong>R</strong> for a random pick.</div>
+          </div>
+          <div class="stage-bid-box"><div class="stage-bid-label">Status</div><div class="stage-bid-val" style="font-size:28px">READY</div></div>
+        `;
+      } else {
+        const afterPts = lead ? lead.remaining - auction.currentBid : null;
+        const trail = (auction.bidTrail || []).slice(0, 5).map((b, i) => `
+          <span class="trail-pill ${i === 0 ? 'top' : ''}"><span class="ticker-dot" style="background:${b.color};width:8px;height:8px"></span>${b.teamCode} ${KBPL.formatPts(b.amount)}</span>
+        `).join("");
+        box.innerHTML = `
+          <div class="stage-photo-wrap">
+            <div onclick="openCropModal('${p.id}')" title="Click to adjust face focus">${KBPL.renderPhotoHTML(p, "stage-photo", 48)}</div>
+            <button class="btn btn-dark" style="padding:4px 10px;font-size:11px;width:152px" onclick="openCropModal('${p.id}')">🎯 Adjust Face Focus</button>
+          </div>
+          <div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
+              <span class="kbpl-badge badge-gold">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk ? ' · WK' : ''}</span>
+              ${p.set ? `<span class="kbpl-badge badge-purple">${p.set}</span>` : ''}
+              <span class="status-chip st-${p.status}" style="margin-left:0">${p.status}</span>
+            </div>
+            <div style="font-size:28px;font-weight:900;line-height:1.12">${p.name}</div>
+            <div style="color:var(--muted);font-size:13.5px;margin-top:5px;">${p.boxTeam || '—'} · Base: <strong style="color:var(--gold-bright)">${KBPL.formatPts(Math.max(p.basePoints || 0, rules.basePoints))}</strong> pts</div>
+            <div class="trail-row">${trail || `<span style="font-size:11.5px;color:var(--muted)">No bids placed yet…</span>`}</div>
+          </div>
+          <div class="stage-bid-box" style="${lead ? `border-color:${lead.color}` : ''}">
+            <div class="stage-bid-label">${auction.phase === 'sold' ? 'SOLD FOR' : auction.phase === 'unsold' ? 'UNSOLD' : 'CURRENT BID'}</div>
+            <div class="stage-bid-val">${KBPL.formatPts(auction.currentBid)}</div>
+            <div class="stage-lead" style="color:${lead ? lead.color : 'var(--muted)'}">${lead ? `Leading: ${lead.name}` : 'Opening bid waiting…'}</div>
+            ${lead && auction.phase === 'bidding' ? `<div style="font-size:11.5px;color:#e0d6f5;margin-top:3px;">Left if wins: <strong>${KBPL.formatPts(afterPts)}</strong></div>` : ''}
+          </div>
+        `;
+      }
+
+      const nextBid = KBPL.getNextBidAmount(state);
+      document.getElementById("teamGrid").innerHTML = tStats.map((t, idx) => {
+        const isLead = state.auction.leadingTeamId === t.id;
+        const canBid = p && auction.phase === "bidding" && !isLead && !t.isFull && nextBid <= t.maxAllowedBid;
+        let reason = "";
+        if (t.isFull) reason = "FULL";
+        else if (isLead) reason = "LEADING BID";
+        else if (p && auction.phase === "bidding" && nextBid > t.maxAllowedBid) reason = "MAX BID LOCK";
+        return `
+          <button class="team-btn ${isLead ? 'leading' : ''}" ${canBid ? '' : 'disabled'} onclick="handleBid('${t.id}')">
+            <span class="stripe" style="background:${t.color}"></span>
+            <div class="tb-top"><span class="tb-name">${t.name}</span><span class="tb-key">${idx + 1}</span></div>
+            <div class="tb-pts">${KBPL.formatPts(t.remaining)} pts</div>
+            <div class="tb-sub">Sq: ${t.squadCount}/${rules.maxSquad} · Max: ${KBPL.formatPts(t.maxAllowedBid)}</div>
+            <div class="purse-bar"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
+            <div class="tb-next">${reason || (p && auction.phase === 'bidding' ? `Bid → ${KBPL.formatPts(nextBid)}` : t.code)}</div>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("btnSold").disabled = !(p && auction.phase === "bidding" && auction.leadingTeamId);
+      document.getElementById("btnUnsold").disabled = !(p && auction.phase === "bidding");
+      document.getElementById("btnUndo").disabled = !(state.history && state.history.length > 0);
+    }
+
+    function handleBid(teamId) {
+      const res = KBPL.placeBid(state, teamId);
+      if (!res.ok) { playSFX("warn"); toast(res.reason); return; }
+      playSFX("bid"); renderAll();
+    }
+    function handleSold() {
+      const res = KBPL.markSold(state);
+      if (!res.ok) { playSFX("warn"); toast(res.reason); return; }
+      playSFX("sold"); toast("SOLD! 🎉"); renderAll();
+    }
+    function handleUnsold() {
+      const res = KBPL.markUnsold(state);
+      if (!res.ok) { toast(res.reason); return; }
+      playSFX("unsold"); toast("Moved to Unsold list."); renderAll();
+    }
+    function handleUndo() {
+      const res = KBPL.undo(state);
+      if (!res.ok) { toast(res.reason); return; }
+      toast("Undid last action."); renderAll();
+    }
+
+    function renderModes() {
+      document.getElementById("modeBar").innerHTML = MODES.map(m => `
+        <button class="btn btn-dark mode-btn ${state.auction.displayMode === m.id ? 'active' : ''}" onclick="setMode('${m.id}')">${m.label}</button>
+      `).join("");
+    }
+    function setMode(mode) { KBPL.setDisplayMode(state, mode); renderModes(); }
+
+    function renderLog() {
+      document.getElementById("logBox").innerHTML = (state.log || []).slice(0, 25).map(l =>
+        `<div class="log-line ${l.type}"><strong style="color:var(--gold-bright)">${l.time}</strong> — ${l.text}</div>`
+      ).join("") || `<div class="log-line">No actions logged yet.</div>`;
+    }
+
+    // ---------- FACE FOCUS / DRAG CROP EDITOR ----------
+    function openCropModal(playerId) {
+      const p = state.players.find(x => x.id === playerId);
+      if (!p) return;
+      cropTargetId = p.id;
+      const c = KBPL.getCrop(p);
+      document.getElementById("cropPlayerName").textContent = p.name;
+      const img = document.getElementById("cropImg");
+      img.src = p.photoUrl || "";
+      img.style.display = p.photoUrl ? "block" : "none";
+      document.getElementById("cropZoom").value = c.zoom;
+      document.getElementById("cropX").value = c.x;
+      document.getElementById("cropY").value = c.y;
+      previewCrop();
+      document.getElementById("cropModal").style.display = "flex";
+    }
+    function setCropPreset(z, x, y) {
+      document.getElementById("cropZoom").value = z;
+      document.getElementById("cropX").value = x;
+      document.getElementById("cropY").value = y;
+      previewCrop();
+    }
+    function previewCrop() {
+      const z = Number(document.getElementById("cropZoom").value);
+      const x = Number(document.getElementById("cropX").value);
+      const y = Number(document.getElementById("cropY").value);
+      document.getElementById("cropZoomVal").textContent = z.toFixed(2) + "x";
+      document.getElementById("cropXVal").textContent = Math.round(x) + "%";
+      document.getElementById("cropYVal").textContent = Math.round(y) + "%";
+      const img = document.getElementById("cropImg");
+      img.style.objectFit = "cover";
+      img.style.objectPosition = `${x}% ${y}%`;
+      img.style.transform = `scale(${z})`;
+      img.style.transformOrigin = `${x}% ${y}%`;
+    }
+    function saveCrop() {
+      if (!cropTargetId) return;
+      KBPL.updatePlayerCrop(state, cropTargetId, {
+        zoom: Number(document.getElementById("cropZoom").value),
+        x: Number(document.getElementById("cropX").value),
+        y: Number(document.getElementById("cropY").value),
+      });
+      closeModal("cropModal");
+      toast("Face focus saved & synced to Display + OBS!");
+      renderAll();
+      if (currentTab === "admin") renderAdmin();
+    }
+    function applyFaceZoomAll() {
+      state.players.forEach(p => (p.crop = { zoom: 1.4, x: 50, y: 16 }));
+      KBPL.saveState(state);
+      toast("Applied default face close-up focus to all players!");
+      renderAll();
+      renderAdmin();
+    }
+
+    // Drag directly on crop preview to reposition face
+    (function setupDragCrop() {
+      const box = document.getElementById("cropPreview");
+      let dragging = false, sx = 0, sy = 0, ox = 50, oy = 18;
+      box.addEventListener("pointerdown", (e) => {
+        dragging = true; sx = e.clientX; sy = e.clientY;
+        ox = Number(document.getElementById("cropX").value);
+        oy = Number(document.getElementById("cropY").value);
+        box.setPointerCapture(e.pointerId);
+      });
+      box.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const nx = Math.min(100, Math.max(0, ox - (e.clientX - sx) * 0.45));
+        const ny = Math.min(100, Math.max(0, oy - (e.clientY - sy) * 0.45));
+        document.getElementById("cropX").value = Math.round(nx);
+        document.getElementById("cropY").value = Math.round(ny);
+        previewCrop();
+      });
+      box.addEventListener("pointerup", () => (dragging = false));
+    })();
+
+    // Quick ICON modal
+    function openIconQuick() {
+      document.getElementById("iconPlayerSel").innerHTML = state.players.filter(p => p.status !== "Sold").map(p => `<option value="${p.id}">${p.name} (${p.skill})</option>`).join("");
+      document.getElementById("iconTeamSel").innerHTML = state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+      document.getElementById("iconModal").style.display = "flex";
+    }
+    function confirmIcon() {
+      const res = KBPL.assignIcon(state, document.getElementById("iconPlayerSel").value, document.getElementById("iconTeamSel").value, document.getElementById("iconPtsInput").value);
+      if (!res.ok) { playSFX("warn"); toast(res.reason); return; }
+      closeModal("iconModal"); toast("ICON player assigned!"); renderAll();
+    }
+
+    // ---------- ADMIN ----------
+    function renderAdmin() {
+      const r = state.rules;
+      document.getElementById("rulesForm").innerHTML = `
+        <div class="field"><label>Min Squad (incl. Icon)</label><input id="r_minSquad" type="number" value="${r.minSquad}" /></div>
+        <div class="field"><label>Max Squad (incl. Icon)</label><input id="r_maxSquad" type="number" value="${r.maxSquad}" /></div>
+        <div class="field"><label>Team Starting Purse</label><input id="r_teamPurse" type="number" value="${r.teamPurse}" /></div>
+        <div class="field"><label>Default Base Points</label><input id="r_basePoints" type="number" value="${r.basePoints}" /></div>
+        <div class="field"><label>Bid Increment 1 (Low)</label><input id="r_bidInc1" type="number" value="${r.bidInc1}" /></div>
+        <div class="field"><label>Switch Increment At</label><input id="r_bidSwitchAt" type="number" value="${r.bidSwitchAt}" /></div>
+        <div class="field"><label>Bid Increment 2 (High)</label><input id="r_bidInc2" type="number" value="${r.bidInc2}" /></div>
+        <div class="field"><label>Max ICON / Team</label><input id="r_maxIcon" type="number" value="${r.maxIconPerTeam}" /></div>
+        <div class="field"><label>Admin PIN</label><input id="r_pin" value="${state.event.adminPin || 'kbpl2027'}" /></div>
+      `;
+
+      document.getElementById("adminTeamsBody").innerHTML = KBPL.computeTeamStats(state).map((t, i) => `
+        <tr>
+          <td>${t.id}</td>
+          <td><input id="tn_${i}" value="${t.name}" style="width:160px" /></td>
+          <td><input id="tc_${i}" value="${t.code}" style="width:65px" /></td>
+          <td><input id="tcol_${i}" type="color" value="${t.color}" style="width:46px;height:30px;padding:2px" /></td>
+          <td><input id="to_${i}" value="${t.owner}" style="width:135px" /></td>
+          <td><input id="tl_${i}" value="${t.logoUrl || ''}" placeholder="https://..." style="width:185px" /></td>
+          <td style="color:var(--gold-bright);font-weight:800">${KBPL.formatPts(t.remaining)}</td>
+          <td>${t.squadCount}/${state.rules.maxSquad}</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("photoGallery").innerHTML = state.players.map(p => `
+        <div class="g-card" onclick="openCropModal('${p.id}')">
+          ${KBPL.renderPhotoHTML(p, "g-photo", 30)}
+          <div style="font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div>
+          <div style="font-size:10px;color:var(--muted)">${p.photoUrl ? 'Click to crop' : 'No photo'}</div>
+        </div>
+      `).join("");
+
+      const tOpts = `<option value="">—</option>` + state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+      document.getElementById("adminPlayersBody").innerHTML = state.players.map((p, i) => `
+        <tr>
+          <td>${p.id}</td>
+          <td><input id="pn_${i}" value="${p.name}" style="width:155px" /></td>
+          <td><select id="ps_${i}">${["Batter","Bowler","All-rounder","Keeper","TBD"].map(s => `<option ${p.skill===s?'selected':''}>${s}</option>`).join("")}</select></td>
+          <td><input id="pb_${i}" value="${p.boxTeam || ''}" style="width:130px" /></td>
+          <td><input id="pbase_${i}" type="number" value="${p.basePoints || 100}" style="width:65px" /></td>
+          <td><input id="pset_${i}" value="${p.set || ''}" list="setOptions" placeholder="Set 1..." style="width:100px" /></td>
+          <td><select id="pst_${i}">${["Available","Sold","Unsold","ICON"].map(s => `<option ${p.status===s?'selected':''}>${s}</option>`).join("")}</select></td>
+          <td><select id="pt_${i}">${tOpts.replace(`value="${p.teamId}"`, `value="${p.teamId}" selected`)}</select></td>
+          <td><input id="ppts_${i}" type="number" value="${p.soldPoints || 0}" style="width:72px" /></td>
+          <td><button class="btn btn-dark" style="padding:3px 7px;font-size:11px" onclick="openCropModal('${p.id}')">🎯</button></td>
+          <td><input id="pimg_${i}" value="${p.photoRaw || p.photoUrl || ''}" style="width:140px" /></td>
+        </tr>
+      `).join("") + `<datalist id="setOptions">${(state.sets || []).map(s => `<option value="${s}">`).join("")}</datalist>`;
+
+      document.getElementById("prizeSponsorsForm").innerHTML =
+        state.prizePool.map((pr, i) => `
+          <div class="field"><label>${pr.place} Amount</label><input id="pr_a_${i}" value="${pr.amount}" /></div>
+          <div class="field"><label>${pr.place} Trophy</label><input id="pr_c_${i}" value="${pr.cup}" /></div>
+        `).join("") +
+        state.sponsors.map((sp, i) => `
+          <div class="field"><label>Sponsor ${i+1} Name</label><input id="sp_n_${i}" value="${sp.name}" /></div>
+          <div class="field"><label>Sponsor ${i+1} Tier</label><input id="sp_t_${i}" value="${sp.tier}" /></div>
+        `).join("");
+    }
+
+    function saveRules() {
+      state.rules.minSquad = Number(document.getElementById("r_minSquad").value) || 11;
+      state.rules.maxSquad = Number(document.getElementById("r_maxSquad").value) || 12;
+      state.rules.teamPurse = Number(document.getElementById("r_teamPurse").value) || 10000;
+      state.rules.basePoints = Number(document.getElementById("r_basePoints").value) || 100;
+      state.rules.bidInc1 = Number(document.getElementById("r_bidInc1").value) || 100;
+      state.rules.bidSwitchAt = Number(document.getElementById("r_bidSwitchAt").value) || 1000;
+      state.rules.bidInc2 = Number(document.getElementById("r_bidInc2").value) || 200;
+      state.rules.maxIconPerTeam = Number(document.getElementById("r_maxIcon").value) || 1;
+      state.event.adminPin = document.getElementById("r_pin").value.trim() || "kbpl2027";
+      KBPL.saveState(state); toast("Rules saved!"); renderAll();
+    }
+    function saveTeams() {
+      state.teams.forEach((t, i) => {
+        t.name = document.getElementById(`tn_${i}`).value.trim() || t.name;
+        t.code = document.getElementById(`tc_${i}`).value.trim() || t.code;
+        t.color = document.getElementById(`tcol_${i}`).value;
+        t.owner = document.getElementById(`to_${i}`).value.trim();
+        t.logoUrl = KBPL.normalizePhotoUrl(document.getElementById(`tl_${i}`).value.trim());
+      });
+      KBPL.saveState(state); toast("Teams saved!"); renderAll();
+    }
+    function savePlayers() {
+      state.players.forEach((p, i) => {
+        p.name = document.getElementById(`pn_${i}`).value.trim() || p.name;
+        p.skill = document.getElementById(`ps_${i}`).value;
+        p.boxTeam = document.getElementById(`pb_${i}`).value.trim();
+        p.basePoints = Number(document.getElementById(`pbase_${i}`).value) || state.rules.basePoints;
+        p.set = document.getElementById(`pset_${i}`).value.trim();
+        p.status = document.getElementById(`pst_${i}`).value;
+        p.teamId = document.getElementById(`pt_${i}`).value;
+        p.soldPoints = Number(document.getElementById(`ppts_${i}`).value) || 0;
+        const raw = document.getElementById(`pimg_${i}`).value.trim();
+        p.photoRaw = raw; p.photoUrl = KBPL.normalizePhotoUrl(raw);
+      });
+      KBPL.saveState(state); toast("Players saved!"); renderAll();
+    }
+    function addBlankPlayer() {
+      const n = state.players.length + 1;
+      state.players.push({
+        id: `P${String(n).padStart(3, "0")}`, name: `New Player ${n}`, skill: "All-rounder", alsoWk: false,
+        boxTeam: "", basePoints: state.rules.basePoints, photoUrl: "", photoRaw: "",
+        crop: { ...KBPL.DEFAULT_CROP }, set: "", status: "Available", teamId: "", soldPoints: 0,
+      });
+      KBPL.saveState(state); renderAdmin(); toast("Added new player slot.");
+    }
+    function savePrizeSponsors() {
+      state.prizePool.forEach((pr, i) => { pr.amount = document.getElementById(`pr_a_${i}`).value.trim(); pr.cup = document.getElementById(`pr_c_${i}`).value.trim(); });
+      state.sponsors.forEach((sp, i) => { sp.name = document.getElementById(`sp_n_${i}`).value.trim(); sp.tier = document.getElementById(`sp_t_${i}`).value.trim(); });
+      KBPL.saveState(state); toast("Prize Pool & Sponsors updated!");
+    }
+    function importPlayersCSV(e) {
+      const file = e.target.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const rows = KBPL.parseCSV(reader.result);
+        if (rows.length < 2) { toast("CSV looks empty!"); return; }
+        const header = rows[0].map(h => h.toLowerCase());
+        const findCol = (keys) => header.findIndex(h => keys.some(k => h.includes(k)));
+        const iId = findCol(["player id", "id"]), iName = findCol(["player name", "name"]), iSkill = findCol(["skill", "role"]);
+        const iBox = findCol(["box team", "current box"]), iBase = findCol(["base"]), iPhoto = findCol(["photo", "image"]);
+        const iSet = findCol(["set", "lot"]), iStatus = findCol(["status"]), iTeam = findCol(["assigned team"]), iPts = findCol(["final", "icon points", "sold"]);
+        if (iName < 0) { toast("No 'Player Name' column found."); return; }
+        const teamByName = {}; state.teams.forEach(t => (teamByName[t.name.toLowerCase()] = t.id));
+        state.players = rows.slice(1).map((r, idx) => {
+          const name = (r[iName] || "").trim(); if (!name) return null;
+          const rawPhoto = iPhoto >= 0 ? (r[iPhoto] || "").trim() : "";
+          return {
+            id: (iId >= 0 && r[iId]) ? r[iId] : `P${String(idx + 1).padStart(3, "0")}`,
+            name, skill: iSkill >= 0 ? (r[iSkill] || "TBD") : "TBD", alsoWk: false,
+            boxTeam: iBox >= 0 ? (r[iBox] || "") : "",
+            basePoints: iBase >= 0 && Number(r[iBase]) ? Number(r[iBase]) : state.rules.basePoints,
+            photoRaw: rawPhoto, photoUrl: KBPL.normalizePhotoUrl(rawPhoto),
+            crop: { ...KBPL.DEFAULT_CROP },
+            set: iSet >= 0 ? (r[iSet] || "") : "",
+            status: (iStatus >= 0 && ["Available","Sold","Unsold","ICON"].includes(r[iStatus])) ? r[iStatus] : "Available",
+            teamId: iTeam >= 0 ? (teamByName[(r[iTeam] || "").toLowerCase()] || "") : "",
+            soldPoints: iPts >= 0 ? (Number(String(r[iPts]).replace(/,/g, "")) || 0) : 0,
+          };
+        }).filter(Boolean);
+        KBPL.saveState(state); toast(`Imported ${state.players.length} players!`); renderAll(); renderAdmin();
+      };
+      reader.readAsText(file); e.target.value = "";
+    }
+    function resetBids() {
+      if (!confirm("Reset all Sold/Unsold bids back to Available?")) return;
+      KBPL.resetBidsKeepSetup(state); toast("Bids reset!"); renderAll();
+    }
+    function fullReset() {
+      if (!confirm("Restore default KBPL Season 1 data?")) return;
+      state = KBPL.resetAll(); toast("Restored default data."); renderAll(); renderAdmin();
+    }
+
+    // Keyboard shortcuts for fast live bidding
+    document.addEventListener("keydown", (e) => {
+      if (currentTab !== "live") return;
+      const tag = (e.target.tagName || "").toLowerCase();
+      if (["input", "select", "textarea"].includes(tag)) return;
+      if (document.getElementById("cropModal").style.display === "flex") return;
+      const k = e.key.toLowerCase();
+      if (k >= "1" && k <= "8") {
+        const team = state.teams[Number(k) - 1];
+        if (team) handleBid(team.id);
+      } else if (k === "s") handleSold();
+      else if (k === "u") handleUnsold();
+      else if (k === "z") handleUndo();
+      else if (k === "r") pickRandom();
+    });
+
+    function renderAll() {
+      renderSoundBtn();
+      renderKPIs();
+      populateSetFilter();
+      renderPlayerList();
+      renderStage();
+      renderModes();
+      renderLog();
+    }
+
+    KBPL.subscribe((next) => { state = next; renderAll(); });
+    renderAll();
+  </script>
+</body>
+</html>
