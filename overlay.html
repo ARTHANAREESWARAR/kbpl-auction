@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Transparent OBS Overlay</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=12" />
   <style>
     /* TRUE TRANSPARENT BACKGROUND FOR OBS BROWSER SOURCE */
     html, body { width: 100%; height: 100%; background: transparent !important; overflow: hidden; }
@@ -188,24 +188,72 @@
       display: grid; grid-template-columns: 45% minmax(0, 1fr); gap: clamp(10px, 1vw, 16px);
       align-items: stretch;
     }
+    /* Frameless 3D 360° Player Showcase (Center → Left → Right → 360°) */
+    @keyframes ovSpin360 {
+      0%   { transform: rotateY(0deg); }
+      14%  { transform: rotateY(0deg); }
+      28%  { transform: rotateY(-30deg); }
+      42%  { transform: rotateY(30deg); }
+      54%  { transform: rotateY(0deg); }
+      76%  { transform: rotateY(180deg); }
+      100% { transform: rotateY(360deg); }
+    }
+    @keyframes ovFloat3d {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -6px; }
+    }
+    @keyframes ovHaloSpin {
+      0% { transform: translate(-50%, 0) rotateX(76deg) rotateZ(0deg); opacity: 0.65; }
+      50% { opacity: 1; }
+      100% { transform: translate(-50%, 0) rotateX(76deg) rotateZ(360deg); opacity: 0.65; }
+    }
     .ov-photo-wrap {
       position: relative; width: 100%; height: 100%; min-height: 0;
-      border-radius: 16px; overflow: hidden;
-      border: 2.5px solid var(--gold-bright);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.58), 0 0 18px rgba(244, 180, 0, 0.2);
+      border: none; border-radius: 0; overflow: visible;
+      box-shadow: none; background: transparent;
+      perspective: 1100px;
+      display: flex; align-items: center; justify-content: center;
     }
+    .ov-3d-halo {
+      position: absolute; left: 50%; bottom: 16%; width: 88%; height: 48%;
+      border-radius: 50%;
+      border: 2.5px solid rgba(255, 217, 91, 0.72);
+      box-shadow: 0 0 22px rgba(244, 180, 0, 0.55), inset 0 0 18px rgba(168, 92, 245, 0.45);
+      pointer-events: none; z-index: 0;
+      animation: ovHaloSpin 7s linear infinite;
+    }
+    .ov-3d-stage {
+      position: relative; width: 96%; height: 92%; z-index: 2;
+      transform-style: preserve-3d;
+      animation: ovSpin360 11s ease-in-out infinite, ovFloat3d 4s ease-in-out infinite;
+    }
+    .ov-3d-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.72)) drop-shadow(0 0 22px rgba(168, 92, 245, 0.28));
+      -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 48%, #000 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 92% at 50% 48%, #000 72%, transparent 100%);
+    }
+    .ov-3d-face.ov-3d-back { transform: rotateY(180deg); }
     .ov-center-photo {
-      width: 100%; height: 100%; border: none; border-radius: 0;
+      width: 100%; height: 100%;
+      border: none !important; border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
     }
+    .ov-center-photo::after { background: none !important; }
     .ov-photo-role {
-      position: absolute; left: 7px; right: 7px; bottom: 7px; z-index: 3;
+      position: absolute; left: 50%; bottom: 4px; z-index: 4;
+      transform: translateX(-50%); max-width: 96%;
       text-align: center;
-      background: linear-gradient(135deg, rgba(20, 5, 39, 0.9), rgba(56, 18, 99, 0.92));
+      background: linear-gradient(135deg, rgba(20, 5, 39, 0.92), rgba(56, 18, 99, 0.94));
       border: 1.5px solid var(--gold-bright); border-radius: 999px;
-      padding: 3px 8px;
-      font-size: clamp(9.5px, 0.7vw, 11.5px); font-weight: 900; color: var(--gold-bright);
+      padding: 4px 12px;
+      font-size: clamp(9.5px, 0.72vw, 11.5px); font-weight: 900; color: var(--gold-bright);
       letter-spacing: 0.6px; text-transform: uppercase;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
     }
     .ov-profile-info {
       min-width: 0; min-height: 0;
@@ -398,9 +446,9 @@
     <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
   </div>
 
-  <script src="assets/data.js"></script>
-  <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js"></script>
+  <script src="assets/data.js?v=12"></script>
+  <script src="assets/firebase-config.js?v=12"></script>
+  <script src="assets/engine.js?v=12"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
 
@@ -639,8 +687,12 @@
               </div>
               <div class="ov-profile-body">
                 <div class="ov-photo-wrap ${newPlayer ? 'anim-photo-in' : ''}">
-                  ${KBPL.renderPhotoHTML(p, "ov-center-photo", 64)}
-                  <div class="ov-photo-role">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk ? ' · WK' : ''}</div>
+                  <div class="ov-3d-halo"></div>
+                  <div class="ov-3d-stage">
+                    <div class="ov-3d-face">${KBPL.renderPhotoHTML(p, "ov-center-photo", 64)}</div>
+                    <div class="ov-3d-face ov-3d-back">${KBPL.renderPhotoHTML(p, "ov-center-photo", 64)}</div>
+                  </div>
+                  <div class="ov-photo-role">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk && !String(p.skill || '').toLowerCase().includes('keeper') ? ' · WK' : ''}</div>
                 </div>
                 <div class="ov-profile-info">
                   <div class="${newPlayer ? 'anim-right' : ''}">
