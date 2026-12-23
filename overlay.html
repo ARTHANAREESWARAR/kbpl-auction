@@ -279,7 +279,7 @@
     .ov-cam-connecting span { color: var(--gold-bright); font-size: clamp(10px, 0.7vw, 12px); letter-spacing: 0.6px; }
 
     /* Full 1920x1080 Broadcast Stacking inside Tall Player Card */
-    @media (min-height: 820px) {
+    @media (min-height: 820px) and (min-width: 901px) {
       .ov-profile-body {
         display: flex; flex-direction: column; gap: 12px;
       }
@@ -295,13 +295,99 @@
       .ov-center-name { font-size: 31px; }
       .ov-center-club { font-size: 15px; }
     }
+
+    /* Mobile Responsive Layout (<= 900px) — Desktop & OBS 1920x1080 untouched! */
+    @media (max-width: 900px) {
+      html, body {
+        width: 100%; height: auto; min-height: 100vh;
+        overflow-x: hidden; overflow-y: auto;
+        padding-bottom: 52px;
+      }
+      #camLayer {
+        position: absolute; top: 0; left: 0; right: 0; bottom: auto;
+        height: 770px;
+      }
+      .ov-top-left {
+        top: 10px; left: 10px; font-size: 11px; padding: 5px 11px;
+        border-width: 1.5px; z-index: 10;
+      }
+      .ov-top-right {
+        top: 10px; right: 10px; font-size: 11px; padding: 5px 11px;
+        gap: 6px; border-width: 1.5px; letter-spacing: 0.4px; z-index: 10;
+      }
+      .ov-stage-3col {
+        position: absolute; top: 48px; left: 10px; right: 10px; bottom: auto;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "profile"
+          "cam1"
+          "cam2";
+        grid-template-rows: 248px 210px 236px;
+        gap: 10px;
+      }
+      .ov-stage-3col > .ov-center-card,
+      .ov-stage-3col > .ov-profile-spacer { grid-area: profile; }
+      .ov-cam-slot.cam-auctioneer,
+      .ov-cam-media.cam-auctioneer { grid-area: cam1; height: 100%; align-self: stretch; }
+      .ov-cam-slot.cam-teams,
+      .ov-cam-media.cam-teams { grid-area: cam2; height: 100%; }
+      .ov-cam-slot, .ov-cam-media { border-radius: 16px; border-width: 2.5px; }
+      .ov-cam-label { top: 8px; left: 10px; font-size: 10.5px; padding: 4px 10px; }
+      .ov-center-card { border-radius: 16px; border-width: 2.5px; padding: 10px 12px; gap: 7px; }
+      .ov-profile-body { grid-template-columns: 40% minmax(0, 1fr); gap: 10px; }
+      .ov-center-name { font-size: 17px; }
+      .ov-center-club { font-size: 11px; }
+      .ov-cstat { padding: 5px 5px; border-radius: 9px; }
+      .ov-cstat-lbl { font-size: 8.5px; }
+      .ov-cstat-val { font-size: 13.5px; }
+      .ov-leader-strip { font-size: 10.5px; padding: 5px 10px; }
+      .ov-center-idle { grid-area: profile; }
+
+      .lower-third {
+        position: relative; left: auto; right: auto; bottom: auto; height: auto;
+        margin: 774px 10px 14px; padding: 12px; gap: 10px;
+        flex-wrap: wrap; border-radius: 16px; border-width: 2.5px;
+      }
+      .ov-photo { width: 70px; height: 82px; border-radius: 12px; border-width: 2px; }
+      .ov-info { flex: 1 1 calc(100% - 86px); }
+      .ov-name { font-size: 21px; }
+      .ov-sub { font-size: 12px; margin-top: 3px; }
+      .ov-trail { flex-wrap: wrap; margin-top: 5px; }
+      .ov-tp { font-size: 11px; padding: 2px 8px; }
+      .ov-bid-block, .ov-lead-block {
+        flex: 1 1 45%; min-width: 0; padding: 10px 8px; border-radius: 12px;
+      }
+      .ov-bid-lbl { font-size: 10px; letter-spacing: 0.8px; }
+      .ov-bid-num { font-size: 30px; }
+      .ov-lead-name { font-size: 16px; }
+      .ov-lead-left { font-size: 12px; }
+      .ov-lead-left strong { font-size: 14px; }
+
+      .ticker-bar { height: 42px; }
+      .ticker-label { font-size: 11px; padding: 0 12px; }
+      .ticker-item { font-size: 12px; padding: 4px 10px; gap: 6px; }
+
+      .ov-break-panel {
+        inset: 48px 10px 50px 10px; padding: 16px 12px;
+        border-radius: 16px; border-width: 2.5px;
+        justify-content: flex-start; overflow-y: auto; gap: 12px;
+      }
+      .ov-break-title { font-size: 22px; }
+      .ov-tgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .ov-tcard { padding: 12px; }
+      .sold-stamp { font-size: 56px; padding: 8px 26px; border-width: 7px; letter-spacing: 5px; }
+      .unsold-stamp { font-size: 48px; padding: 8px 22px; border-width: 7px; letter-spacing: 4px; }
+      .sold-banner-detail { padding: 12px 18px; margin: 14px 12px 0; }
+      .sold-banner-detail .s-team { font-size: 20px; }
+      .sold-banner-detail .s-player { font-size: 16px; }
+    }
   </style>
 </head>
 <body>
   <div id="camLayer">
     <div class="ov-stage-3col">
       <div class="ov-cam-media cam-auctioneer" id="cam1Media"></div>
-      <div></div>
+      <div class="ov-profile-spacer"></div>
       <div class="ov-cam-media cam-teams" id="cam2Media"></div>
     </div>
   </div>
