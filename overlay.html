@@ -1042,7 +1042,7 @@
               ${tStats.map(t => `
                 <div class="ov-tcard" style="border-top-color:${t.color};padding:12px;">
                   <div style="font-size:17px;font-weight:900;margin-bottom:5px;display:flex;justify-content:space-between"><span>${t.name}</span><span style="color:var(--gold-bright)">${t.squadCount}/${state.rules.maxSquad}</span></div>
-                  ${t.squadAll.slice(0, 12).map(sp => `<div class="ov-sq-item"><span>${sp.status === 'ICON' ? '⭐ ' : ''}${sp.name}</span><strong>${KBPL.formatPts(sp.soldPoints)}</strong></div>`).join("") || `<div style="font-size:12px;color:var(--muted)">No players yet</div>`}
+                  ${t.squadAll.slice(0, 11).map(sp => `<div class="ov-sq-item"><span>${sp.status === 'ICON' ? '⭐ ' : ''}${sp.name}</span><strong>${KBPL.formatPts(sp.soldPoints)}</strong></div>`).join("") || `<div style="font-size:12px;color:var(--muted)">No players yet</div>`}
                 </div>
               `).join("")}
             </div>

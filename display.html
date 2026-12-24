@@ -421,7 +421,7 @@
                     <span class="kbpl-badge badge-gold" style="font-size:11px;padding:3px 9px">${t.squadCount}/${state.rules.maxSquad}</span>
                   </div>
                   <div class="sq-list">
-                    ${t.squadAll.slice(0, 12).map(sp => `
+                    ${t.squadAll.slice(0, 11).map(sp => `
                       <div class="sq-item ${sp.status==='ICON'?'icon':''}">
                         <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sp.status==='ICON'?'⭐ ':''}${sp.name}</span>
                         <strong class="tnum">${KBPL.formatPts(sp.soldPoints)}</strong>

@@ -455,7 +455,7 @@
   function computeTeamStats(state) {
     const { rules, teams, players } = state;
     const minSq = Number(rules.minSquad) || 11;
-    const maxSq = Number(rules.maxSquad) || 12;
+    const maxSq = Number(rules.maxSquad) || 11;
     const purse = Number(rules.teamPurse) || 10000;
     const basePts = Number(rules.basePoints) || 100;
 

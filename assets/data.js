@@ -9,7 +9,7 @@ window.KBPL_DEFAULT_DATA = {
   },
   "rules": {
     "minSquad": 11,
-    "maxSquad": 12,
+    "maxSquad": 11,
     "teamPurse": 10000,
     "basePoints": 100,
     "bidInc1": 100,
