@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=22" />
   <style>
     body {
       min-height: 100vh;
@@ -453,9 +453,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/data.js"></script>
+  <script src="assets/data.js?v=22"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=21"></script>
+  <script src="assets/engine.js?v=22"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -603,9 +603,10 @@
         `;
       } else {
         const afterPts = lead ? lead.remaining - auction.currentBid : null;
-        const trail = (auction.bidTrail || []).slice(0, 5).map((b, i) => `
-          <span class="trail-pill ${i === 0 ? 'top' : ''}"><span class="ticker-dot" style="background:${b.color};width:8px;height:8px"></span>${b.teamCode} ${KBPL.formatPts(b.amount)}</span>
-        `).join("");
+        const trail = (auction.bidTrail || []).slice(0, 5).map((b, i) => {
+          const bt = tStats.find(t => t.id === b.teamId || t.code === b.teamCode);
+          return `<span class="trail-pill ${i === 0 ? 'top' : ''}">${bt ? KBPL.renderTeamLogoHTML(bt, "", 16) : `<span class="ticker-dot" style="background:${b.color};width:8px;height:8px"></span>`}${b.teamCode} ${KBPL.formatPts(b.amount)}</span>`;
+        }).join("");
         box.innerHTML = `
           <div class="stage-photo-wrap">
             <div onclick="openCropModal('${p.id}')" title="Click to adjust face focus">${KBPL.renderPhotoHTML(p, "stage-photo", 48)}</div>
@@ -851,7 +852,7 @@
 
       document.getElementById("adminTeamsBody").innerHTML = KBPL.computeTeamStats(state).map((t, i) => `
         <tr>
-          <td>${t.id}</td>
+          <td><span style="display:inline-flex;align-items:center;gap:6px">${KBPL.renderTeamLogoHTML(t, "", 24)}<span>${t.id}</span></span></td>
           <td><input id="tn_${i}" value="${t.name}" style="width:160px" /></td>
           <td><input id="tc_${i}" value="${t.code}" style="width:65px" /></td>
           <td><input id="tcol_${i}" type="color" value="${t.color}" style="width:46px;height:30px;padding:2px" /></td>

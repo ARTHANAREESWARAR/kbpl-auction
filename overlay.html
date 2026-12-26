@@ -7,7 +7,7 @@
   <title>KBPL Season 1 — Broadcast OBS Overlay</title>
   <link rel="icon"
     href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
-  <link rel="stylesheet" href="assets/style.css?v=15" />
+  <link rel="stylesheet" href="assets/style.css?v=22" />
   <style>
     /* TRUE TRANSPARENT ROOT FOR OBS BROWSER SOURCE */
     html,
@@ -813,9 +813,9 @@
     </div>
   </div>
 
-  <script src="assets/data.js?v=15"></script>
+  <script src="assets/data.js?v=22"></script>
   <script src="assets/firebase-config.js?v=15"></script>
-  <script src="assets/engine.js?v=21"></script>
+  <script src="assets/engine.js?v=22"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
 
@@ -1095,7 +1095,7 @@
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
               ${top.map((x, i) => `
                 <div class="ov-tcard" style="border-top-width:2px;border-left:6px solid ${tMap[x.teamId]?.color || '#f4b400'};display:flex;justify-content:space-between;align-items:center;">
-                  <div><strong style="font-size:21px">#${i + 1} ${x.name}</strong><div style="font-size:14px;color:var(--muted)">${tMap[x.teamId]?.name || ''}</div></div>
+                  <div><strong style="font-size:21px">#${i + 1} ${x.name}</strong><div style="font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px">${tMap[x.teamId] ? KBPL.renderTeamLogoHTML(tMap[x.teamId], "", 20) : ""}<span>${tMap[x.teamId]?.name || ''}</span></div></div>
                   <strong style="font-size:28px;color:var(--gold-bright)">${KBPL.formatPts(x.soldPoints)}</strong>
                 </div>
               `).join("") || `<div style="text-align:center;font-size:26px;color:var(--muted);grid-column:1/-1">Waiting for first sale…</div>`}
@@ -1135,7 +1135,10 @@
         } else {
           const afterPts = lead ? lead.remaining - state.auction.currentBid : null;
           const basePts = Math.max(p.basePoints || 0, state.rules.basePoints);
-          const trail = (state.auction.bidTrail || []).slice(0, 3).map(b => `<span class="ov-tp">${b.teamCode} ${KBPL.formatPts(b.amount)}</span>`).join("");
+          const trail = (state.auction.bidTrail || []).slice(0, 3).map(b => {
+            const bt = tStats.find(t => t.id === b.teamId || t.code === b.teamCode);
+            return `<span class="ov-tp" style="display:inline-flex;align-items:center;gap:5px">${bt ? KBPL.renderTeamLogoHTML(bt, "", 16) : ""}${b.teamCode} ${KBPL.formatPts(b.amount)}</span>`;
+          }).join("");
           lowerThirdHTML = `
             <div class="lower-third ${newPlayer ? 'anim-up' : ''}">
               ${KBPL.renderPhotoHTML(p, `ov-photo ${newPlayer ? 'anim-photo-in' : ''}`, 48)}

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Live Auction System</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=22" />
   <style>
     body {
       min-height: 100vh;
@@ -121,9 +121,9 @@
     </div>
   </div>
 
-  <script src="assets/data.js"></script>
+  <script src="assets/data.js?v=22"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js"></script>
+  <script src="assets/engine.js?v=22"></script>
   <script>
     const state = KBPL.loadState();
     const sold = state.players.filter(p => p.status === "Sold").length;

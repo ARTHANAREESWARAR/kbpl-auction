@@ -617,9 +617,11 @@
       playerId: player.id,
       playerName: player.name,
       playerSkill: player.skill,
+      teamId: team.id,
       teamName: team.name,
       teamCode: team.code,
       teamColor: team.color,
+      teamLogo: team.logoUrl || "",
       points: player.soldPoints,
     };
     addLog(state, `SOLD! ${player.name} -> ${team.name} for ${formatPts(player.soldPoints)}`, "sold");
