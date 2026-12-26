@@ -755,39 +755,107 @@
     });
     const maxSq = Number(state.rules.maxSquad) || 11;
     const textCol = getContrastText(team.color);
-    const cols = roster.length > 12 ? 5 : 4;
-    const rows = Math.min(5, Math.max(2, Math.ceil(Math.max(1, roster.length) / cols)));
-    const gridClasses = `tsq-grid ${cols === 5 ? "cols-5" : ""} rows-${rows}`;
 
-    const cardsHTML = roster
-      .map((sp) => {
-        const isIcon = sp.status === "ICON";
-        const tag = shortRoleTag(sp);
-        const safeName = String(sp.name || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        return `
-          <div class="tsq-card ${isIcon ? "is-icon" : ""}">
-            <div class="tsq-photo-col">
-              ${renderPhotoHTML(sp, "tsq-photo-frame", 28)}
-              <div class="tsq-role-tag">${tag}</div>
-            </div>
-            <div class="tsq-info-col">
-              <div class="tsq-name-wrap">
-                ${isIcon ? `<span class="tsq-icon-chip">★ ICON</span>` : ""}
-                <div class="tsq-pname">${safeName}</div>
-              </div>
-              <div class="tsq-foot">
-                <span class="tsq-skill-ico" title="${String(sp.skill || "").replace(/"/g, "&quot;")}">${skillIcon(sp.skill)}</span>
-              </div>
-            </div>
+    const escapeName = (val) => String(val || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const escapeAttr = (val) => String(val || "").replace(/"/g, "&quot;");
+
+    function renderSquadCard(sp, extraClass = "") {
+      const tag = shortRoleTag(sp);
+      const isIcon = sp.status === "ICON";
+      return `
+        <div class="tsq-pcard ${isIcon ? "is-icon" : ""} ${extraClass}">
+          <div class="tsq-pcard-photo">
+            ${renderPhotoHTML(sp, "tsq-pcard-frame", extraClass.includes("tsq-hero") ? 58 : 34)}
+            <div class="tsq-pcard-vignette"></div>
+            <span class="tsq-pcard-tag">${tag}</span>
+            <span class="tsq-pcard-ico" title="${escapeAttr(sp.skill)}">${skillIcon(sp.skill)}</span>
           </div>
-        `;
-      })
-      .join("");
+          ${isIcon && extraClass.includes("tsq-hero") ? `<div class="tsq-hero-ribbon">★ ICON PLAYER</div>` : ""}
+          <div class="tsq-pcard-info">
+            ${isIcon && !extraClass.includes("tsq-hero") ? `<span class="tsq-icon-chip">★ ICON</span>` : ""}
+            <div class="tsq-pcard-name">${escapeName(sp.name)}</div>
+            <div class="tsq-pcard-accent" style="background:${isIcon ? "#ffd95b" : team.color}"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function splitRows(list, maxPerRow) {
+      if (!list.length) return [];
+      const rowCount = Math.ceil(list.length / maxPerRow);
+      const base = Math.floor(list.length / rowCount);
+      const rem = list.length % rowCount;
+      const rows = [];
+      let idx = 0;
+      for (let r = 0; r < rowCount; r++) {
+        const take = base + (r < rem ? 1 : 0);
+        rows.push(list.slice(idx, idx + take));
+        idx += take;
+      }
+      return rows;
+    }
+
+    let bodyHTML = "";
+    if (!roster.length) {
+      bodyHTML = `
+        <div class="tsq-empty">
+          ${renderTeamLogoHTML(team, "tsq-empty-logo", 72)}
+          <div class="tsq-empty-title">No players in ${escapeName(team.name)} yet</div>
+          <div class="tsq-empty-sub">Slots Open: ${maxSq}</div>
+        </div>
+      `;
+    } else if (roster.length === 1) {
+      bodyHTML = `
+        <div class="tsq-single-wrap">
+          ${renderSquadCard(roster[0], "tsq-hero tsq-hero-solo")}
+        </div>
+      `;
+    } else if (roster[0].status === "ICON" && roster.length <= 12) {
+      const iconPlayer = roster[0];
+      const others = roster.slice(1);
+      const rows = splitRows(others, 5);
+      const colsPerRow = Math.max(1, ...rows.map((r) => r.length));
+      bodyHTML = `
+        <div class="tsq-lineup-stage">
+          <div class="tsq-hero-col">
+            ${renderSquadCard(iconPlayer, "tsq-hero")}
+          </div>
+          <div class="tsq-rows-col" style="--tsq-cols:${colsPerRow};--tsq-rows:${rows.length}">
+            ${rows
+              .map(
+                (row) => `
+                  <div class="tsq-hrow" style="--row-count:${row.length}">
+                    ${row.map((sp) => renderSquadCard(sp)).join("")}
+                  </div>
+                `
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    } else {
+      const maxPerRow = roster.length <= 12 ? 6 : 6;
+      const rows = splitRows(roster, maxPerRow);
+      const colsPerRow = Math.max(1, ...rows.map((r) => r.length));
+      bodyHTML = `
+        <div class="tsq-rows-col tsq-rows-full" style="--tsq-cols:${colsPerRow};--tsq-rows:${rows.length}">
+          ${rows
+            .map(
+              (row) => `
+                <div class="tsq-hrow" style="--row-count:${row.length}">
+                  ${row.map((sp) => renderSquadCard(sp)).join("")}
+                </div>
+              `
+            )
+            .join("")}
+        </div>
+      `;
+    }
 
     const switcherHTML = tStats
       .map(
         (t) => `
-        <button type="button" class="tsq-sw-btn ${t.id === team.id ? "active" : ""}" onclick="KBPL_openTeamSquad('${t.id}')" title="Show ${String(t.name).replace(/"/g, "&quot;")} Squad">
+        <button type="button" class="tsq-sw-btn ${t.id === team.id ? "active" : ""}" onclick="KBPL_openTeamSquad('${t.id}')" title="Show ${escapeAttr(t.name)} Squad">
           ${renderTeamLogoHTML(t, "", 20)}
           <span>${t.code}</span>
         </button>
@@ -796,34 +864,28 @@
       .join("");
 
     return `
-      <div class="tsq-shell anim-up">
+      <div class="tsq-shell anim-up" style="--team-col:${team.color}">
         <div class="tsq-top-controls">
           <div class="tsq-left-ctrl">
             <button type="button" class="tsq-back-btn" onclick="KBPL_closeTeamSquad()">← Back</button>
           </div>
           <div class="tsq-header-stack">
             <div class="tsq-banner" style="background:${team.color};color:${textCol}">
-              ${renderTeamLogoHTML(team, "tsq-banner-logo", 46)}
-              <div class="tsq-banner-name">${team.name}</div>
+              ${renderTeamLogoHTML(team, "tsq-banner-logo", 48)}
+              <div class="tsq-banner-name">${escapeName(team.name)}</div>
             </div>
-            <div class="tsq-sub-bar">SQUAD</div>
+            <div class="tsq-sub-bar">
+              <span>SQUAD LINEUP</span>
+              <span class="tsq-sub-count">${team.squadCount}/${maxSq}</span>
+            </div>
           </div>
           <div class="tsq-right-ctrl">
-            <span class="tsq-stat-chip">SQUAD <strong>${team.squadCount}/${maxSq}</strong></span>
+            <span class="tsq-stat-chip">${escapeName(state.event.leagueName || "KBPL")} <strong>${escapeName(state.event.season || "S1")}</strong></span>
           </div>
         </div>
 
         <div class="tsq-panel">
-          ${
-            roster.length
-              ? `<div class="${gridClasses}">${cardsHTML}</div>`
-              : `
-                <div class="tsq-empty">
-                  <div class="tsq-empty-title">No players in ${team.name} yet</div>
-                  <div class="tsq-empty-sub">Slots Open: ${maxSq}</div>
-                </div>
-              `
-          }
+          ${bodyHTML}
         </div>
 
         <div class="tsq-switcher">${switcherHTML}</div>
