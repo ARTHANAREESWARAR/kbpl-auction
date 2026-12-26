@@ -756,9 +756,7 @@
     const maxSq = Number(state.rules.maxSquad) || 11;
     const textCol = getContrastText(team.color);
     const cols = roster.length > 12 ? 5 : 4;
-    const showSummaryCard = roster.length > 0 && roster.length < cols * 3 && roster.length >= 1;
-    const totalCards = roster.length + (showSummaryCard ? 1 : 0);
-    const rows = Math.min(5, Math.max(2, Math.ceil(totalCards / cols)));
+    const rows = Math.min(5, Math.max(2, Math.ceil(Math.max(1, roster.length) / cols)));
     const gridClasses = `tsq-grid ${cols === 5 ? "cols-5" : ""} rows-${rows}`;
 
     const cardsHTML = roster
@@ -786,22 +784,6 @@
       })
       .join("");
 
-    const summaryCardHTML = showSummaryCard
-      ? `
-        <div class="tsq-summary-card">
-          <div class="tsq-sum-title">Purse Remaining</div>
-          <div class="tsq-sum-purse">${formatPts(team.remaining)} <span style="font-size:0.55em;color:#ffd95b">PTS</span></div>
-          <div class="purse-bar" style="height:6px;background:rgba(255,255,255,0.18)"><div class="purse-bar-fill" style="width:${team.pctLeft}%;background:${team.color}"></div></div>
-          <div class="tsq-sum-roles">
-            <span class="tsq-sum-pill">BAT ${team.skills.Batter}</span>
-            <span class="tsq-sum-pill">BOWL ${team.skills.Bowler}</span>
-            <span class="tsq-sum-pill">AR ${team.skills["All-rounder"]}</span>
-            <span class="tsq-sum-pill">WK ${team.skills.Keeper}</span>
-          </div>
-        </div>
-      `
-      : "";
-
     const switcherHTML = tStats
       .map(
         (t) => `
@@ -828,18 +810,17 @@
           </div>
           <div class="tsq-right-ctrl">
             <span class="tsq-stat-chip">SQUAD <strong>${team.squadCount}/${maxSq}</strong></span>
-            <span class="tsq-stat-chip">LEFT <strong>${formatPts(team.remaining)}</strong></span>
           </div>
         </div>
 
         <div class="tsq-panel">
           ${
             roster.length
-              ? `<div class="${gridClasses}">${cardsHTML}${summaryCardHTML}</div>`
+              ? `<div class="${gridClasses}">${cardsHTML}</div>`
               : `
                 <div class="tsq-empty">
                   <div class="tsq-empty-title">No players in ${team.name} yet</div>
-                  <div class="tsq-empty-sub">Purse Remaining: ${formatPts(team.remaining)} PTS · Slots Open: ${maxSq}</div>
+                  <div class="tsq-empty-sub">Slots Open: ${maxSq}</div>
                 </div>
               `
           }
