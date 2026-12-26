@@ -433,6 +433,18 @@
     return `<div class="photo-frame ${frameClass}"><span class="photo-initials" style="font-size:${initialsPx}px">${ini}</span></div>`;
   }
 
+  function renderTeamLogoHTML(team, extraClass = "", sizePx = 0) {
+    if (!team) return "";
+    const color = team.color || "#f4b400";
+    const code = String(team.code || initials(team.name || "TM")).slice(0, 3).toUpperCase();
+    const safeAlt = String(team.name || code).replace(/"/g, "&quot;");
+    const sizeStyle = sizePx ? `width:${sizePx}px;height:${sizePx}px;` : "";
+    if (team.logoUrl) {
+      return `<span class="team-logo-wrap ${extraClass}" style="${sizeStyle}border-color:${color}"><img src="${team.logoUrl}" alt="${safeAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'team-logo-fallback\\' style=\\'background:${color}\\'>${code}</span>';}" /></span>`;
+    }
+    return `<span class="team-logo-wrap ${extraClass}" style="${sizeStyle}border-color:${color}"><span class="team-logo-fallback" style="background:${color}">${code}</span></span>`;
+  }
+
   function initials(name) {
     if (!name) return "KB";
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -858,6 +870,7 @@
     getCrop,
     getPhotoImgStyle,
     renderPhotoHTML,
+    renderTeamLogoHTML,
     initials,
     skillIcon,
     computeTeamStats,

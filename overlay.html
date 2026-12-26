@@ -945,7 +945,7 @@
                 <div class="ov-tb-row ${isLead ? 'leading' : ''}" style="${isLead ? `border-left-color:${t.color}` : `border-left-color:${t.color}66`}">
                   <div class="ov-tb-team">
                     <span class="ov-tb-num">${String(i + 1).padStart(2, "0")}.</span>
-                    <span class="ov-tb-dot" style="background:${t.color}"></span>
+                    ${KBPL.renderTeamLogoHTML(t, "", 24)}
                     <span class="ov-tb-name">${t.name}</span>
                   </div>
                   <div class="ov-tb-bal">${KBPL.formatPts(t.remaining)}</div>
@@ -991,7 +991,7 @@
       ticker.style.display = "flex";
       const items = tStats.map(t => `
         <span class="ticker-item">
-          <span class="ticker-dot" style="background:${t.color}"></span>
+          ${KBPL.renderTeamLogoHTML(t, "", 20)}
           <span>${t.name}</span>
           <span class="ticker-pts">${KBPL.formatPts(t.remaining)}</span>
           <span class="ticker-sq">${t.squadCount}/${state.rules.maxSquad}</span>
@@ -1001,12 +1001,16 @@
 
       const lastSold = state.auction.lastSoldInfo;
       if ((mode === "live" || mode === "player") && state.auction.phase === "sold" && lastSold) {
+        const soldTeam = tStats.find(t => t.id === lastSold.teamId || t.code === lastSold.teamCode || t.name === lastSold.teamName);
         stamp.innerHTML = `
           <div class="sold-stamp-overlay" style="background:rgba(12,3,24,0.38)">
             <div class="sold-stamp">SOLD!</div>
-            <div class="sold-banner-detail">
-              <div class="s-team" style="color:${lastSold.teamColor}">${lastSold.teamName} — ${KBPL.formatPts(lastSold.points)} PTS</div>
-              <div class="s-player">${lastSold.playerName}</div>
+            <div class="sold-banner-detail" style="display:flex;align-items:center;gap:14px;justify-content:center">
+              ${soldTeam ? KBPL.renderTeamLogoHTML(soldTeam, "", 48) : ""}
+              <div>
+                <div class="s-team" style="color:${lastSold.teamColor}">${lastSold.teamName} — ${KBPL.formatPts(lastSold.points)} PTS</div>
+                <div class="s-player">${lastSold.playerName}</div>
+              </div>
             </div>
           </div>
         `;
@@ -1025,7 +1029,10 @@
             <div class="ov-tgrid">
               ${tStats.map(t => `
                 <div class="ov-tcard" style="border-top-color:${t.color}">
-                  <div style="font-size:21px;font-weight:900">${t.name}</div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:2px">
+                    ${KBPL.renderTeamLogoHTML(t, "", 40)}
+                    <div style="font-size:19px;font-weight:900;line-height:1.1">${t.name}</div>
+                  </div>
                   <div style="font-size:32px;font-weight:900;color:var(--gold-bright);margin:5px 0">${KBPL.formatPts(t.remaining)}</div>
                   <div class="purse-bar" style="margin-bottom:6px"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
                   <div style="font-size:14px;color:var(--muted)">Squad ${t.squadCount}/${state.rules.maxSquad}</div>
@@ -1041,7 +1048,7 @@
             <div class="ov-tgrid">
               ${tStats.map(t => `
                 <div class="ov-tcard" style="border-top-color:${t.color};padding:12px;">
-                  <div style="font-size:17px;font-weight:900;margin-bottom:5px;display:flex;justify-content:space-between"><span>${t.name}</span><span style="color:var(--gold-bright)">${t.squadCount}/${state.rules.maxSquad}</span></div>
+                  <div style="font-size:15px;font-weight:900;margin-bottom:5px;display:flex;justify-content:space-between;align-items:center;gap:6px"><span style="display:flex;align-items:center;gap:6px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 24)}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</span></span><span style="color:var(--gold-bright);flex-shrink:0">${t.squadCount}/${state.rules.maxSquad}</span></div>
                   ${t.squadAll.slice(0, 11).map(sp => `<div class="ov-sq-item"><span>${sp.status === 'ICON' ? '⭐ ' : ''}${sp.name}</span><strong>${KBPL.formatPts(sp.soldPoints)}</strong></div>`).join("") || `<div style="font-size:12px;color:var(--muted)">No players yet</div>`}
                 </div>
               `).join("")}
@@ -1146,7 +1153,10 @@
                 <div class="ov-bid-num ${newBid ? 'anim-bid-pop' : ''}">${KBPL.formatPts(state.auction.currentBid)}</div>
               </div>
               <div class="ov-lead-block ${newBid && lead ? 'anim-bid-flash' : ''}" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}44,rgba(0,0,0,0.48))` : ''}">
-                <div class="ov-lead-name">${lead ? lead.name : 'Waiting for bid…'}</div>
+                <div style="display:flex;align-items:center;justify-content:center;gap:10px">
+                  ${lead ? KBPL.renderTeamLogoHTML(lead, "", 40) : ""}
+                  <div class="ov-lead-name">${lead ? lead.name : 'Waiting for bid…'}</div>
+                </div>
                 ${lead ? `<div class="ov-lead-left">Left if wins: <strong class="tnum">${KBPL.formatPts(afterPts)}</strong></div>` : ''}
               </div>
             </div>

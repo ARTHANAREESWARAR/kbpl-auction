@@ -624,7 +624,7 @@
           <div class="stage-bid-box" style="${lead ? `border-color:${lead.color}` : ''}">
             <div class="stage-bid-label">${auction.phase === 'sold' ? 'SOLD FOR' : auction.phase === 'unsold' ? 'UNSOLD' : 'CURRENT BID'}</div>
             <div class="stage-bid-val">${KBPL.formatPts(auction.currentBid)}</div>
-            <div class="stage-lead" style="color:${lead ? lead.color : 'var(--muted)'}">${lead ? `Leading: ${lead.name}` : 'Opening bid waiting…'}</div>
+            <div class="stage-lead" style="color:${lead ? lead.color : 'var(--muted)'};display:flex;align-items:center;justify-content:center;gap:6px">${lead ? `${KBPL.renderTeamLogoHTML(lead, "", 22)}<span>Leading: ${lead.name}</span>` : 'Opening bid waiting…'}</div>
             ${lead && auction.phase === 'bidding' ? `<div style="font-size:11.5px;color:#e0d6f5;margin-top:3px;">Left if wins: <strong>${KBPL.formatPts(afterPts)}</strong></div>` : ''}
           </div>
         `;
@@ -641,7 +641,7 @@
         return `
           <button class="team-btn ${isLead ? 'leading' : ''}" ${canBid ? '' : 'disabled'} onclick="handleBid('${t.id}')">
             <span class="stripe" style="background:${t.color}"></span>
-            <div class="tb-top"><span class="tb-name">${t.name}</span><span class="tb-key">${idx + 1}</span></div>
+            <div class="tb-top"><span style="display:flex;align-items:center;gap:7px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 28)}<span class="tb-name">${t.name}</span></span><span class="tb-key">${idx + 1}</span></div>
             <div class="tb-pts">${KBPL.formatPts(t.remaining)} pts</div>
             <div class="tb-sub">Sq: ${t.squadCount}/${rules.maxSquad}</div>
             <div class="purse-bar"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>

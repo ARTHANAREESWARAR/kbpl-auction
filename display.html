@@ -352,7 +352,7 @@
       const lastSold = state.auction.lastSoldInfo;
       const items = tStats.map(t => `
         <span class="ticker-item">
-          <span class="ticker-dot" style="background:${t.color}"></span>
+          ${KBPL.renderTeamLogoHTML(t, "", 20)}
           <span>${t.name}</span>
           <span class="ticker-pts">${KBPL.formatPts(t.remaining)}</span>
           <span class="ticker-sq">${t.squadCount}/${state.rules.maxSquad}</span>
@@ -369,12 +369,16 @@
       const newBid = state.auction.bidSequence !== lastBidSeq;
 
       if ((mode === "live" || mode === "player") && state.auction.phase === "sold" && lastSold) {
+        const soldTeam = tStats.find(t => t.id === lastSold.teamId || t.code === lastSold.teamCode || t.name === lastSold.teamName);
         stamp.innerHTML = `
           <div class="sold-stamp-overlay">
             <div class="sold-stamp">SOLD!</div>
-            <div class="sold-banner-detail">
-              <div class="s-team" style="color:${lastSold.teamColor}">${lastSold.teamName} — ${KBPL.formatPts(lastSold.points)} PTS</div>
-              <div class="s-player">${lastSold.playerName} (${lastSold.playerSkill})</div>
+            <div class="sold-banner-detail" style="display:flex;align-items:center;gap:14px;justify-content:center">
+              ${soldTeam ? KBPL.renderTeamLogoHTML(soldTeam, "", 52) : ""}
+              <div>
+                <div class="s-team" style="color:${lastSold.teamColor}">${lastSold.teamName} — ${KBPL.formatPts(lastSold.points)} PTS</div>
+                <div class="s-player">${lastSold.playerName} (${lastSold.playerSkill})</div>
+              </div>
             </div>
           </div>
         `;
@@ -392,8 +396,13 @@
             <div class="teams-grid">
               ${tStats.map(t => `
                 <div class="team-card" style="border-top-color:${t.color}">
-                  <div class="tc-name">${t.name}</div>
-                  <div class="tc-owner">${t.owner}</div>
+                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
+                    ${KBPL.renderTeamLogoHTML(t, "", 48)}
+                    <div style="min-width:0">
+                      <div class="tc-name" style="line-height:1.12">${t.name}</div>
+                      <div class="tc-owner" style="margin-bottom:0">${t.owner}</div>
+                    </div>
+                  </div>
                   <div class="tc-pts">${KBPL.formatPts(t.remaining)} <span style="font-size:15px;color:var(--muted)">pts left</span></div>
                   <div class="purse-bar" style="margin:8px 0"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
                   <div class="tc-meta">Squad: <strong>${t.squadCount}/${state.rules.maxSquad}</strong></div>
@@ -417,7 +426,7 @@
               ${tStats.map(t => `
                 <div class="sq-card" style="border-top-color:${t.color}">
                   <div class="sq-head">
-                    <strong style="font-size:17px">${t.name}</strong>
+                    <span style="display:flex;align-items:center;gap:8px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 28)}<strong style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</strong></span>
                     <span class="kbpl-badge badge-gold" style="font-size:11px;padding:3px 9px">${t.squadCount}/${state.rules.maxSquad}</span>
                   </div>
                   <div class="sq-list">
@@ -584,7 +593,7 @@
               <div class="bid-amount ${newBid ? 'anim-bid-pop' : ''}">${KBPL.formatPts(state.auction.currentBid)}</div>
               <div class="lead-box" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}33,rgba(0,0,0,0.5))` : ''}">
                 ${lead ? `
-                  <div class="lead-mono" style="background:${lead.color}">${lead.code}</div>
+                  <div style="margin:0 auto 10px;display:flex;justify-content:center">${KBPL.renderTeamLogoHTML(lead, "", 68)}</div>
                   <div class="lead-name">${lead.name}</div>
                   <div class="lead-owner">${lead.owner}</div>
                   <div class="lead-left">Points left if wins: <strong class="tnum">${KBPL.formatPts(afterPts)}</strong></div>

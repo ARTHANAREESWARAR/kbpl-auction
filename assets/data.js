@@ -20,74 +20,74 @@ window.KBPL_DEFAULT_DATA = {
   "teams": [
     {
       "id": "T01",
-      "name": "Team 1 (TBD)",
-      "code": "TM1",
+      "name": "BOUNDARY MAX",
+      "code": "BMX",
       "color": "#8E24AA",
       "owner": "Owner 1",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=12ftp-I-2EU1VUq6hx7WIlzOyujcy18i-&sz=w800",
       "ownerPhoto": ""
     },
     {
       "id": "T02",
-      "name": "Team 2 (TBD)",
-      "code": "TM2",
+      "name": "CRICKET LOVERS",
+      "code": "CLV",
       "color": "#F4B400",
       "owner": "Owner 2",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=1cCKFP8ikpvm9kJnw8tkyuDQAUdI4CemU&sz=w800",
       "ownerPhoto": ""
     },
     {
       "id": "T03",
-      "name": "Team 3 (TBD)",
-      "code": "TM3",
+      "name": "DHARMAPURI DOMINATORS",
+      "code": "DMD",
       "color": "#1E88E5",
       "owner": "Owner 3",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=1VMWMkej0x_vVN0dX3Y6KLAtfOsy4b21G&sz=w800",
       "ownerPhoto": ""
     },
     {
       "id": "T04",
-      "name": "Team 4 (TBD)",
-      "code": "TM4",
+      "name": "MSD KINGS",
+      "code": "MSD",
       "color": "#E53935",
       "owner": "Owner 4",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=1bSYdbvVJxYJsBJXgsHLodjYJkEL2NJ3H&sz=w800",
       "ownerPhoto": ""
     },
     {
       "id": "T05",
-      "name": "Team 5 (TBD)",
-      "code": "TM5",
+      "name": "POWER HOUSE",
+      "code": "PWH",
       "color": "#43A047",
       "owner": "Owner 5",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=1Cu8KG3hpwhekIVVOhszNAGfHLYPgwhNW&sz=w800",
       "ownerPhoto": ""
     },
     {
       "id": "T06",
-      "name": "Team 6 (TBD)",
-      "code": "TM6",
+      "name": "RED DRAGON",
+      "code": "RDR",
       "color": "#FB8C00",
       "owner": "Owner 6",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=1KcbpsQa3SWd5ABNdYzRGnz6Y_EGt5BFG&sz=w800",
       "ownerPhoto": ""
     },
     {
       "id": "T07",
-      "name": "Team 7 (TBD)",
-      "code": "TM7",
+      "name": "SRI SENTHUR CRACKERS",
+      "code": "SSC",
       "color": "#00ACC1",
       "owner": "Owner 7",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=1maX5ZMrIVIMw-1pj0E0dz5ezoNZNCf04&sz=w800",
       "ownerPhoto": ""
     },
     {
       "id": "T08",
-      "name": "Team 8 (TBD)",
-      "code": "TM8",
+      "name": "SS KINGS",
+      "code": "SSK",
       "color": "#CFD8DC",
       "owner": "Owner 8",
-      "logoUrl": "",
+      "logoUrl": "https://drive.google.com/thumbnail?id=1kdYZ1yekmHDrMGSicynotPQptibQXoqu&sz=w800",
       "ownerPhoto": ""
     }
   ],
