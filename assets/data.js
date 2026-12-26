@@ -23,7 +23,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "SS KINGS",
       "code": "SSK",
       "color": "#8E24AA",
-      "owner": "Owner 1",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=1kdYZ1yekmHDrMGSicynotPQptibQXoqu&sz=w800",
       "ownerPhoto": ""
     },
@@ -32,7 +32,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "SRI SENTHUR CRACKERS",
       "code": "SSC",
       "color": "#F4B400",
-      "owner": "Owner 2",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=1maX5ZMrIVIMw-1pj0E0dz5ezoNZNCf04&sz=w800",
       "ownerPhoto": ""
     },
@@ -41,7 +41,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "RED DRAGON",
       "code": "RDR",
       "color": "#1E88E5",
-      "owner": "Owner 3",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=1KcbpsQa3SWd5ABNdYzRGnz6Y_EGt5BFG&sz=w800",
       "ownerPhoto": ""
     },
@@ -50,7 +50,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "POWER HOUSE",
       "code": "PWH",
       "color": "#E53935",
-      "owner": "Owner 4",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=1Cu8KG3hpwhekIVVOhszNAGfHLYPgwhNW&sz=w800",
       "ownerPhoto": ""
     },
@@ -59,7 +59,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "MSD KINGS",
       "code": "MSD",
       "color": "#43A047",
-      "owner": "Owner 5",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=1bSYdbvVJxYJsBJXgsHLodjYJkEL2NJ3H&sz=w800",
       "ownerPhoto": ""
     },
@@ -68,7 +68,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "DHARMAPURI DOMINATORS",
       "code": "DMD",
       "color": "#FB8C00",
-      "owner": "Owner 6",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=1VMWMkej0x_vVN0dX3Y6KLAtfOsy4b21G&sz=w800",
       "ownerPhoto": ""
     },
@@ -77,7 +77,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "CRICKET LOVERS",
       "code": "CLV",
       "color": "#00ACC1",
-      "owner": "Owner 7",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=1cCKFP8ikpvm9kJnw8tkyuDQAUdI4CemU&sz=w800",
       "ownerPhoto": ""
     },
@@ -86,7 +86,7 @@ window.KBPL_DEFAULT_DATA = {
       "name": "BOUNDARY MAX",
       "code": "BMX",
       "color": "#CFD8DC",
-      "owner": "Owner 8",
+      "owner": "",
       "logoUrl": "https://drive.google.com/thumbnail?id=12ftp-I-2EU1VUq6hx7WIlzOyujcy18i-&sz=w800",
       "ownerPhoto": ""
     }

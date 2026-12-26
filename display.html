@@ -319,7 +319,7 @@
     <div class="ticker-viewport"><div class="ticker-track" id="tickerTrack"></div></div>
   </div>
 
-  <script src="assets/data.js?v=24"></script>
+  <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=19"></script>
   <script src="assets/engine.js?v=23"></script>
   <script>
@@ -404,7 +404,7 @@
                     ${KBPL.renderTeamLogoHTML(t, "", 40)}
                     <div style="min-width:0;flex:1">
                       <div class="tc-name">${t.name}</div>
-                      <div class="tc-owner">${t.owner}</div>
+                      ${t.owner ? `<div class="tc-owner">${t.owner}</div>` : ''}
                     </div>
                   </div>
                   <div class="tc-pts">${KBPL.formatPts(t.remaining)} <span style="font-size:clamp(11px,0.9vw,14px);color:var(--muted)">pts left</span></div>
@@ -600,7 +600,7 @@
                 ${lead ? `
                   <div style="margin:0 auto 10px;display:flex;justify-content:center">${KBPL.renderTeamLogoHTML(lead, "", 68)}</div>
                   <div class="lead-name">${lead.name}</div>
-                  <div class="lead-owner">${lead.owner}</div>
+                  ${lead.owner ? `<div class="lead-owner">${lead.owner}</div>` : ''}
                   <div class="lead-left">Points left if wins: <strong class="tnum">${KBPL.formatPts(afterPts)}</strong></div>
                   <div class="purse-bar" style="margin-top:10px;height:9px"><div class="purse-bar-fill" style="width:${afterPct}%;background:${lead.color}"></div></div>
                 ` : `<div class="lead-name" style="color:var(--muted)">Waiting for bid…</div>`}
