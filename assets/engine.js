@@ -778,7 +778,6 @@
                 <div class="tsq-pname">${safeName}</div>
               </div>
               <div class="tsq-foot">
-                <span class="tsq-price">${formatPts(sp.soldPoints)}</span>
                 <span class="tsq-skill-ico" title="${String(sp.skill || "").replace(/"/g, "&quot;")}">${skillIcon(sp.skill)}</span>
               </div>
             </div>
