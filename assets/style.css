@@ -335,10 +335,10 @@ html, body {
   background: rgba(244, 180, 0, 0.2);
 }
 
-/* ---------- Broadcast IPL-Style Horizontal Team Squad Lineup ---------- */
+/* ---------- Broadcast IPL-Style Team Squad View ---------- */
 .tsq-shell {
   width: 100%;
-  max-width: 1800px;
+  max-width: 1760px;
   height: 100%;
   max-height: 100%;
   min-height: 0;
@@ -346,16 +346,15 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 1.1vh, 12px);
+  gap: clamp(6px, 1vh, 10px);
   position: relative;
   pointer-events: auto;
-  --team-col: #f4b400;
 }
 
 .tsq-top-controls {
   width: 100%;
   display: grid;
-  grid-template-columns: minmax(110px, 1fr) auto minmax(110px, 1fr);
+  grid-template-columns: minmax(120px, 1fr) auto minmax(120px, 1fr);
   align-items: center;
   gap: clamp(8px, 1vw, 16px);
   flex-shrink: 0;
@@ -374,6 +373,7 @@ html, body {
   align-items: center;
   gap: 8px;
   justify-content: flex-end;
+  flex-wrap: wrap;
   min-width: 0;
 }
 
@@ -381,12 +381,12 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(14, 5, 28, 0.88);
+  background: rgba(16, 4, 32, 0.85);
   color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.42);
+  border: 2px solid rgba(255, 255, 255, 0.45);
   border-radius: 999px;
   padding: clamp(5px, 0.7vh, 8px) clamp(12px, 1.1vw, 18px);
-  font-size: clamp(11px, 0.82vw, 13px);
+  font-size: clamp(11px, 0.85vw, 13.5px);
   font-weight: 900;
   letter-spacing: 0.7px;
   text-transform: uppercase;
@@ -402,29 +402,29 @@ html, body {
 }
 
 .tsq-stat-chip {
-  background: rgba(10, 22, 48, 0.9);
-  border: 1.5px solid rgba(255, 217, 91, 0.45);
-  border-radius: 999px;
-  padding: clamp(4px, 0.55vh, 6px) clamp(10px, 0.9vw, 14px);
-  font-size: clamp(10px, 0.76vw, 12.5px);
-  font-weight: 900;
-  letter-spacing: 1px;
+  background: rgba(13, 34, 71, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.32);
+  border-radius: 8px;
+  padding: clamp(4px, 0.55vh, 6px) clamp(8px, 0.8vw, 12px);
+  font-size: clamp(10px, 0.78vw, 12.5px);
+  font-weight: 800;
   color: #eaf1ff;
-  text-transform: uppercase;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 .tsq-stat-chip strong {
   color: #ffd95b;
+  font-weight: 900;
 }
 
-/* Broadcast Header Banner */
+/* Header Banner (Matches sample: team-color bar + white end-caps + docked navy SQUAD bar) */
 .tsq-header-stack {
   display: flex;
   flex-direction: column;
   align-items: center;
   min-width: 0;
   max-width: 100%;
-  filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.55));
 }
 
 .tsq-banner {
@@ -433,20 +433,19 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: clamp(10px, 1vw, 16px);
-  padding: clamp(6px, 0.95vh, 11px) clamp(24px, 3vw, 52px);
-  border-radius: 4px;
-  min-width: min(440px, 70vw);
+  padding: clamp(6px, 0.95vh, 11px) clamp(22px, 2.8vw, 48px);
+  border-radius: 3px;
+  min-width: min(420px, 68vw);
   max-width: 100%;
   border-left: clamp(8px, 0.8vw, 13px) solid #ffffff;
   border-right: clamp(8px, 0.8vw, 13px) solid #ffffff;
   overflow: hidden;
-  box-shadow: 0 0 36px color-mix(in srgb, var(--team-col) 55%, transparent);
 }
 .tsq-banner::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.04) 52%, rgba(0, 0, 0, 0.24) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 50%, rgba(0, 0, 0, 0.22) 100%);
   pointer-events: none;
 }
 .tsq-banner > * {
@@ -456,13 +455,13 @@ html, body {
 
 .tsq-banner-logo {
   flex-shrink: 0;
-  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+  filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.45));
 }
 
 .tsq-banner-name {
-  font-size: clamp(19px, 2.4vw, 37px);
+  font-size: clamp(18px, 2.35vw, 36px);
   font-weight: 900;
-  letter-spacing: 1.6px;
+  letter-spacing: 1.4px;
   text-transform: uppercase;
   line-height: 1.05;
   white-space: nowrap;
@@ -475,302 +474,160 @@ html, body {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  background: linear-gradient(180deg, #1b3d7a 0%, #0a1b3d 100%);
+  background: linear-gradient(180deg, #1b3d7a 0%, #0f2552 100%);
   color: #ffffff;
-  font-size: clamp(12px, 1.25vw, 19px);
+  font-size: clamp(13px, 1.45vw, 22px);
   font-weight: 900;
-  letter-spacing: 2.2px;
+  letter-spacing: 2.4px;
   text-transform: uppercase;
-  padding: clamp(3px, 0.5vh, 6px) clamp(22px, 2.6vw, 40px);
-  border-left: clamp(6px, 0.6vw, 10px) solid #ffd95b;
-  border-right: clamp(6px, 0.6vw, 10px) solid #ffd95b;
-  border-top: 2px solid rgba(255, 255, 255, 0.9);
-  border-radius: 0 0 6px 6px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.48);
+  padding: clamp(3px, 0.55vh, 6px) clamp(26px, 3vw, 48px);
+  border-left: clamp(7px, 0.65vw, 11px) solid #ffffff;
+  border-right: clamp(7px, 0.65vw, 11px) solid #ffffff;
+  border-top: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
 }
 
-.tsq-sub-count {
-  background: #ffd95b;
-  color: #120624;
-  font-size: 0.76em;
-  letter-spacing: 0.6px;
-  padding: 2px 8px;
-  border-radius: 999px;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Stadium-Lit Horizontal Glass Stage */
+/* Frosted Silver-White Broadcast Container Panel */
 .tsq-panel {
   width: 100%;
   flex: 1 1 0;
   min-height: 0;
   background:
-    radial-gradient(ellipse at 12% 35%, color-mix(in srgb, var(--team-col) 40%, transparent), transparent 52%),
-    radial-gradient(ellipse at 88% 18%, rgba(255, 217, 91, 0.16), transparent 46%),
-    radial-gradient(ellipse at 55% 95%, rgba(24, 64, 138, 0.45), transparent 55%),
-    repeating-linear-gradient(125deg, rgba(255, 255, 255, 0.024) 0px, rgba(255, 255, 255, 0.024) 2px, transparent 2px, transparent 34px),
-    linear-gradient(160deg, rgba(10, 20, 48, 0.95) 0%, rgba(16, 30, 66, 0.94) 55%, rgba(9, 15, 34, 0.96) 100%);
-  border-top: 3px solid var(--team-col);
-  border-bottom: 3px solid rgba(255, 217, 91, 0.75);
-  border-left: 1px solid rgba(255, 255, 255, 0.18);
-  border-right: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-  padding: clamp(12px, 1.8vh, 22px) clamp(14px, 1.6vw, 24px);
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.68),
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 0 60px rgba(0, 0, 0, 0.28);
+    linear-gradient(135deg, rgba(244, 247, 252, 0.91) 0%, rgba(219, 226, 238, 0.88) 50%, rgba(238, 242, 248, 0.91) 100%);
+  border-top: 4px solid #ffffff;
+  border-bottom: 4px solid #ffffff;
+  border-radius: 6px;
+  padding: clamp(10px, 1.5vh, 18px) clamp(12px, 1.5vw, 24px);
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.58), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
   position: relative;
 }
+.tsq-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(125deg, rgba(20, 40, 80, 0.03) 0px, rgba(20, 40, 80, 0.03) 2px, transparent 2px, transparent 36px);
+  pointer-events: none;
+}
 
-/* Horizontal Hero + Balanced Rows Stage (1 ICON Left + 2×5 Right = 11 Players, Zero Holes!) */
-.tsq-lineup-stage {
+.tsq-grid {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: clamp(205px, 21vw, 320px) minmax(0, 1fr);
-  gap: clamp(12px, 1.5vw, 24px);
-  align-items: stretch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(8px, 1.15vh, 14px) clamp(10px, 1.15vw, 18px);
+  align-content: center;
+}
+.tsq-grid.cols-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.tsq-grid.rows-3 {
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+.tsq-grid.rows-4 {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+.tsq-grid.rows-5 {
+  grid-template-rows: repeat(5, minmax(0, 1fr));
 }
 
-.tsq-hero-col {
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  align-items: stretch;
-}
-
-.tsq-single-wrap {
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.tsq-rows-col {
-  width: 100%;
-  height: 100%;
-  min-width: 0;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(10px, 1.6vh, 18px);
-}
-
-.tsq-hrow {
-  flex: 1 1 0;
-  min-height: 0;
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  gap: clamp(8px, 1vw, 15px);
-}
-
-/* Vertical Broadcast Portrait Card */
-.tsq-pcard {
-  position: relative;
-  flex: 0 1 calc((100% - (var(--tsq-cols, 5) - 1) * clamp(8px, 1vw, 15px)) / var(--tsq-cols, 5));
-  min-width: 0;
-  min-height: 0;
-  max-width: 280px;
-  display: flex;
-  flex-direction: column;
-  border-radius: 10px;
+/* Individual Player Card (Sample: photo left + gold tag, navy/red info right + price + icon) */
+.tsq-card {
+  display: grid;
+  grid-template-columns: minmax(74px, 36%) minmax(0, 1fr);
+  background: #ffffff;
+  border-radius: 3px;
   overflow: hidden;
-  background: linear-gradient(180deg, #132d63 0%, #091833 100%);
-  border: 2px solid rgba(255, 255, 255, 0.28);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  min-height: 0;
+  max-height: clamp(92px, 19vh, 172px);
+  width: 100%;
+  box-shadow: 0 5px 14px rgba(10, 22, 48, 0.28);
+  border: 2px solid #ffffff;
 }
-.tsq-pcard:hover {
-  transform: translateY(-3px);
+
+.tsq-card.is-icon {
   border-color: #ffd95b;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.6), 0 0 18px rgba(255, 217, 91, 0.25);
+  box-shadow: 0 6px 18px rgba(180, 20, 25, 0.42), 0 0 0 1px rgba(244, 180, 0, 0.6);
 }
 
-.tsq-pcard-photo {
+.tsq-photo-col {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  background: linear-gradient(180deg, #f9fafc 0%, #e4e9f2 100%);
   position: relative;
+}
+
+.tsq-photo-frame {
   flex: 1 1 0;
   min-height: 0;
   width: 100%;
-  background:
-    radial-gradient(circle at 50% 35%, #ffffff 0%, #e7ecf4 70%, #cfd9e8 100%);
-  overflow: hidden;
-}
-
-.tsq-pcard-frame {
-  width: 100%;
-  height: 100%;
   border: 0 !important;
   border-radius: 0 !important;
-  background: transparent !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e8edf5 100%) !important;
 }
-.tsq-pcard-frame::after {
+.tsq-photo-frame::after {
   display: none !important;
 }
-.tsq-pcard-frame .photo-initials {
+.tsq-photo-frame .photo-initials {
   color: #163262;
   text-shadow: none;
   font-weight: 900;
 }
 
-.tsq-pcard-vignette {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 34%;
-  background: linear-gradient(to top, rgba(9, 24, 51, 0.72), transparent);
-  pointer-events: none;
-  z-index: 2;
-}
-
-.tsq-pcard-tag {
-  position: absolute;
-  left: 6px;
-  bottom: 6px;
-  z-index: 3;
-  background: linear-gradient(180deg, #ffe37d 0%, #e0b338 100%);
-  color: #171226;
-  font-size: clamp(8.5px, 0.68vw, 11px);
+.tsq-role-tag {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #cfc16f 0%, #b19f47 100%);
+  color: #1a2130;
+  font-size: clamp(9px, 0.78vw, 12px);
   font-weight: 900;
   letter-spacing: 0.6px;
   text-transform: uppercase;
-  padding: 2px 7px;
-  border-radius: 4px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-  line-height: 1.15;
+  text-align: center;
+  padding: clamp(2px, 0.35vh, 4px) 4px;
+  line-height: 1.1;
+  border-top: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-.tsq-pcard-ico {
-  position: absolute;
-  right: 6px;
-  bottom: 5px;
-  z-index: 3;
-  width: clamp(20px, 1.55vw, 26px);
-  height: clamp(20px, 1.55vw, 26px);
-  border-radius: 50%;
-  background: rgba(9, 22, 48, 0.85);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: clamp(11px, 0.85vw, 14px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-}
-
-.tsq-pcard-info {
-  position: relative;
-  flex: 0 0 auto;
-  min-height: clamp(38px, 6vh, 58px);
+.tsq-info-col {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: clamp(5px, 0.7vh, 9px) clamp(6px, 0.7vw, 10px) clamp(7px, 0.95vh, 12px);
-  background: linear-gradient(180deg, #16336d 0%, #091732 100%);
-  text-align: center;
-}
-
-.tsq-pcard-name {
-  font-size: clamp(11.5px, 1.05vw, 17px);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 1.1;
-  letter-spacing: 0.45px;
+  justify-content: space-between;
+  min-width: 0;
+  min-height: 0;
+  background: linear-gradient(135deg, #1d4282 0%, #0d2247 100%);
   color: #ffffff;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  word-break: break-word;
+  position: relative;
 }
 
-.tsq-pcard-accent {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 3.5px;
+.tsq-card.is-icon .tsq-info-col {
+  background: linear-gradient(135deg, #dc2229 0%, #9b0f16 100%);
 }
 
-/* ICON Player Spotlight Hero Card */
-.tsq-pcard.is-icon {
-  background: linear-gradient(180deg, #b8151d 0%, #5c0910 100%);
-  border-color: #ffd95b;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6), 0 0 26px rgba(255, 217, 91, 0.32);
-}
-.tsq-pcard.is-icon .tsq-pcard-vignette {
-  background: linear-gradient(to top, rgba(92, 9, 16, 0.8), transparent);
-}
-.tsq-pcard.is-icon .tsq-pcard-info {
-  background: linear-gradient(180deg, #c91820 0%, #6d0b12 100%);
-}
-
-.tsq-pcard.tsq-hero {
-  flex: 1 1 auto;
-  width: 100%;
-  max-width: none;
-  border-width: 3px;
-  border-radius: 14px;
-}
-.tsq-pcard.tsq-hero-solo {
-  flex: 0 1 clamp(260px, 28vw, 380px);
-  height: 100%;
-  max-height: 460px;
-}
-
-.tsq-hero-ribbon {
-  flex-shrink: 0;
-  text-align: center;
-  background: linear-gradient(90deg, #e0a800 0%, #ffe682 50%, #e0a800 100%);
-  color: #1f0a34;
-  font-size: clamp(10.5px, 0.9vw, 13.5px);
-  font-weight: 900;
-  letter-spacing: 1.6px;
-  text-transform: uppercase;
-  padding: clamp(4px, 0.55vh, 6px) 10px;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
-  z-index: 3;
-}
-
-.tsq-pcard.tsq-hero .tsq-pcard-info {
-  min-height: clamp(58px, 10vh, 92px);
-  padding: clamp(10px, 1.4vh, 16px) 14px;
-}
-.tsq-pcard.tsq-hero .tsq-pcard-name {
-  font-size: clamp(18px, 1.9vw, 30px);
-  letter-spacing: 0.7px;
-}
-.tsq-pcard.tsq-hero .tsq-pcard-tag {
-  font-size: clamp(10.5px, 0.85vw, 13px);
-  padding: 3px 9px;
-  left: 10px;
-  bottom: 10px;
-}
-.tsq-pcard.tsq-hero .tsq-pcard-ico {
-  width: clamp(26px, 2.2vw, 34px);
-  height: clamp(26px, 2.2vw, 34px);
-  font-size: clamp(14px, 1.15vw, 18px);
-  right: 10px;
-  bottom: 9px;
+.tsq-name-wrap {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(4px, 0.7vh, 10px) clamp(8px, 0.85vw, 14px);
+  gap: 2px;
 }
 
 .tsq-icon-chip {
+  align-self: flex-start;
   background: linear-gradient(135deg, #ffd95b, #f4b400);
   color: #1d0932;
-  font-size: clamp(8px, 0.6vw, 9.5px);
+  font-size: clamp(8px, 0.62vw, 10px);
   font-weight: 900;
   letter-spacing: 0.8px;
   padding: 1px 6px;
@@ -779,18 +636,58 @@ html, body {
   line-height: 1.25;
 }
 
-/* Empty State */
+.tsq-pname {
+  font-size: clamp(13px, 1.38vw, 23px);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: 0.35px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.38);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.tsq-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: clamp(3px, 0.45vh, 5px) clamp(8px, 0.85vw, 13px);
+  background: rgba(6, 14, 34, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+.tsq-card.is-icon .tsq-foot {
+  background: rgba(58, 4, 8, 0.42);
+}
+
+.tsq-price {
+  font-size: clamp(11px, 0.95vw, 15px);
+  font-weight: 900;
+  color: #ffd95b;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tsq-skill-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(12px, 0.95vw, 15px);
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+}
+
 .tsq-empty {
+  position: relative;
+  z-index: 1;
   text-align: center;
   padding: 40px 20px;
-  color: #eaf1ff;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-}
-.tsq-empty-logo {
-  filter: drop-shadow(0 8px 22px rgba(0, 0, 0, 0.55));
+  color: #163262;
 }
 .tsq-empty-title {
   font-size: clamp(22px, 2.4vw, 34px);
@@ -800,8 +697,53 @@ html, body {
 }
 .tsq-empty-sub {
   font-size: clamp(14px, 1.15vw, 18px);
+  color: #3f5578;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* Quick Role Summary Card (optional 12th slot for 11-player squad) */
+.tsq-summary-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(4px, 0.7vh, 8px);
+  padding: clamp(8px, 1vh, 14px) clamp(10px, 1vw, 16px);
+  border-radius: 3px;
+  background: linear-gradient(135deg, #163262 0%, #0b1933 100%);
+  border: 2px solid #ffd95b;
+  box-shadow: 0 5px 14px rgba(10, 22, 48, 0.28);
+  color: #ffffff;
+  min-height: 0;
+  max-height: clamp(92px, 19vh, 172px);
+  overflow: hidden;
+}
+.tsq-sum-title {
+  font-size: clamp(9.5px, 0.78vw, 12px);
   color: #ffd95b;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.tsq-sum-purse {
+  font-size: clamp(15px, 1.55vw, 25px);
+  font-weight: 900;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
+}
+.tsq-sum-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tsq-sum-pill {
+  font-size: clamp(9px, 0.72vw, 11.5px);
   font-weight: 800;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 4px;
+  padding: 2px 6px;
+  white-space: nowrap;
 }
 
 /* Quick Team Switcher Row */
@@ -818,10 +760,10 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(14, 5, 28, 0.88);
+  background: rgba(18, 6, 36, 0.86);
   border: 2px solid rgba(255, 255, 255, 0.22);
   border-radius: 999px;
-  padding: clamp(3px, 0.45vh, 5px) clamp(9px, 0.85vw, 13px) clamp(3px, 0.45vh, 5px) 5px;
+  padding: clamp(3px, 0.45vh, 5px) clamp(8px, 0.8vw, 12px) clamp(3px, 0.45vh, 5px) 5px;
   color: #efe7fa;
   font-size: clamp(10px, 0.78vw, 12.5px);
   font-weight: 800;
@@ -838,10 +780,10 @@ html, body {
   background: #ffffff;
   color: #140724;
   border-color: #ffd95b;
-  box-shadow: 0 0 18px rgba(255, 217, 91, 0.5);
+  box-shadow: 0 0 16px rgba(255, 217, 91, 0.45);
 }
 
-/* Responsive mobile / portrait for Team Squad Lineup */
+/* Responsive mobile / portrait for Team Squad View */
 @media (max-width: 1050px), (orientation: portrait) {
   .tsq-shell {
     height: auto;
@@ -872,36 +814,27 @@ html, body {
     overflow: visible;
     padding: 12px;
   }
-  .tsq-lineup-stage {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .tsq-grid, .tsq-grid.cols-5, .tsq-grid.rows-3, .tsq-grid.rows-4, .tsq-grid.rows-5 {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: 108px;
+    gap: 8px;
   }
-  .tsq-hero-col {
-    justify-content: center;
+  .tsq-card {
+    grid-template-columns: 64px minmax(0, 1fr);
   }
-  .tsq-pcard.tsq-hero {
-    max-width: 260px;
-    aspect-ratio: 3 / 4;
-  }
-  .tsq-rows-col {
-    gap: 10px;
-  }
-  .tsq-hrow {
-    flex-wrap: wrap;
-    flex: none;
-  }
-  .tsq-pcard {
-    flex: 1 1 calc(33.33% - 10px);
-    min-width: 125px;
-    aspect-ratio: 3 / 4;
+  .tsq-pname {
+    font-size: clamp(11.5px, 2.9vw, 15px);
   }
 }
 @media (max-width: 520px) {
-  .tsq-pcard {
-    flex: 1 1 calc(50% - 8px);
-    min-width: 115px;
+  .tsq-grid, .tsq-grid.cols-5, .tsq-grid.rows-3, .tsq-grid.rows-4, .tsq-grid.rows-5 {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 96px;
   }
 }
+
 
 /* ---------- Broadcast Top 10 Auction Picks (Descending) ---------- */
 .top10-wrap {
