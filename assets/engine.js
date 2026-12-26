@@ -468,8 +468,8 @@
     const { rules, teams, players } = state;
     const minSq = Number(rules.minSquad) || 11;
     const maxSq = Number(rules.maxSquad) || 11;
-    const purse = Number(rules.teamPurse) || 10000;
-    const basePts = Number(rules.basePoints) || 100;
+    const purse = Number(rules.teamPurse) || 100000;
+    const basePts = Number(rules.basePoints) || 1000;
 
     return teams.map((team) => {
       const iconPlayers = players.filter((p) => p.teamId === team.id && p.status === "ICON");
@@ -525,7 +525,7 @@
   function getNextBidAmount(state) {
     const player = getActivePlayer(state);
     if (!player) return 0;
-    const base = Math.max(Number(player.basePoints) || 0, Number(state.rules.basePoints) || 100);
+    const base = Math.max(Number(player.basePoints) || 0, Number(state.rules.basePoints) || 1000);
     if (!state.auction.leadingTeamId || state.auction.currentBid <= 0) {
       return base;
     }
@@ -533,7 +533,7 @@
       state.auction.currentBid < Number(state.rules.bidSwitchAt)
         ? Number(state.rules.bidInc1)
         : Number(state.rules.bidInc2);
-    return state.auction.currentBid + (inc || 100);
+    return state.auction.currentBid + (inc || 500);
   }
 
   function pushHistory(state) {
@@ -556,7 +556,7 @@
     if (!p) return state;
     pushHistory(state);
     state.auction.activePlayerId = p.id;
-    state.auction.currentBid = Math.max(Number(p.basePoints) || 0, Number(state.rules.basePoints) || 100);
+    state.auction.currentBid = Math.max(Number(p.basePoints) || 0, Number(state.rules.basePoints) || 1000);
     state.auction.leadingTeamId = null;
     state.auction.bidTrail = [];
     state.auction.phase = "bidding";
