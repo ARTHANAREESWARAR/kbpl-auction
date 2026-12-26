@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast Display (1920×1080)</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=23" />
+  <link rel="stylesheet" href="assets/style.css?v=24" />
   <style>
     html, body {
       width: 100vw; height: 100vh; overflow: hidden;
@@ -321,9 +321,29 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=19"></script>
-  <script src="assets/engine.js?v=24"></script>
+  <script src="assets/engine.js?v=25"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
+
+    window.KBPL_openTeamSquad = function (teamId) {
+      const st = KBPL.loadState();
+      KBPL.showTeamSquad(st, teamId);
+      render(st);
+    };
+    window.KBPL_closeTeamSquad = function () {
+      const st = KBPL.loadState();
+      KBPL.closeTeamSquad(st);
+      render(st);
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const st = KBPL.loadState();
+        if (st.auction.displayMode === "teamSquad") {
+          KBPL.closeTeamSquad(st);
+          render(st);
+        }
+      }
+    });
 
     function tickClock() {
       document.getElementById("clockPill").textContent = new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
@@ -354,19 +374,25 @@
 
       const lastSold = state.auction.lastSoldInfo;
       const lastSoldTeam = lastSold ? tStats.find(t => t.id === lastSold.teamId || t.code === lastSold.teamCode || t.name === lastSold.teamName) : null;
-      const items = tStats.map(t => `
-        <span class="ticker-item">
+      const mode = state.auction.displayMode;
+      const tickerLabel = document.getElementById("tickerLabel");
+      if (tickerLabel) {
+        tickerLabel.textContent = mode === "teamSquad" ? `${state.event.leagueName || "KBPL"} ${state.event.season || "S1"}` : "TEAM PURSES";
+      }
+      const lastSoldHTML = lastSold ? `<span class="ticker-item team-clickable" onclick="KBPL_openTeamSquad('${lastSoldTeam ? lastSoldTeam.id : ""}')" style="border-color:#00e676;background:rgba(0,230,118,0.16)">🎉 <strong>${lastSold.playerName}</strong> SOLD TO ${lastSoldTeam ? KBPL.renderTeamLogoHTML(lastSoldTeam, "", 18) : ""} <strong>${lastSold.teamCode}</strong> FOR ${KBPL.formatPts(lastSold.points)} PTS</span>` : "";
+      const teamItems = tStats.map(t => `
+        <span class="ticker-item team-clickable" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad">
           ${KBPL.renderTeamLogoHTML(t, "", 20)}
           <span>${t.name}</span>
           <span class="ticker-pts">${KBPL.formatPts(t.remaining)}</span>
           <span class="ticker-sq">${t.squadCount}/${state.rules.maxSquad}</span>
         </span>
-      `).join("") + (lastSold ? `<span class="ticker-item" style="border-color:#00e676;background:rgba(0,230,118,0.16)">🎉 LAST SOLD: <strong>${lastSold.playerName}</strong> → ${lastSoldTeam ? KBPL.renderTeamLogoHTML(lastSoldTeam, "", 18) : ""} ${lastSold.teamCode} (${KBPL.formatPts(lastSold.points)})</span>` : "");
+      `).join("");
+      const items = mode === "teamSquad" ? (lastSoldHTML + teamItems) : (teamItems + lastSoldHTML);
       document.getElementById("tickerTrack").innerHTML = items + items;
 
       const stage = document.getElementById("stage");
       const stamp = document.getElementById("stampLayer");
-      const mode = state.auction.displayMode;
       const p = KBPL.getActivePlayer(state);
       const lead = tStats.find(t => t.id === state.auction.leadingTeamId);
       const newPlayer = state.auction.playerSequence !== lastPlayerSeq;
@@ -393,13 +419,15 @@
         stamp.innerHTML = "";
       }
 
-      if (mode === "teams") {
+      if (mode === "teamSquad") {
+        stage.innerHTML = KBPL.renderTeamSquadBroadcastHTML(state, state.auction.selectedTeamId);
+      } else if (mode === "teams") {
         stage.innerHTML = `
           <div class="slide-wrap anim-up">
-            <div class="slide-title">Franchise Purses &amp; Squad Status</div>
+            <div class="slide-title">Franchise Purses &amp; Squad Status <span style="font-size:0.48em;color:var(--muted);letter-spacing:0.6px;display:block;margin-top:2px">Click any team name to view squad</span></div>
             <div class="teams-grid">
               ${tStats.map(t => `
-                <div class="team-card" style="border-top-color:${t.color}">
+                <div class="team-card team-clickable" style="border-top-color:${t.color}" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad">
                   <div style="display:flex;align-items:center;gap:10px;margin-bottom:2px">
                     ${KBPL.renderTeamLogoHTML(t, "", 40)}
                     <div style="min-width:0;flex:1">
@@ -425,10 +453,10 @@
       } else if (mode === "squads") {
         stage.innerHTML = `
           <div class="slide-wrap anim-up">
-            <div class="slide-title">Team Squads (${soldCount + iconCount} Assigned)</div>
+            <div class="slide-title">Team Squads (${soldCount + iconCount} Assigned) <span style="font-size:0.48em;color:var(--muted);letter-spacing:0.6px;display:block;margin-top:2px">Click any team name to open full squad view</span></div>
             <div class="squads-grid">
               ${tStats.map(t => `
-                <div class="sq-card" style="border-top-color:${t.color}">
+                <div class="sq-card team-clickable" style="border-top-color:${t.color}" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad">
                   <div class="sq-head">
                     <span style="display:flex;align-items:center;gap:6px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 22)}<strong style="font-size:clamp(11px,0.95vw,14.5px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</strong></span>
                     <span class="kbpl-badge badge-gold" style="font-size:10px;padding:2px 7px;flex-shrink:0">${t.squadCount}/${state.rules.maxSquad}</span>

@@ -53,7 +53,9 @@
         phase: "idle", // idle | bidding | sold | unsold
         lastSoldInfo: null,
         bidTrail: [], // [{ teamId, teamCode, teamName, color, amount }]
-        displayMode: "live", // live | player | teams | squads | topbuys | unsold | prize | sponsors | hide
+        displayMode: "live", // live | player | teams | squads | teamSquad | topbuys | unsold | prize | sponsors | hide
+        selectedTeamId: null,
+        prevDisplayMode: "live",
         bidSequence: 0,
         playerSequence: 0,
         soundEnabled: true,
@@ -66,6 +68,8 @@
 
   function normalizeLoadedState(parsed) {
     if (!parsed.auction.bidTrail) parsed.auction.bidTrail = [];
+    if (parsed.auction.selectedTeamId === undefined) parsed.auction.selectedTeamId = null;
+    if (!parsed.auction.prevDisplayMode) parsed.auction.prevDisplayMode = "live";
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
     });
@@ -694,8 +698,157 @@
 
   function setDisplayMode(state, mode) {
     state.auction.displayMode = mode;
+    if (mode !== "teamSquad") state.auction.prevDisplayMode = mode;
     saveState(state);
     return state;
+  }
+
+  function showTeamSquad(state, teamId) {
+    if (!teamId || !state.teams.some((t) => t.id === teamId)) return state;
+    if (state.auction.displayMode !== "teamSquad") {
+      state.auction.prevDisplayMode = state.auction.displayMode || "live";
+    }
+    state.auction.selectedTeamId = teamId;
+    state.auction.displayMode = "teamSquad";
+    saveState(state);
+    return state;
+  }
+
+  function closeTeamSquad(state) {
+    const prev = state.auction.prevDisplayMode;
+    state.auction.displayMode = prev && prev !== "teamSquad" ? prev : "live";
+    state.auction.selectedTeamId = null;
+    saveState(state);
+    return state;
+  }
+
+  function shortRoleTag(p) {
+    const s = String((p && p.skill) || "").toLowerCase();
+    const hasBat = s.includes("batsman") || s.includes("batter");
+    const hasBowl = s.includes("bowler");
+    const hasWk = s.includes("wicket keeper") || s.includes("keeper") || s.includes("wk") || !!(p && p.alsoWk);
+    if (hasBat && hasBowl) return hasWk ? "AR·WK" : "AR";
+    if (hasWk && !hasBowl) return "WK";
+    if (hasBowl) return hasWk ? "BWL·WK" : "BOWL";
+    if (hasBat) return "BAT";
+    return "PLR";
+  }
+
+  function getContrastText(hex) {
+    const clean = String(hex || "").replace("#", "");
+    if (clean.length !== 6) return "#ffffff";
+    const r = parseInt(clean.slice(0, 2), 16);
+    const g = parseInt(clean.slice(2, 4), 16);
+    const b = parseInt(clean.slice(4, 6), 16);
+    const yiq = (r * 299 + g * 587 + b * 114) / 1000;
+    return yiq >= 165 ? "#140724" : "#ffffff";
+  }
+
+  function renderTeamSquadBroadcastHTML(state, teamId) {
+    const tStats = computeTeamStats(state);
+    const team = tStats.find((t) => t.id === teamId) || tStats[0];
+    if (!team) return "";
+    const roster = [...team.squadAll].sort((a, b) => {
+      if (a.status === "ICON" && b.status !== "ICON") return -1;
+      if (b.status === "ICON" && a.status !== "ICON") return 1;
+      return (Number(b.soldPoints) || 0) - (Number(a.soldPoints) || 0);
+    });
+    const maxSq = Number(state.rules.maxSquad) || 11;
+    const textCol = getContrastText(team.color);
+    const cols = roster.length > 12 ? 5 : 4;
+    const showSummaryCard = roster.length > 0 && roster.length < cols * 3 && roster.length >= 1;
+    const totalCards = roster.length + (showSummaryCard ? 1 : 0);
+    const rows = Math.min(5, Math.max(2, Math.ceil(totalCards / cols)));
+    const gridClasses = `tsq-grid ${cols === 5 ? "cols-5" : ""} rows-${rows}`;
+
+    const cardsHTML = roster
+      .map((sp) => {
+        const isIcon = sp.status === "ICON";
+        const tag = shortRoleTag(sp);
+        const safeName = String(sp.name || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        return `
+          <div class="tsq-card ${isIcon ? "is-icon" : ""}">
+            <div class="tsq-photo-col">
+              ${renderPhotoHTML(sp, "tsq-photo-frame", 28)}
+              <div class="tsq-role-tag">${tag}</div>
+            </div>
+            <div class="tsq-info-col">
+              <div class="tsq-name-wrap">
+                ${isIcon ? `<span class="tsq-icon-chip">★ ICON</span>` : ""}
+                <div class="tsq-pname">${safeName}</div>
+              </div>
+              <div class="tsq-foot">
+                <span class="tsq-price">${formatPts(sp.soldPoints)}</span>
+                <span class="tsq-skill-ico" title="${String(sp.skill || "").replace(/"/g, "&quot;")}">${skillIcon(sp.skill)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const summaryCardHTML = showSummaryCard
+      ? `
+        <div class="tsq-summary-card">
+          <div class="tsq-sum-title">Purse Remaining</div>
+          <div class="tsq-sum-purse">${formatPts(team.remaining)} <span style="font-size:0.55em;color:#ffd95b">PTS</span></div>
+          <div class="purse-bar" style="height:6px;background:rgba(255,255,255,0.18)"><div class="purse-bar-fill" style="width:${team.pctLeft}%;background:${team.color}"></div></div>
+          <div class="tsq-sum-roles">
+            <span class="tsq-sum-pill">BAT ${team.skills.Batter}</span>
+            <span class="tsq-sum-pill">BOWL ${team.skills.Bowler}</span>
+            <span class="tsq-sum-pill">AR ${team.skills["All-rounder"]}</span>
+            <span class="tsq-sum-pill">WK ${team.skills.Keeper}</span>
+          </div>
+        </div>
+      `
+      : "";
+
+    const switcherHTML = tStats
+      .map(
+        (t) => `
+        <button type="button" class="tsq-sw-btn ${t.id === team.id ? "active" : ""}" onclick="KBPL_openTeamSquad('${t.id}')" title="Show ${String(t.name).replace(/"/g, "&quot;")} Squad">
+          ${renderTeamLogoHTML(t, "", 20)}
+          <span>${t.code}</span>
+        </button>
+      `
+      )
+      .join("");
+
+    return `
+      <div class="tsq-shell anim-up">
+        <div class="tsq-top-controls">
+          <div class="tsq-left-ctrl">
+            <button type="button" class="tsq-back-btn" onclick="KBPL_closeTeamSquad()">← Back</button>
+          </div>
+          <div class="tsq-header-stack">
+            <div class="tsq-banner" style="background:${team.color};color:${textCol}">
+              ${renderTeamLogoHTML(team, "tsq-banner-logo", 46)}
+              <div class="tsq-banner-name">${team.name}</div>
+            </div>
+            <div class="tsq-sub-bar">SQUAD</div>
+          </div>
+          <div class="tsq-right-ctrl">
+            <span class="tsq-stat-chip">SQUAD <strong>${team.squadCount}/${maxSq}</strong></span>
+            <span class="tsq-stat-chip">LEFT <strong>${formatPts(team.remaining)}</strong></span>
+          </div>
+        </div>
+
+        <div class="tsq-panel">
+          ${
+            roster.length
+              ? `<div class="${gridClasses}">${cardsHTML}${summaryCardHTML}</div>`
+              : `
+                <div class="tsq-empty">
+                  <div class="tsq-empty-title">No players in ${team.name} yet</div>
+                  <div class="tsq-empty-sub">Purse Remaining: ${formatPts(team.remaining)} PTS · Slots Open: ${maxSq}</div>
+                </div>
+              `
+          }
+        </div>
+
+        <div class="tsq-switcher">${switcherHTML}</div>
+      </div>
+    `;
   }
 
   const SFX = {
@@ -893,6 +1046,11 @@
     assignIcon,
     undo,
     setDisplayMode,
+    showTeamSquad,
+    closeTeamSquad,
+    shortRoleTag,
+    getContrastText,
+    renderTeamSquadBroadcastHTML,
     parseCSV,
     exportSquadsCSV,
     subscribe,

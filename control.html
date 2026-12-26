@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=23" />
+  <link rel="stylesheet" href="assets/style.css?v=24" />
   <style>
     body {
       min-height: 100vh;
@@ -293,6 +293,11 @@
           <span style="font-size:11px;color:var(--muted);text-transform:none">Updates Display &amp; OBS Overlay instantly</span>
         </h3>
         <div class="mode-bar" id="modeBar"></div>
+        <h3 style="margin-top:12px;margin-bottom:8px;">
+          <span>Show Single Team Squad Graphic</span>
+          <span style="font-size:11px;color:var(--muted);text-transform:none">Click any team name to show broadcast squad</span>
+        </h3>
+        <div class="mode-bar" id="teamSquadBar"></div>
       </div>
 
       <div class="panel">
@@ -455,7 +460,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=24"></script>
+  <script src="assets/engine.js?v=25"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -694,8 +699,19 @@
       document.getElementById("modeBar").innerHTML = MODES.map(m => `
         <button class="btn btn-dark mode-btn ${state.auction.displayMode === m.id ? 'active' : ''}" onclick="setMode('${m.id}')">${m.label}</button>
       `).join("");
+      const sqBar = document.getElementById("teamSquadBar");
+      if (sqBar) {
+        const isSqView = state.auction.displayMode === "teamSquad";
+        sqBar.innerHTML = state.teams.map(t => `
+          <button class="btn btn-dark mode-btn ${isSqView && state.auction.selectedTeamId === t.id ? 'active' : ''}" style="border-left:4px solid ${t.color};padding:6px 11px;font-size:12.5px" onclick="showSquad('${t.id}')">
+            ${safeTeamLogo(t, 20)}<span>${t.name}</span>
+          </button>
+        `).join("") + (isSqView ? `<button class="btn btn-red" style="padding:6px 12px;font-size:12.5px" onclick="closeSquad()">✕ Close Squad</button>` : "");
+      }
     }
     function setMode(mode) { KBPL.setDisplayMode(state, mode); renderModes(); }
+    function showSquad(teamId) { KBPL.showTeamSquad(state, teamId); renderModes(); }
+    function closeSquad() { KBPL.closeTeamSquad(state); renderModes(); }
 
     function renderLog() {
       document.getElementById("logBox").innerHTML = (state.log || []).slice(0, 25).map(l =>

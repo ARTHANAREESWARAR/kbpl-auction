@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast OBS Overlay</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=23" />
+  <link rel="stylesheet" href="assets/style.css?v=24" />
   <style>
     /* TRUE TRANSPARENT ROOT FOR OBS BROWSER SOURCE */
     html,
@@ -301,6 +301,7 @@
       border: 2.5px solid var(--gold-main);
       background: linear-gradient(180deg, rgba(22, 6, 44, 0.97) 0%, rgba(12, 3, 26, 0.98) 100%);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
+      pointer-events: auto;
     }
 
     .ov-tb-head {
@@ -571,6 +572,16 @@
       overflow: hidden;
     }
 
+    .ov-tsq-wrap {
+      position: fixed;
+      inset: clamp(48px, 6.2vh, 66px) clamp(16px, 2.2vw, 36px) clamp(68px, 8.6vh, 80px) clamp(16px, 2.2vw, 36px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      overflow: hidden;
+    }
+
     .ov-break-title {
       text-align: center;
       font-size: clamp(18px, 2.6vh, 36px);
@@ -760,6 +771,12 @@
         overflow-y: auto;
       }
 
+      .ov-tsq-wrap {
+        inset: 46px 10px 52px 10px;
+        align-items: flex-start;
+        overflow-y: auto;
+      }
+
       .ov-tgrid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
@@ -840,9 +857,29 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=15"></script>
-  <script src="assets/engine.js?v=24"></script>
+  <script src="assets/engine.js?v=25"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
+
+    window.KBPL_openTeamSquad = function (teamId) {
+      const st = KBPL.loadState();
+      KBPL.showTeamSquad(st, teamId);
+      render(st);
+    };
+    window.KBPL_closeTeamSquad = function () {
+      const st = KBPL.loadState();
+      KBPL.closeTeamSquad(st);
+      render(st);
+    };
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const st = KBPL.loadState();
+        if (st.auction.displayMode === "teamSquad") {
+          KBPL.closeTeamSquad(st);
+          render(st);
+        }
+      }
+    });
 
     function spawnConfetti(color = "#ffd95b") {
       const colors = [color, "#ffd95b", "#00e676", "#ffffff", "#9e70d6"];
@@ -967,7 +1004,7 @@
             ${tStats.map((t, i) => {
               const isLead = leadId && t.id === leadId;
               return `
-                <div class="ov-tb-row ${isLead ? 'leading' : ''}" style="${isLead ? `border-left-color:${t.color}` : `border-left-color:${t.color}66`}">
+                <div class="ov-tb-row team-clickable ${isLead ? 'leading' : ''}" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad" style="${isLead ? `border-left-color:${t.color}` : `border-left-color:${t.color}66`}">
                   <div class="ov-tb-team">
                     <span class="ov-tb-num">${String(i + 1).padStart(2, "0")}.</span>
                     ${KBPL.renderTeamLogoHTML(t, "", 24)}
@@ -1003,7 +1040,7 @@
         return;
       }
 
-      const showLiveCams = !["hide", "teams", "squads", "prize", "sponsors", "topbuys"].includes(mode);
+      const showLiveCams = !["hide", "teams", "squads", "teamSquad", "prize", "sponsors", "topbuys"].includes(mode);
       setLayersVisible(true, showLiveCams);
 
       const soldCount = state.players.filter(x => x.status === "Sold").length;
@@ -1015,16 +1052,17 @@
 
       ticker.style.display = "flex";
       const items = tStats.map(t => `
-        <span class="ticker-item">
+        <span class="ticker-item team-clickable" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad">
           ${KBPL.renderTeamLogoHTML(t, "", 20)}
           <span>${t.name}</span>
           <span class="ticker-pts">${KBPL.formatPts(t.remaining)}</span>
           <span class="ticker-sq">${t.squadCount}/${state.rules.maxSquad}</span>
         </span>
       `).join("");
-      document.getElementById("tickerTrack").innerHTML = items + items;
-
       const lastSold = state.auction.lastSoldInfo;
+      const lastSoldTeam = lastSold ? tStats.find(t => t.id === lastSold.teamId || t.code === lastSold.teamCode || t.name === lastSold.teamName) : null;
+      const lastSoldHTML = lastSold ? `<span class="ticker-item team-clickable" onclick="KBPL_openTeamSquad('${lastSoldTeam ? lastSoldTeam.id : ""}')" style="border-color:#00e676;background:rgba(0,230,118,0.16)">🎉 <strong>${lastSold.playerName}</strong> SOLD TO ${lastSoldTeam ? KBPL.renderTeamLogoHTML(lastSoldTeam, "", 18) : ""} <strong>${lastSold.teamCode}</strong> FOR ${KBPL.formatPts(lastSold.points)} PTS</span>` : "";
+      document.getElementById("tickerTrack").innerHTML = (mode === "teamSquad" ? (lastSoldHTML + items) : items) + (mode === "teamSquad" ? (lastSoldHTML + items) : items);
       if ((mode === "live" || mode === "player") && state.auction.phase === "sold" && lastSold) {
         const soldTeam = tStats.find(t => t.id === lastSold.teamId || t.code === lastSold.teamCode || t.name === lastSold.teamName);
         stamp.innerHTML = `
@@ -1047,13 +1085,15 @@
       }
       lastPhase = state.auction.phase || "";
 
-      if (mode === "teams") {
+      if (mode === "teamSquad") {
+        root.innerHTML = topHud + `<div class="ov-tsq-wrap">${KBPL.renderTeamSquadBroadcastHTML(state, state.auction.selectedTeamId)}</div>`;
+      } else if (mode === "teams") {
         root.innerHTML = topHud + `
           <div class="ov-break-panel anim-up">
             <div class="ov-break-title">Franchise Purses &amp; Squads</div>
             <div class="ov-tgrid grid-2x4">
               ${tStats.map(t => `
-                <div class="ov-tcard" style="border-top-color:${t.color};justify-content:space-between">
+                <div class="ov-tcard team-clickable" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad" style="border-top-color:${t.color};justify-content:space-between">
                   <div style="display:flex;align-items:center;gap:9px;min-width:0">
                     ${KBPL.renderTeamLogoHTML(t, "", 36)}
                     <div style="font-size:clamp(13px,1.2vw,18px);font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</div>
@@ -1072,7 +1112,7 @@
             <div class="ov-break-title">Team Squads</div>
             <div class="ov-tgrid grid-2x4">
               ${tStats.map(t => `
-                <div class="ov-tcard" style="border-top-color:${t.color};padding:clamp(6px,0.9vh,10px) clamp(8px,0.8vw,12px);">
+                <div class="ov-tcard team-clickable" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad" style="border-top-color:${t.color};padding:clamp(6px,0.9vh,10px) clamp(8px,0.8vw,12px);">
                   <div style="font-size:clamp(11px,0.95vw,14px);font-weight:900;margin-bottom:3px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-shrink:0"><span style="display:flex;align-items:center;gap:6px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 22)}<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</span></span><span style="color:var(--gold-bright);flex-shrink:0">${t.squadCount}/${state.rules.maxSquad}</span></div>
                   <div class="ov-sq-list">
                     ${t.squadAll.slice(0, 11).map(sp => `<div class="ov-sq-item" style="${sp.status === 'ICON' ? 'background:rgba(244,180,0,0.18);color:var(--gold-bright);font-weight:800' : ''}"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${sp.status === 'ICON' ? '⭐ ' : ''}${sp.name}</span><strong style="flex-shrink:0">${KBPL.formatPts(sp.soldPoints)}</strong></div>`).join("") || `<div style="font-size:11px;color:var(--muted)">No players yet</div>`}
