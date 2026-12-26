@@ -452,15 +452,22 @@
     return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
   }
 
+  const ROLE_ICONS = {
+    bat: `<svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;display:inline-block" aria-hidden="true"><rect x="10.2" y="2" width="3.6" height="7" rx="1" transform="rotate(38 12 12)" fill="#e8c391"/><rect x="8.8" y="8" width="6.4" height="13" rx="1.6" transform="rotate(38 12 12)" fill="#d4a056" stroke="#7c4d18" stroke-width="1"/></svg>`,
+    bowl: `<svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;display:inline-block" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#d92b3a" stroke="#fff" stroke-opacity="0.7" stroke-width="1.2"/><path d="M7.5 4.8c2.6 4.2 2.6 10.2 0 14.4M16.5 4.8c-2.6 4.2-2.6 10.2 0 14.4" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 1.6"/></svg>`,
+    ar: `<svg viewBox="0 0 24 24" width="14" height="14" style="vertical-align:-2px;display:inline-block" aria-hidden="true"><rect x="9.6" y="1.5" width="3.2" height="6.5" rx="1" transform="rotate(38 10 12)" fill="#e8c391"/><rect x="8.4" y="7" width="5.6" height="12" rx="1.4" transform="rotate(38 10 12)" fill="#d4a056" stroke="#7c4d18" stroke-width="0.9"/><circle cx="17" cy="17" r="5" fill="#d92b3a" stroke="#fff" stroke-width="1"/><path d="M14.2 13.4c1.6 2.2 1.6 5 0 7.2" fill="none" stroke="#fff" stroke-width="0.9" stroke-dasharray="1.3 1.1"/></svg>`,
+    wk: `🧤`,
+  };
+
   function skillIcon(skill) {
     const s = String(skill || "").toLowerCase();
     const hasBat = s.includes("batsman") || s.includes("batter");
     const hasBowl = s.includes("bowler");
     const hasWk = s.includes("wicket keeper") || s.includes("keeper") || s.includes("wk");
-    if (hasBat && hasBowl) return "⚡";
-    if (hasWk && !hasBowl) return "🧤";
-    if (hasBowl) return "🎯";
-    if (hasBat) return "🏏";
+    if (hasBat && hasBowl) return ROLE_ICONS.ar;
+    if (hasWk && !hasBowl) return ROLE_ICONS.wk;
+    if (hasBowl) return ROLE_ICONS.bowl;
+    if (hasBat) return ROLE_ICONS.bat;
     return "👤";
   }
 

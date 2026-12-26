@@ -321,7 +321,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=19"></script>
-  <script src="assets/engine.js?v=23"></script>
+  <script src="assets/engine.js?v=24"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
 
@@ -411,10 +411,10 @@
                   <div class="purse-bar" style="margin:4px 0"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
                   <div class="tc-meta">Squad: <strong>${t.squadCount}/${state.rules.maxSquad}</strong></div>
                   <div class="skill-pills">
-                    <span class="sk-pill" title="Batsman">🏏 ${t.skills.Batter}</span>
-                    <span class="sk-pill" title="Bowler">🎯 ${t.skills.Bowler}</span>
-                    <span class="sk-pill" title="Batsman, Bowler">⚡ ${t.skills["All-rounder"]}</span>
-                    <span class="sk-pill" title="Wicket Keeper">🧤 ${t.skills.Keeper}</span>
+                    <span class="sk-pill" title="Batsman">${KBPL.skillIcon('Batsman')} BAT ${t.skills.Batter}</span>
+                    <span class="sk-pill" title="Bowler">${KBPL.skillIcon('Bowler')} BOWL ${t.skills.Bowler}</span>
+                    <span class="sk-pill" title="All-rounder (Batsman, Bowler)">${KBPL.skillIcon('Batsman, Bowler')} AR ${t.skills["All-rounder"]}</span>
+                    <span class="sk-pill" title="Wicket Keeper">🧤 WK ${t.skills.Keeper}</span>
                   </div>
                   ${t.iconPlayers.length ? `<div class="tc-icon">⭐ ICON: ${t.iconPlayers[0].name}</div>` : ''}
                 </div>
