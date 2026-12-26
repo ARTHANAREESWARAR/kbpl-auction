@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast Display (1920×1080)</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=26" />
+  <link rel="stylesheet" href="assets/style.css?v=27" />
   <style>
     html, body {
       width: 100vw; height: 100vh; overflow: hidden;
@@ -321,7 +321,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=19"></script>
-  <script src="assets/engine.js?v=28"></script>
+  <script src="assets/engine.js?v=29"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
 
@@ -475,41 +475,7 @@
           </div>
         `;
       } else if (mode === "topbuys") {
-        const top = state.players.filter(x => (x.status === "Sold" || x.status === "ICON") && x.soldPoints > 0)
-          .sort((a, b) => b.soldPoints - a.soldPoints).slice(0, 9);
-        const tMap = {}; state.teams.forEach(t => (tMap[t.id] = t));
-        const medals = ["🥇", "🥈", "🥉"];
-        stage.innerHTML = `
-          <div class="slide-wrap anim-up">
-            <div class="slide-title">Top Buys So Far</div>
-            ${top.length ? `
-              <div class="podium-row">
-                ${top.slice(0, 3).map((x, i) => `
-                  <div class="podium-card" style="border-color:${tMap[x.teamId]?.color || '#f4b400'}">
-                    ${KBPL.renderPhotoHTML(x, "pod-photo", 30)}
-                    <div>
-                      <div style="font-size:15px;font-weight:900;color:var(--gold-bright)">${medals[i]} #${i+1} · ${x.status}</div>
-                      <div style="font-size:24px;font-weight:900;line-height:1.15;margin:4px 0">${x.name}</div>
-                      <div style="font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px">${tMap[x.teamId] ? KBPL.renderTeamLogoHTML(tMap[x.teamId], "", 20) : ""}<span>${tMap[x.teamId]?.name || ''}</span></div>
-                      <div style="font-size:32px;font-weight:900;color:var(--gold-bright);margin-top:4px">${KBPL.formatPts(x.soldPoints)}</div>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>
-              <div class="rank-list">
-                ${top.slice(3).map((x, i) => `
-                  <div class="rank-item">
-                    <div style="display:flex;align-items:center;gap:12px;">
-                      ${KBPL.renderPhotoHTML(x, "rank-photo", 18)}
-                      <div><strong>#${i+4} ${x.name}</strong><div style="font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px">${tMap[x.teamId] ? KBPL.renderTeamLogoHTML(tMap[x.teamId], "", 18) : ""}<span>${tMap[x.teamId]?.name || ''} · ${x.skill}</span></div></div>
-                    </div>
-                    <div class="rank-pts">${KBPL.formatPts(x.soldPoints)}</div>
-                  </div>
-                `).join("")}
-              </div>
-            ` : `<div style="text-align:center;font-size:32px;color:var(--muted)">Waiting for first sale…</div>`}
-          </div>
-        `;
+        stage.innerHTML = KBPL.renderTopBuysHTML(state, 10);
       } else if (mode === "unsold") {
         const unsold = state.players.filter(x => x.status === "Unsold");
         stage.innerHTML = `

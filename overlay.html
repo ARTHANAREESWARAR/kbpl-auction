@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast OBS Overlay</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=26" />
+  <link rel="stylesheet" href="assets/style.css?v=27" />
   <style>
     /* TRUE TRANSPARENT ROOT FOR OBS BROWSER SOURCE */
     html,
@@ -857,7 +857,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=15"></script>
-  <script src="assets/engine.js?v=28"></script>
+  <script src="assets/engine.js?v=29"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
 
@@ -1154,21 +1154,7 @@
           </div>
         `;
       } else if (mode === "topbuys") {
-        const top = state.players.filter(x => (x.status === "Sold" || x.status === "ICON") && x.soldPoints > 0).sort((a, b) => b.soldPoints - a.soldPoints).slice(0, 8);
-        const tMap = {}; state.teams.forEach(t => (tMap[t.id] = t));
-        root.innerHTML = topHud + `
-          <div class="ov-break-panel anim-up">
-            <div class="ov-break-title">Top Buys</div>
-            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:14px;">
-              ${top.map((x, i) => `
-                <div class="ov-tcard" style="border-top-width:2px;border-left:6px solid ${tMap[x.teamId]?.color || '#f4b400'};display:flex;justify-content:space-between;align-items:center;">
-                  <div><strong style="font-size:21px">#${i + 1} ${x.name}</strong><div style="font-size:14px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px">${tMap[x.teamId] ? KBPL.renderTeamLogoHTML(tMap[x.teamId], "", 20) : ""}<span>${tMap[x.teamId]?.name || ''}</span></div></div>
-                  <strong style="font-size:28px;color:var(--gold-bright)">${KBPL.formatPts(x.soldPoints)}</strong>
-                </div>
-              `).join("") || `<div style="text-align:center;font-size:26px;color:var(--muted);grid-column:1/-1">Waiting for first sale…</div>`}
-            </div>
-          </div>
-        `;
+        root.innerHTML = topHud + `<div class="ov-break-panel anim-up">${KBPL.renderTopBuysHTML(state, 10)}</div>`;
       } else {
         const stageHTML = `
           <div class="ov-bcast-grid">

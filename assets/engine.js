@@ -893,6 +893,75 @@
     `;
   }
 
+  function renderTopBuysHTML(state, limit = 10) {
+    const tMap = {};
+    (state.teams || []).forEach((t) => (tMap[t.id] = t));
+    const top = (state.players || [])
+      .filter((x) => (x.status === "Sold" || x.status === "ICON") && Number(x.soldPoints) > 0)
+      .sort((a, b) => {
+        const diff = (Number(b.soldPoints) || 0) - (Number(a.soldPoints) || 0);
+        if (diff !== 0) return diff;
+        if (a.status !== b.status) return a.status === "Sold" ? -1 : 1;
+        return String(a.name || "").localeCompare(String(b.name || ""));
+      })
+      .slice(0, limit);
+
+    const medals = ["🥇", "🥈", "🥉"];
+    const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    if (!top.length) {
+      return `
+        <div class="slide-wrap anim-up">
+          <div class="slide-title">Top ${limit} Auction Picks</div>
+          <div style="text-align:center;font-size:clamp(22px,2.4vw,32px);color:var(--muted);padding:40px 16px">Waiting for first sale…</div>
+        </div>
+      `;
+    }
+
+    const leftCol = top.slice(0, 5);
+    const rightCol = top.slice(5, 10);
+
+    function renderRow(x, rank) {
+      const team = tMap[x.teamId];
+      const tColor = (team && team.color) || "#f4b400";
+      const isTop3 = rank <= 3;
+      const isIcon = x.status === "ICON";
+      const clickAttr = team ? `onclick="KBPL_openTeamSquad('${team.id}')" title="Click to view ${String(team.name).replace(/"/g, "&quot;")} squad"` : "";
+      return `
+        <div class="top10-row ${isTop3 ? `top-${rank}` : ""} ${team ? "team-clickable" : ""}" style="border-left-color:${tColor}" ${clickAttr}>
+          <div class="top10-rank ${isTop3 ? `rank-${rank}` : ""}">${medals[rank - 1] || `#${rank}`}</div>
+          ${renderPhotoHTML(x, "top10-photo", 18)}
+          <div class="top10-info">
+            <div class="top10-name-line">
+              <span class="top10-name">${esc(x.name)}</span>
+              <span class="top10-chip ${isIcon ? "chip-icon" : "chip-sold"}">${isIcon ? "ICON" : "SOLD"}</span>
+            </div>
+            <div class="top10-meta">
+              ${team ? renderTeamLogoHTML(team, "", 18) : ""}
+              <span class="top10-team">${esc(team ? team.name : "—")}</span>
+              <span class="top10-sep">·</span>
+              <span class="top10-skill">${skillIcon(x.skill)} ${esc(shortRoleTag(x))}</span>
+            </div>
+          </div>
+          <div class="top10-pts">${formatPts(x.soldPoints)}</div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="top10-wrap anim-up">
+        <div class="top10-title">
+          <span>Top ${limit} Auction Picks</span>
+          <span class="top10-sub">Highest to Lowest Points</span>
+        </div>
+        <div class="top10-cols">
+          <div class="top10-col">${leftCol.map((x, i) => renderRow(x, i + 1)).join("")}</div>
+          <div class="top10-col">${rightCol.map((x, i) => renderRow(x, i + 6)).join("")}</div>
+        </div>
+      </div>
+    `;
+  }
+
   const SFX = {
     ctx: null,
     getCtx() {
@@ -1093,6 +1162,7 @@
     shortRoleTag,
     getContrastText,
     renderTeamSquadBroadcastHTML,
+    renderTopBuysHTML,
     parseCSV,
     exportSquadsCSV,
     subscribe,
