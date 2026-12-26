@@ -284,7 +284,7 @@
           <button class="btn btn-dark" id="btnUndo" onclick="handleUndo()">↩️ UNDO (Z)</button>
           <button class="btn btn-purple" onclick="openIconQuick()">⭐ Assign ICON</button>
         </div>
-        <div class="shortcut-hint">Shortcuts: <code>1</code>–<code>8</code> Team Bid · <code>S</code> Sold · <code>U</code> Unsold · <code>Z</code> Undo · <code>R</code> Random Player</div>
+        <div class="shortcut-hint">Shortcuts: <code>S</code> Sold · <code>U</code> Unsold · <code>Z</code> Undo · <code>R</code> Random Player</div>
       </div>
 
       <div class="panel">
@@ -582,6 +582,19 @@
       loadPlayer(pool[Math.floor(Math.random() * pool.length)].id);
     }
 
+    function safeTeamLogo(team, sizePx) {
+      if (KBPL && typeof KBPL.renderTeamLogoHTML === "function") {
+        return KBPL.renderTeamLogoHTML(team, "", sizePx);
+      }
+      if (!team) return "";
+      const color = team.color || "#f4b400";
+      const code = String(team.code || "TM").slice(0, 3).toUpperCase();
+      if (team.logoUrl) {
+        return `<span class="team-logo-wrap" style="width:${sizePx}px;height:${sizePx}px;border-color:${color}"><img src="${team.logoUrl}" alt="${code}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%" /></span>`;
+      }
+      return `<span class="team-logo-wrap" style="width:${sizePx}px;height:${sizePx}px;border-color:${color};background:${color};display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:10px;font-weight:900">${code}</span>`;
+    }
+
     function renderStage() {
       const box = document.getElementById("stageTop");
       const p = KBPL.getActivePlayer(state);
@@ -605,7 +618,7 @@
         const afterPts = lead ? lead.remaining - auction.currentBid : null;
         const trail = (auction.bidTrail || []).slice(0, 5).map((b, i) => {
           const bt = tStats.find(t => t.id === b.teamId || t.code === b.teamCode);
-          return `<span class="trail-pill ${i === 0 ? 'top' : ''}">${bt ? KBPL.renderTeamLogoHTML(bt, "", 16) : `<span class="ticker-dot" style="background:${b.color};width:8px;height:8px"></span>`}${b.teamCode} ${KBPL.formatPts(b.amount)}</span>`;
+          return `<span class="trail-pill ${i === 0 ? 'top' : ''}">${bt ? safeTeamLogo(bt, 16) : `<span class="ticker-dot" style="background:${b.color};width:8px;height:8px"></span>`}${b.teamCode} ${KBPL.formatPts(b.amount)}</span>`;
         }).join("");
         box.innerHTML = `
           <div class="stage-photo-wrap">
@@ -625,7 +638,7 @@
           <div class="stage-bid-box" style="${lead ? `border-color:${lead.color}` : ''}">
             <div class="stage-bid-label">${auction.phase === 'sold' ? 'SOLD FOR' : auction.phase === 'unsold' ? 'UNSOLD' : 'CURRENT BID'}</div>
             <div class="stage-bid-val">${KBPL.formatPts(auction.currentBid)}</div>
-            <div class="stage-lead" style="color:${lead ? lead.color : 'var(--muted)'};display:flex;align-items:center;justify-content:center;gap:6px">${lead ? `${KBPL.renderTeamLogoHTML(lead, "", 22)}<span>Leading: ${lead.name}</span>` : 'Opening bid waiting…'}</div>
+            <div class="stage-lead" style="color:${lead ? lead.color : 'var(--muted)'};display:flex;align-items:center;justify-content:center;gap:6px">${lead ? `${safeTeamLogo(lead, 22)}<span>Leading: ${lead.name}</span>` : 'Opening bid waiting…'}</div>
             ${lead && auction.phase === 'bidding' ? `<div style="font-size:11.5px;color:#e0d6f5;margin-top:3px;">Left if wins: <strong>${KBPL.formatPts(afterPts)}</strong></div>` : ''}
           </div>
         `;
@@ -642,7 +655,7 @@
         return `
           <button class="team-btn ${isLead ? 'leading' : ''}" ${canBid ? '' : 'disabled'} onclick="handleBid('${t.id}')">
             <span class="stripe" style="background:${t.color}"></span>
-            <div class="tb-top"><span style="display:flex;align-items:center;gap:7px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 28)}<span class="tb-name">${t.name}</span></span><span class="tb-key">${idx + 1}</span></div>
+            <div class="tb-top"><span style="display:flex;align-items:center;gap:7px;min-width:0">${safeTeamLogo(t, 28)}<span class="tb-name">${t.name}</span></span></div>
             <div class="tb-pts">${KBPL.formatPts(t.remaining)} pts</div>
             <div class="tb-sub">Sq: ${t.squadCount}/${rules.maxSquad}</div>
             <div class="purse-bar"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
@@ -852,7 +865,7 @@
 
       document.getElementById("adminTeamsBody").innerHTML = KBPL.computeTeamStats(state).map((t, i) => `
         <tr>
-          <td><span style="display:inline-flex;align-items:center;gap:6px">${KBPL.renderTeamLogoHTML(t, "", 24)}<span>${t.id}</span></span></td>
+          <td><span style="display:inline-flex;align-items:center;gap:6px">${safeTeamLogo(t, 24)}<span>${t.id}</span></span></td>
           <td><input id="tn_${i}" value="${t.name}" style="width:160px" /></td>
           <td><input id="tc_${i}" value="${t.code}" style="width:65px" /></td>
           <td><input id="tcol_${i}" type="color" value="${t.color}" style="width:46px;height:30px;padding:2px" /></td>
@@ -999,10 +1012,7 @@
       if (["input", "select", "textarea"].includes(tag)) return;
       if (document.getElementById("cropModal").style.display === "flex") return;
       const k = e.key.toLowerCase();
-      if (k >= "1" && k <= "8") {
-        const team = state.teams[Number(k) - 1];
-        if (team) handleBid(team.id);
-      } else if (k === "s") handleSold();
+      if (k === "s") handleSold();
       else if (k === "u") handleUnsold();
       else if (k === "z") handleUndo();
       else if (k === "r") pickRandom();
