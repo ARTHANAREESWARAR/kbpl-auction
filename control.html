@@ -781,8 +781,18 @@
 
     // Quick ICON modal
     function openIconQuick() {
-      document.getElementById("iconPlayerSel").innerHTML = state.players.filter(p => p.status !== "Sold").map(p => `<option value="${p.id}">${p.name} (${p.skill})</option>`).join("");
+      const sel = document.getElementById("iconPlayerSel");
+      const active = KBPL.getActivePlayer(state);
+      const list = state.players.filter(p => p.status !== "Sold");
+      sel.innerHTML = list.map(p => `<option value="${p.id}">${p.name} (${p.skill})</option>`).join("");
+      if (active && list.some(p => p.id === active.id)) {
+        sel.value = active.id;
+      }
       document.getElementById("iconTeamSel").innerHTML = state.teams.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
+      if (active && active.status === "ICON" && active.teamId) {
+        document.getElementById("iconTeamSel").value = active.teamId;
+        document.getElementById("iconPtsInput").value = active.soldPoints || 1500;
+      }
       document.getElementById("iconModal").style.display = "flex";
     }
     function confirmIcon() {
