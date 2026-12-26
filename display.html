@@ -133,34 +133,37 @@
     .lead-left strong { color: var(--gold-bright); font-size: clamp(18px, 1.6vw, 26px); }
 
     /* Break Slides */
-    .slide-wrap { width: 100%; max-width: 1700px; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 18px; }
-    .slide-title { text-align: center; font-size: 42px; font-weight: 900; color: var(--gold-bright); letter-spacing: 1.5px; text-transform: uppercase; }
-    .teams-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .slide-wrap { width: 100%; max-width: 1760px; height: 100%; max-height: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: clamp(8px, 1.4vh, 16px); }
+    .slide-title { text-align: center; font-size: clamp(20px, 3vh, 38px); font-weight: 900; color: var(--gold-bright); letter-spacing: 1.2px; text-transform: uppercase; line-height: 1.1; flex-shrink: 0; }
+    .teams-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.3vh, 16px) clamp(10px, 1.1vw, 18px); flex: 1 1 0; min-height: 0; }
     .team-card {
       background: var(--glass); border: 2px solid rgba(255, 217, 91, 0.42);
-      border-top-width: 9px; border-radius: 20px; padding: 18px 20px; box-shadow: var(--shadow);
+      border-top-width: 7px; border-radius: 16px; padding: clamp(9px, 1.5vh, 16px) clamp(11px, 1.1vw, 18px); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 0; overflow: hidden;
     }
-    .tc-name { font-size: 22px; font-weight: 900; }
-    .tc-owner { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
-    .tc-pts { font-size: 34px; font-weight: 900; color: var(--gold-bright); font-variant-numeric: tabular-nums; }
-    .tc-meta { font-size: 14px; color: #eee6f9; margin: 6px 0; }
-    .skill-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .sk-pill { font-size: 12px; font-weight: 800; background: rgba(255,255,255,0.09); border-radius: 6px; padding: 3px 8px; }
+    .tc-name { font-size: clamp(13.5px, 1.22vw, 20px); font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+    .tc-owner { font-size: clamp(10.5px, 0.78vw, 13px); color: var(--muted); margin-bottom: 0; }
+    .tc-pts { font-size: clamp(20px, 2.8vh, 32px); font-weight: 900; color: var(--gold-bright); font-variant-numeric: tabular-nums; line-height: 1.08; }
+    .tc-meta { font-size: clamp(11px, 0.85vw, 13.5px); color: #eee6f9; margin: 2px 0; }
+    .skill-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 3px; }
+    .sk-pill { font-size: clamp(10px, 0.78vw, 12px); font-weight: 800; background: rgba(255,255,255,0.09); border-radius: 6px; padding: 2px 7px; }
     .tc-icon {
-      margin-top: 9px; font-size: 13px; background: rgba(244, 180, 0, 0.18);
-      border: 1px solid rgba(244, 180, 0, 0.5); border-radius: 8px;
-      padding: 5px 10px; color: var(--gold-bright); font-weight: 800;
+      margin-top: clamp(4px, 0.7vh, 8px); font-size: clamp(10.5px, 0.85vw, 13px); background: rgba(244, 180, 0, 0.18);
+      border: 1px solid rgba(244, 180, 0, 0.5); border-radius: 7px;
+      padding: clamp(3px, 0.55vh, 5px) 9px; color: var(--gold-bright); font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
 
-    /* Team Squads Slide */
-    .squads-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; max-height: calc(100vh - 250px); }
+    /* Team Squads Slide — fits all 8 teams × 11 players cleanly with zero clipping */
+    .squads-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(6px, 1vh, 12px) clamp(8px, 0.9vw, 14px); flex: 1 1 0; min-height: 0; }
     .sq-card {
       background: var(--glass); border: 2px solid rgba(255, 217, 91, 0.35);
-      border-top-width: 7px; border-radius: 16px; padding: 14px; overflow: hidden;
+      border-top-width: 6px; border-radius: 14px; padding: clamp(6px, 0.9vh, 10px) clamp(8px, 0.8vw, 12px);
+      display: flex; flex-direction: column; min-height: 0; overflow: hidden;
     }
-    .sq-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.14); }
-    .sq-list { display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; }
-    .sq-item { display: flex; justify-content: space-between; gap: 6px; background: rgba(255,255,255,0.05); padding: 4px 8px; border-radius: 6px; }
+    .sq-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; padding-bottom: 4px; border-bottom: 1px solid rgba(255,255,255,0.14); flex-shrink: 0; }
+    .sq-list { flex: 1 1 0; min-height: 0; display: grid; grid-template-rows: repeat(11, minmax(0, 1fr)); gap: 2px; font-size: clamp(9.5px, 1.15vh, 12.5px); }
+    .sq-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(255,255,255,0.05); padding: 1px 6px; border-radius: 4px; min-height: 0; line-height: 1.05; overflow: hidden; }
     .sq-item.icon { background: rgba(244,180,0,0.18); color: var(--gold-bright); font-weight: 800; }
 
     /* Top Buys Podium + Grid */
@@ -397,15 +400,15 @@
             <div class="teams-grid">
               ${tStats.map(t => `
                 <div class="team-card" style="border-top-color:${t.color}">
-                  <div style="display:flex;align-items:center;gap:12px;margin-bottom:6px">
-                    ${KBPL.renderTeamLogoHTML(t, "", 48)}
-                    <div style="min-width:0">
-                      <div class="tc-name" style="line-height:1.12">${t.name}</div>
-                      <div class="tc-owner" style="margin-bottom:0">${t.owner}</div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:2px">
+                    ${KBPL.renderTeamLogoHTML(t, "", 40)}
+                    <div style="min-width:0;flex:1">
+                      <div class="tc-name">${t.name}</div>
+                      <div class="tc-owner">${t.owner}</div>
                     </div>
                   </div>
-                  <div class="tc-pts">${KBPL.formatPts(t.remaining)} <span style="font-size:15px;color:var(--muted)">pts left</span></div>
-                  <div class="purse-bar" style="margin:8px 0"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
+                  <div class="tc-pts">${KBPL.formatPts(t.remaining)} <span style="font-size:clamp(11px,0.9vw,14px);color:var(--muted)">pts left</span></div>
+                  <div class="purse-bar" style="margin:4px 0"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
                   <div class="tc-meta">Squad: <strong>${t.squadCount}/${state.rules.maxSquad}</strong></div>
                   <div class="skill-pills">
                     <span class="sk-pill" title="Batsman">🏏 ${t.skills.Batter}</span>
@@ -427,8 +430,8 @@
               ${tStats.map(t => `
                 <div class="sq-card" style="border-top-color:${t.color}">
                   <div class="sq-head">
-                    <span style="display:flex;align-items:center;gap:8px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 28)}<strong style="font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</strong></span>
-                    <span class="kbpl-badge badge-gold" style="font-size:11px;padding:3px 9px">${t.squadCount}/${state.rules.maxSquad}</span>
+                    <span style="display:flex;align-items:center;gap:6px;min-width:0">${KBPL.renderTeamLogoHTML(t, "", 22)}<strong style="font-size:clamp(11px,0.95vw,14.5px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</strong></span>
+                    <span class="kbpl-badge badge-gold" style="font-size:10px;padding:2px 7px;flex-shrink:0">${t.squadCount}/${state.rules.maxSquad}</span>
                   </div>
                   <div class="sq-list">
                     ${t.squadAll.slice(0, 11).map(sp => `
