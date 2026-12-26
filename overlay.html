@@ -5,8 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast OBS Overlay</title>
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
   <link rel="stylesheet" href="assets/style.css?v=23" />
   <style>
     /* TRUE TRANSPARENT ROOT FOR OBS BROWSER SOURCE */
@@ -985,7 +984,7 @@
       const unsoldCount = state.players.filter(x => x.status === "Unsold").length;
       const topHud = `
         <div class="ov-top-left">SOLD <strong>${soldCount}/${state.players.length}</strong> · UNSOLD <strong>${unsoldCount}</strong></div>
-        <div class="ov-top-right"><span class="live-dot"></span><span>KBPL S1 · LIVE AUCTION</span></div>
+        <div class="ov-top-right"><img src="assets/kbpl-logo.jpg" alt="KBPL" style="width:24px;height:24px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold-main)" /><span class="live-dot"></span><span>KBPL S1 · LIVE AUCTION</span></div>
       `;
 
       ticker.style.display = "flex";
@@ -1127,6 +1126,7 @@
         if (!p) {
           lowerThirdHTML = `
             <div class="lower-third ov-idle-lt">
+              <img src="assets/kbpl-logo.jpg" alt="KBPL" style="height:calc(100% - 8px);width:auto;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:2.5px solid var(--gold-main);box-shadow:0 6px 20px rgba(0,0,0,0.5)" />
               <span class="kbpl-badge badge-gold">KBPL Season 1</span>
               <span style="font-size:clamp(20px,2vw,34px);font-weight:900;color:#fff">Live Player Auction</span>
               <span style="font-size:clamp(13px,1.1vw,18px);color:var(--muted);font-weight:700">· Waiting for next player…</span>

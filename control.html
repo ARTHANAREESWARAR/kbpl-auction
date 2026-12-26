@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23481a75'/><text x='32' y='44' font-size='34' text-anchor='middle'>🏆</text></svg>" />
+  <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
   <link rel="stylesheet" href="assets/style.css?v=23" />
   <style>
     body {
@@ -227,7 +227,7 @@
 </head>
 <body>
   <div class="topbar">
-    <div class="brand">🏆 KBPL LIVE AUCTION CONTROL</div>
+    <div class="brand" style="display:flex;align-items:center;gap:10px"><img src="assets/kbpl-logo.jpg" alt="KBPL" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--gold-main)" /><span>KBPL LIVE AUCTION CONTROL</span></div>
     <div class="tabs">
       <button class="tab-btn active" id="tabLiveBtn" onclick="switchTab('live')">Live Auction</button>
       <button class="tab-btn" id="tabAdminBtn" onclick="switchTab('admin')">Admin Setup &amp; Edit</button>
@@ -607,7 +607,7 @@
 
       if (!p) {
         box.innerHTML = `
-          <div class="stage-photo-wrap"><div class="photo-frame stage-photo"><span class="photo-initials" style="font-size:32px">KBPL</span></div></div>
+          <div class="stage-photo-wrap"><div class="photo-frame stage-photo" style="padding:0"><img src="assets/kbpl-logo.jpg" alt="KBPL" style="width:100%;height:100%;object-fit:cover;display:block" /></div></div>
           <div>
             <div style="font-size:23px;font-weight:900;color:var(--gold-bright)">Select a player to start bidding</div>
             <div style="color:var(--muted);margin-top:6px">Click a player on the left or press <strong>R</strong> for a random pick.</div>
