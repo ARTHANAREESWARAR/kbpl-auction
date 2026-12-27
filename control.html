@@ -389,6 +389,193 @@
       padding: 11px 18px; border-radius: 12px; font-weight: 700;
       box-shadow: var(--shadow); z-index: 120; display: none;
     }
+
+    /* =====================================================================
+       LIGHT MODE THEME (Control Console & Admin Setup Only)
+       ===================================================================== */
+    body.theme-light {
+      background:
+        radial-gradient(ellipse at 12% 0%, rgba(168, 85, 247, 0.14), transparent 46%),
+        radial-gradient(ellipse at 88% 4%, rgba(245, 184, 0, 0.16), transparent 42%),
+        linear-gradient(160deg, #f6f3fc 0%, #ebe5f7 56%, #f8f6fd 100%);
+      color: #1c1033;
+    }
+    body.theme-light .topbar {
+      background: linear-gradient(90deg, #ffffff, #f6f1fc, #ffffff);
+      border-bottom: 2px solid #d99b00;
+      box-shadow: 0 6px 22px rgba(45, 20, 88, 0.1);
+    }
+    body.theme-light .brand {
+      background: linear-gradient(180deg, #3c136f 0%, #6b21a8 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    body.theme-light .tab-btn {
+      background: #f3effa; color: #2a1252;
+      border-color: rgba(76, 29, 149, 0.24);
+    }
+    body.theme-light .tab-btn:hover { background: #e8def8; border-color: #6d28d9; }
+    body.theme-light .tab-btn.active {
+      background: linear-gradient(135deg, #f5b800, #ffd54f);
+      color: #1c0b33; border-color: #d99b00;
+    }
+    body.theme-light .btn-dark {
+      background: #f3effa; color: #231144;
+      border: 1px solid rgba(76, 29, 149, 0.22);
+    }
+    body.theme-light .btn-dark:hover:not(:disabled) { background: #e6dcf7; }
+    body.theme-light .kpi-ribbon {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid rgba(76, 29, 149, 0.14);
+    }
+    body.theme-light .kpi-box {
+      background: #ffffff;
+      border-color: rgba(76, 29, 149, 0.15);
+      border-top-color: #d99b00;
+      box-shadow: 0 4px 12px rgba(45, 20, 88, 0.06);
+    }
+    body.theme-light .kpi-lbl { color: #5b4b7a; }
+    body.theme-light .kpi-val { color: #3c136f; }
+    body.theme-light .kpi-box.warn { background: #fff8e1; border-color: #f59e0b; border-top-color: #f59e0b; }
+    body.theme-light .kpi-box.warn .kpi-val { color: #b45309 !important; }
+    body.theme-light .kpi-box.ok { background: #ecfdf5; border-color: #10b981; border-top-color: #10b981; }
+    body.theme-light .kpi-box.ok .kpi-val { color: #047857 !important; }
+    body.theme-light .panel {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(76, 29, 149, 0.16);
+      box-shadow: 0 10px 28px rgba(45, 20, 88, 0.08);
+    }
+    body.theme-light .panel h3 {
+      color: #4c1d95;
+      border-bottom-color: rgba(76, 29, 149, 0.14);
+    }
+    body.theme-light .panel h3 span[style*="var(--muted)"],
+    body.theme-light .panel p[style*="var(--muted)"],
+    body.theme-light label[style*="var(--muted)"] {
+      color: #5b4b7a !important;
+    }
+    body.theme-light input,
+    body.theme-light select,
+    body.theme-light textarea {
+      background: #ffffff; color: #1c1033;
+      border: 1px solid rgba(76, 29, 149, 0.28);
+    }
+    body.theme-light input:focus,
+    body.theme-light select:focus {
+      border-color: #6d28d9;
+      box-shadow: 0 0 0 2px rgba(109, 40, 217, 0.16);
+    }
+    body.theme-light .p-row {
+      background: #faf8fe; border-color: rgba(76, 29, 149, 0.12);
+    }
+    body.theme-light .p-row:hover {
+      background: #f1eafd; border-color: #a855f7;
+    }
+    body.theme-light .p-row.active {
+      background: linear-gradient(90deg, rgba(245, 184, 0, 0.22), rgba(168, 85, 247, 0.14));
+      border-color: #d99b00;
+      box-shadow: 0 4px 12px rgba(217, 155, 0, 0.18), inset 3px 0 0 #d99b00;
+    }
+    body.theme-light .p-name { color: #1c1033; }
+    body.theme-light .p-meta { color: #5b4b7a; }
+    body.theme-light .p-thumb {
+      background: linear-gradient(145deg, #ede9fe, #ddd6fe) !important;
+      border-color: #c4b5fd !important;
+    }
+    body.theme-light .p-thumb .photo-initials { color: #4c1d95; text-shadow: none; }
+    body.theme-light .st-Available { background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; }
+    body.theme-light .st-Sold { background: #dcfce7; color: #15803d; border-color: #86efac; }
+    body.theme-light .st-Unsold { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
+    body.theme-light .st-ICON { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    body.theme-light .stage-top {
+      background:
+        radial-gradient(circle at 12% 35%, rgba(245, 184, 0, 0.16), transparent 45%),
+        radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.14), transparent 48%),
+        linear-gradient(135deg, #ffffff 0%, #f5f0fd 100%);
+      border-color: #d99b00;
+      box-shadow: 0 12px 30px rgba(45, 20, 88, 0.12);
+    }
+    body.theme-light .stage-player-name {
+      background: linear-gradient(180deg, #1c1033 20%, #5b21b6 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      filter: none;
+    }
+    body.theme-light .stage-stat-chip {
+      background: #ffffff; border-color: rgba(76, 29, 149, 0.2);
+    }
+    body.theme-light .stage-stat-chip .s-lbl { color: #5b4b7a; }
+    body.theme-light .stage-stat-chip .s-val { color: #3c136f; }
+    body.theme-light .trail-row {
+      background: #f5f1fc; border-color: rgba(76, 29, 149, 0.16);
+    }
+    body.theme-light .trail-pill {
+      background: #ffffff; color: #1c1033; border-color: rgba(76, 29, 149, 0.2);
+    }
+    body.theme-light .stage-bid-box {
+      background: linear-gradient(165deg, #fffdf4, #fef3c7);
+      border-color: #d99b00;
+      box-shadow: 0 8px 24px rgba(217, 155, 0, 0.18);
+    }
+    body.theme-light .stage-bid-label { color: #78350f; }
+    body.theme-light .stage-bid-val { color: #1c1033; text-shadow: none; }
+    body.theme-light .stage-lead {
+      background: rgba(255, 255, 255, 0.85); color: #1c1033 !important;
+      border-color: rgba(76, 29, 149, 0.2);
+    }
+    body.theme-light .team-btn {
+      background:
+        radial-gradient(circle at 0% 0%, var(--tc-glow, rgba(168,85,247,0.12)), transparent 62%),
+        linear-gradient(155deg, #ffffff, #f8f5fe);
+      border-color: rgba(76, 29, 149, 0.2);
+      color: #1c1033;
+      box-shadow: 0 6px 16px rgba(45, 20, 88, 0.08);
+    }
+    body.theme-light .team-btn .tb-name { color: #1c1033; }
+    body.theme-light .team-btn .tb-pts { color: #4c1d95; }
+    body.theme-light .team-btn .tb-pts-lbl { color: #5b4b7a; }
+    body.theme-light .team-btn .tb-sq-chip {
+      background: #f3effa; color: #3c136f; border-color: rgba(76, 29, 149, 0.2);
+    }
+    body.theme-light .team-btn .tb-next {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      color: #78350f; border-color: #d99b00;
+    }
+    body.theme-light .team-btn.leading {
+      background: linear-gradient(155deg, #ecfdf5, #d1fae5);
+      border-color: #10b981;
+    }
+    body.theme-light .team-btn.leading .tb-name,
+    body.theme-light .team-btn.leading .tb-pts { color: #064e3b; }
+    body.theme-light .purse-bar { background: rgba(76, 29, 149, 0.12); }
+    body.theme-light .action-bar .btn:disabled {
+      color: #6b5f80 !important;
+      background: #ede9f6 !important;
+      border-color: rgba(76, 29, 149, 0.2) !important;
+    }
+    body.theme-light .shortcut-hint { color: #5b4b7a; }
+    body.theme-light .shortcut-hint code {
+      background: #ede9f6; color: #4c1d95; border-color: rgba(76, 29, 149, 0.2);
+    }
+    body.theme-light .log-box { color: #2b1d45; }
+    body.theme-light .log-line { background: #faf8fe; border-color: rgba(76, 29, 149, 0.1); }
+    body.theme-light .log-line.sold { background: #dcfce7; color: #14532d; border-color: #86efac; }
+    body.theme-light .log-line.unsold { background: #ffe4e6; color: #881337; border-color: #fda4af; }
+    body.theme-light .field label { color: #4b3b6b; }
+    body.theme-light th { background: #3b136f; color: #ffe074; }
+    body.theme-light td { border-bottom-color: rgba(76, 29, 149, 0.14); color: #1c1033; }
+    body.theme-light tr:nth-child(even) td { background: #faf8fe; }
+    body.theme-light .g-card {
+      background: #faf8fe; border-color: rgba(76, 29, 149, 0.2); color: #1c1033;
+    }
+    body.theme-light .g-card:hover { background: #f1eafd; border-color: #7c3aed; }
+    body.theme-light .modal-overlay { background: rgba(25, 14, 48, 0.62); }
+    body.theme-light .modal-box { background: #ffffff; color: #1c1033; border-color: #d99b00; }
+    body.theme-light .slider-row label { color: #4b3b6b; }
+    body.theme-light .toast { background: #2b1252; color: #ffffff; }
+    body.theme-light #autoBwBar { background: rgba(245, 158, 11, 0.12) !important; border-color: rgba(217, 119, 6, 0.42) !important; }
+    body.theme-light .badge-dark { background: #ede9fe; border-color: rgba(76, 29, 149, 0.25); color: #2e1065; }
+    body.theme-light #syncPill { background: #f3effa; color: #2e1065 !important; }
+    body.theme-light .appearance-title { color: #4c1d95 !important; }
+    body.theme-light .appearance-sub { color: #5b4b7a !important; }
   </style>
 </head>
 <body>
@@ -401,6 +588,7 @@
       <a class="btn btn-dark" href="overlay.html" target="_blank">🎥 OBS Overlay</a>
       <span class="kbpl-badge badge-dark" id="syncPill" style="font-size:11.5px;padding:6px 12px;text-transform:none">💻 Local Only</span>
       <button class="btn btn-purple" id="soundBtn" onclick="toggleSound()">🔊 SFX: ON</button>
+      <button class="btn btn-dark" id="themeToggleBtn" onclick="toggleControlTheme()" title="Switch Dark / Light Mode">☀️ Light</button>
     </div>
   </div>
 
@@ -478,6 +666,17 @@
 
   <!-- ADMIN SETUP TAB -->
   <div id="tabAdmin" class="admin-wrap" style="display:none;">
+    <div class="panel" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+      <div>
+        <div class="appearance-title" style="font-size:13px;font-weight:900;color:var(--gold-bright);text-transform:uppercase;letter-spacing:0.8px;">🎨 Control &amp; Admin Appearance</div>
+        <div class="appearance-sub" style="font-size:12px;color:var(--muted);margin-top:2px;">Saved on this device only (TV Display &amp; OBS Overlay stay in broadcast dark mode).</div>
+      </div>
+      <div class="mode-bar">
+        <button class="btn btn-dark mode-btn" id="themeDarkBtn" onclick="setControlTheme('dark')">🌙 Dark Mode</button>
+        <button class="btn btn-dark mode-btn" id="themeLightBtn" onclick="setControlTheme('light')">☀️ Light Mode</button>
+      </div>
+    </div>
+
     <div class="panel" style="border-color:rgba(0,230,118,0.45)">
       <h3>
         <span>0. Free Cloud Sync (Firebase Realtime DB — $0 Spark Plan)</span>
@@ -1350,6 +1549,28 @@
       }
       if (currentTab === "admin") renderCloudAdmin();
     });
+    const THEME_KEY = "kbpl_control_theme";
+    function applyControlTheme(mode) {
+      const m = mode === "light" ? "light" : "dark";
+      document.body.classList.toggle("theme-light", m === "light");
+      const tBtn = document.getElementById("themeToggleBtn");
+      if (tBtn) tBtn.textContent = m === "light" ? "🌙 Dark" : "☀️ Light";
+      const dBtn = document.getElementById("themeDarkBtn");
+      const lBtn = document.getElementById("themeLightBtn");
+      if (dBtn) dBtn.classList.toggle("active", m === "dark");
+      if (lBtn) lBtn.classList.toggle("active", m === "light");
+    }
+    function setControlTheme(mode) {
+      const m = mode === "light" ? "light" : "dark";
+      try { localStorage.setItem(THEME_KEY, m); } catch (e) {}
+      applyControlTheme(m);
+      toast(m === "light" ? "Light Mode enabled ☀️" : "Dark Mode enabled 🌙");
+    }
+    function toggleControlTheme() {
+      setControlTheme(document.body.classList.contains("theme-light") ? "dark" : "light");
+    }
+    applyControlTheme((() => { try { return localStorage.getItem(THEME_KEY) || "dark"; } catch (e) { return "dark"; } })());
+
     KBPL.subscribe((next) => { state = next; renderAll(); });
     renderAll();
   </script>
