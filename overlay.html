@@ -1084,13 +1084,13 @@
         return;
       }
 
-      if (isBiddingWar && !lastBiddingWar && !isInitialRender) {
+      if (isBiddingWar && !lastBiddingWar && !isInitialRender && newBid) {
         KBPL_FX.spotlightSweep((lead && lead.color) || "#ff6d00");
         KBPL_FX.flash((lead && lead.color) || "#ff6d00", 0.25, 400);
         if (state.auction.soundEnabled && KBPL.SFX && KBPL.SFX.drumroll) KBPL.SFX.drumroll();
       }
 
-      if (modeChanged && lastMode !== "hide") {
+      if (modeChanged && mode !== "hide" && lastMode !== "hide" && mode !== "live" && mode !== "teamSquad" && lastMode !== "teamSquad") {
         KBPL_FX.stinger((lead && lead.color) || "#ffd95b", MODE_STINGER_LABELS[mode] || "KBPL S1");
       }
 
@@ -1306,6 +1306,7 @@
       lastBidVal = state.auction.currentBid || 0;
       lastBiddingWar = isBiddingWar;
 
+      syncCutoutMask(showLiveCams);
       requestAnimationFrame(() => syncCutoutMask(showLiveCams));
     }
 
