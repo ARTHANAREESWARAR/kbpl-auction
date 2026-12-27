@@ -71,8 +71,8 @@
         ownersVersion: 3,
         teamCodesVersion: 1,
         ownersScroll: true,
-        ownersScrollSec: 16,
-        ownersScrollVersion: 3,
+        ownersScrollSec: 10,
+        ownersScrollVersion: 4,
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -121,11 +121,11 @@
       parsed.auction.ownersVersion = 3;
     }
     if (parsed.auction.ownersScroll === undefined) parsed.auction.ownersScroll = true;
-    if (!parsed.auction.ownersScrollVersion || parsed.auction.ownersScrollVersion < 3) {
-      parsed.auction.ownersScrollSec = 16;
-      parsed.auction.ownersScrollVersion = 3;
+    if (!parsed.auction.ownersScrollVersion || parsed.auction.ownersScrollVersion < 4) {
+      parsed.auction.ownersScrollSec = 10;
+      parsed.auction.ownersScrollVersion = 4;
     }
-    if (!parsed.auction.ownersScrollSec) parsed.auction.ownersScrollSec = 16;
+    if (!parsed.auction.ownersScrollSec) parsed.auction.ownersScrollSec = 10;
     if (!parsed.auction.teamCodesVersion || parsed.auction.teamCodesVersion < 1) {
       const codeById = { T01: "SSK", T02: "SSC", T03: "RD", T04: "PH", T05: "MSDK", T06: "DD", T07: "CL", T08: "BM" };
       (parsed.teams || []).forEach((t) => {
@@ -1037,7 +1037,7 @@
     const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     const scrollOn = !state.auction || state.auction.ownersScroll !== false;
-    const scrollSec = Math.min(90, Math.max(8, Number((state.auction && state.auction.ownersScrollSec) || 16)));
+    const scrollSec = Math.min(60, Math.max(6, Number((state.auction && state.auction.ownersScrollSec) || 10)));
 
     const cardList = tStats.map((t, i) => {
       const owners = getTeamOwners(t);
@@ -1121,18 +1121,17 @@
     });
 
     if (scrollOn && cardList.length > 4) {
-      const page1 = cardList.slice(0, 4).join("");
-      const page2 = cardList.slice(4, 8).join("");
+      const items = cardList.map((c) => `<div class="owners-obo-item">${c}</div>`).join("");
+      const itemsDup = cardList.map((c) => `<div class="owners-obo-item" aria-hidden="true">${c}</div>`).join("");
       return `
         <div class="owners-wrap owners-scroll-mode">
           <div class="owners-title anim-up">
             <span>👑 ${esc(leagueTitle)} ${esc(season)} — Team Owners</span>
           </div>
-          <div class="owners-viewport owners-slide-viewport" style="--own-scroll-dur:${scrollSec}s">
-            <div class="owners-slide-track">
-              <div class="owners-page">${page1}</div>
-              <div class="owners-page">${page2}</div>
-              <div class="owners-page" aria-hidden="true">${page1}</div>
+          <div class="owners-viewport owners-obo-viewport" style="--own-scroll-dur:${scrollSec}s">
+            <div class="owners-obo-track">
+              ${items}
+              ${itemsDup}
             </div>
           </div>
         </div>
@@ -1432,8 +1431,8 @@
     },
     setOwnersScroll(state, opts = {}) {
       if (typeof opts.enabled === "boolean") state.auction.ownersScroll = opts.enabled;
-      if (opts.sec !== undefined) state.auction.ownersScrollSec = Math.min(90, Math.max(8, Number(opts.sec) || 16));
-      state.auction.ownersScrollVersion = 3;
+      if (opts.sec !== undefined) state.auction.ownersScrollSec = Math.min(60, Math.max(6, Number(opts.sec) || 10));
+      state.auction.ownersScrollVersion = 4;
       saveState(state);
       return state;
     },

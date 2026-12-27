@@ -1472,51 +1472,15 @@ body[data-fx-level="off"] .own-logo-badge {
   opacity: 1 !important;
   transform: translate(-50%, -50%) !important;
 }
-body[data-fx-level="off"] .owners-slide-track,
-body[data-fx-level="off"] .owners-scroll-mode .own-card,
-body[data-fx-level="off"] .owners-dot {
+body[data-fx-level="off"] .owners-obo-track,
+body[data-fx-level="off"] .owners-scroll-mode .own-card {
   animation: none !important;
 }
 body[data-fx-level="off"] .fx-sold-rays {
   display: none !important;
 }
 
-/* ---------- Owners Horizontal 4-Card Page Carousel (Right → Left) ---------- */
-.owners-sub-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.owners-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.owners-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: rgba(255, 217, 91, 0.28);
-  border: 1px solid rgba(255, 217, 91, 0.55);
-}
-
-@keyframes ownDot1 {
-  0%, 38%, 92%, 100% { width: 22px; background: var(--gold-bright); box-shadow: 0 0 10px rgba(255, 217, 91, 0.8); }
-  46%, 86% { width: 8px; background: rgba(255, 217, 91, 0.28); box-shadow: none; }
-}
-
-@keyframes ownDot2 {
-  0%, 38%, 92%, 100% { width: 8px; background: rgba(255, 217, 91, 0.28); box-shadow: none; }
-  46%, 86% { width: 22px; background: var(--gold-bright); box-shadow: 0 0 10px rgba(255, 217, 91, 0.8); }
-}
-
-.owners-dot.dot-1 { animation: ownDot1 var(--own-scroll-dur, 16s) ease-in-out infinite; }
-.owners-dot.dot-2 { animation: ownDot2 var(--own-scroll-dur, 16s) ease-in-out infinite; }
-
+/* ---------- Owners Horizontal 1-by-1 Animated Carousel (4 visible) ---------- */
 .owners-viewport {
   position: relative;
   flex: 1 1 0;
@@ -1526,42 +1490,46 @@ body[data-fx-level="off"] .fx-sold-rays {
   border-radius: 16px;
 }
 
-.owners-slide-track {
+.owners-obo-track {
   display: flex;
   flex-direction: row;
   align-items: stretch;
   width: 100%;
   height: 100%;
   will-change: transform;
-  animation: ownHorizPages var(--own-scroll-dur, 16s) cubic-bezier(0.55, 0.04, 0.22, 1) infinite;
+  animation: ownOneByOne var(--own-scroll-dur, 10s) cubic-bezier(0.42, 0, 0.2, 1) infinite;
 }
 
-.owners-slide-viewport:hover .owners-slide-track {
+.owners-obo-viewport:hover .owners-obo-track {
   animation-play-state: paused;
 }
 
-.owners-page {
-  flex: 0 0 100%;
-  width: 100%;
+.owners-obo-item {
+  flex: 0 0 25%;
+  width: 25%;
   height: 100%;
   min-height: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.3vw, 22px);
-  padding: 8px 4px 10px;
+  padding: 8px clamp(6px, 0.65vw, 11px) 10px;
   box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
 }
 
-@keyframes ownHorizPages {
-  0%, 34% {
-    transform: translateX(0%);
-  }
-  50%, 84% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(-200%);
-  }
+.owners-obo-item .own-card {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes ownOneByOne {
+  0%, 8.5%     { transform: translateX(0%); }
+  12.5%, 21%   { transform: translateX(-25%); }
+  25%, 33.5%   { transform: translateX(-50%); }
+  37.5%, 46%   { transform: translateX(-75%); }
+  50%, 58.5%   { transform: translateX(-100%); }
+  62.5%, 71%   { transform: translateX(-125%); }
+  75%, 83.5%   { transform: translateX(-150%); }
+  87.5%, 96%   { transform: translateX(-175%); }
+  100%         { transform: translateX(-200%); }
 }
 
 @keyframes ownWaveFloat {
@@ -1574,7 +1542,7 @@ body[data-fx-level="off"] .fx-sold-rays {
 }
 
 .owners-scroll-mode .own-card {
-  animation: ownWaveFloat 5s ease-in-out var(--own-wave-delay, 0s) infinite;
+  animation: ownWaveFloat 4.8s ease-in-out var(--own-wave-delay, 0s) infinite;
   height: 100%;
   max-height: 100%;
 }
@@ -1600,9 +1568,20 @@ body[data-fx-level="off"] .fx-sold-rays {
 }
 
 @media (max-width: 900px) {
-  .owners-page {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
+  .owners-obo-item {
+    flex: 0 0 50%;
+    width: 50%;
+  }
+  @keyframes ownOneByOne {
+    0%, 8.5%     { transform: translateX(0%); }
+    12.5%, 21%   { transform: translateX(-50%); }
+    25%, 33.5%   { transform: translateX(-100%); }
+    37.5%, 46%   { transform: translateX(-150%); }
+    50%, 58.5%   { transform: translateX(-200%); }
+    62.5%, 71%   { transform: translateX(-250%); }
+    75%, 83.5%   { transform: translateX(-300%); }
+    87.5%, 96%   { transform: translateX(-350%); }
+    100%         { transform: translateX(-400%); }
   }
 }
 

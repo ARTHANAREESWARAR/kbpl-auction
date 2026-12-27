@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=37" />
+  <link rel="stylesheet" href="assets/style.css?v=38" />
   <style>
     body {
       min-height: 100vh;
@@ -1060,7 +1060,7 @@
 
   <script src="assets/data.js?v=27"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=43"></script>
+  <script src="assets/engine.js?v=44"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1338,12 +1338,12 @@
       const ownBar = document.getElementById("ownersScrollBar");
       if (ownBar) {
         const scrollOn = state.auction.ownersScroll !== false;
-        const sec = Number(state.auction.ownersScrollSec) || 16;
+        const sec = Number(state.auction.ownersScrollSec) || 10;
         ownBar.innerHTML = `
           <span style="font-size:11.5px;font-weight:900;color:var(--gold-bright);letter-spacing:0.6px;text-transform:uppercase">👑 Owners Slide:</span>
-          <button class="btn ${scrollOn ? 'btn-green' : 'btn-dark'}" style="padding:4px 10px;font-size:12px" onclick="toggleOwnersScroll()">${scrollOn ? 'ON (4 + 4 Horizontal)' : 'OFF (Static 4×2)'}</button>
+          <button class="btn ${scrollOn ? 'btn-green' : 'btn-dark'}" style="padding:4px 10px;font-size:12px" onclick="toggleOwnersScroll()">${scrollOn ? 'ON (1-by-1 Slide)' : 'OFF (Static 4×2)'}</button>
           <span style="font-size:11.5px;color:var(--muted)">Loop Time:</span>
-          ${[10, 16, 24, 36].map(s => `<button class="btn btn-dark mode-btn ${sec === s ? 'active' : ''}" style="padding:4px 9px;font-size:11.5px" onclick="setOwnersScrollSec(${s})">${s}s</button>`).join("")}
+          ${[10, 16, 24, 32].map(s => `<button class="btn btn-dark mode-btn ${sec === s ? 'active' : ''}" style="padding:4px 9px;font-size:11.5px" onclick="setOwnersScrollSec(${s})">${s}s</button>`).join("")}
         `;
       }
     }
