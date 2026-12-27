@@ -46,7 +46,7 @@ window.KBPL_DEFAULT_DATA = {
         {
           "name": "G.SanthoshRaj",
           "photoUrl": "https://drive.google.com/thumbnail?id=1SDqbRblH5pvojhJjDctnt_ERvLLxV_jR&sz=w800",
-          "crop": { "x": 50, "y": 34, "zoom": 1.0 }
+          "crop": { "x": 50, "y": 38, "zoom": 1.08 }
         }
       ]
     },
@@ -62,7 +62,7 @@ window.KBPL_DEFAULT_DATA = {
         {
           "name": "Sanjai",
           "photoUrl": "https://drive.google.com/thumbnail?id=1SO_5oX5j-rAbeEa5sAfK303Zhv6bK2CO&sz=w800",
-          "crop": { "x": 70, "y": 54, "zoom": 1.25 }
+          "crop": { "x": 69, "y": 50, "zoom": 1.0 }
         }
       ]
     },
@@ -78,7 +78,7 @@ window.KBPL_DEFAULT_DATA = {
         {
           "name": "K.Bakkiyaraj",
           "photoUrl": "https://drive.google.com/thumbnail?id=1ffDQZ2QaHFVacrZtMrafl9VJYfmJcndx&sz=w800",
-          "crop": { "x": 42, "y": 35, "zoom": 1.0 }
+          "crop": { "x": 42, "y": 36, "zoom": 1.08 }
         }
       ]
     },
@@ -94,12 +94,12 @@ window.KBPL_DEFAULT_DATA = {
         {
           "name": "Jai",
           "photoUrl": "https://drive.google.com/thumbnail?id=1jImGrKqo9drMqHgQbqD-J7pP1XLsTTb6&sz=w800",
-          "crop": { "x": 43, "y": 58, "zoom": 1.4 }
+          "crop": { "x": 43, "y": 56, "zoom": 1.0 }
         },
         {
           "name": "Tamil",
           "photoUrl": "https://drive.google.com/thumbnail?id=1Qhp7lypQZQ9_JtdODdBaHHZ-YueVF3Rq&sz=w800",
-          "crop": { "x": 50, "y": 14, "zoom": 1.25 }
+          "crop": { "x": 50, "y": 12, "zoom": 1.0 }
         }
       ]
     },
@@ -131,7 +131,7 @@ window.KBPL_DEFAULT_DATA = {
         {
           "name": "G.Parthasarathi",
           "photoUrl": "https://drive.google.com/thumbnail?id=1cP_Y7W42JkFnf-A5q4I5RrZ1t0aKYIP3&sz=w800",
-          "crop": { "x": 66, "y": 38, "zoom": 1.2 }
+          "crop": { "x": 66, "y": 38, "zoom": 1.0 }
         }
       ]
     },

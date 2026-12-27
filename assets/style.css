@@ -1472,8 +1472,101 @@ body[data-fx-level="off"] .own-logo-badge {
   opacity: 1 !important;
   transform: translate(-50%, -50%) !important;
 }
+body[data-fx-level="off"] .owners-scroll-track {
+  animation: none !important;
+}
 body[data-fx-level="off"] .fx-sold-rays {
   display: none !important;
+}
+
+/* ---------- Owners Vertical Auto-Scroll Showcase ---------- */
+.owners-viewport {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.owners-scroll-track {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: ownVerticalScroll var(--own-scroll-dur, 12s) cubic-bezier(0.45, 0.05, 0.25, 1) infinite;
+  will-change: transform;
+}
+
+.owners-viewport:hover .owners-scroll-track {
+  animation-play-state: paused;
+}
+
+.owners-row {
+  flex: 0 0 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.3vw, 22px);
+  padding: 6px 2px 14px;
+  box-sizing: border-box;
+}
+
+@keyframes ownVerticalScroll {
+  0%, 34% {
+    transform: translateY(0%);
+  }
+  50%, 84% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(-200%);
+  }
+}
+
+.owners-scroll-mode .own-card {
+  animation: none;
+  max-height: 100%;
+}
+
+.owners-scroll-mode .own-photo-stage {
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--tc, #f4b400) 32%, #1d0c35), #0a0414 88%);
+}
+
+.owners-scroll-mode .own-photo-split {
+  grid-template-columns: 1fr;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+}
+
+.owners-scroll-mode .own-split-tag {
+  bottom: 8px;
+  left: 8px;
+  right: auto;
+}
+
+.owners-scroll-mode .own-split-cell:last-child .own-split-tag {
+  left: 8px;
+  right: auto;
+}
+
+@media (max-width: 900px) {
+  .owners-viewport {
+    overflow-y: auto;
+  }
+  .owners-scroll-track {
+    animation: none;
+    height: auto;
+    gap: 14px;
+  }
+  .owners-row {
+    height: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(280px, 1fr);
+    padding: 4px 0;
+  }
+  .owners-row[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 /* ---------- Broadcast Team Owners Showcase (4×2 Animated Grid) ---------- */

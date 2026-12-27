@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=34" />
+  <link rel="stylesheet" href="assets/style.css?v=35" />
   <style>
     body {
       min-height: 100vh;
@@ -872,6 +872,7 @@
           <span style="font-size:11px;color:var(--muted);text-transform:none">Updates Display &amp; OBS Overlay instantly</span>
         </h3>
         <div class="mode-bar" id="modeBar"></div>
+        <div id="ownersScrollBar" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.08)"></div>
         <h3 style="margin-top:12px;margin-bottom:8px;">
           <span>Show Single Team Squad Graphic</span>
           <span style="font-size:11px;color:var(--muted);text-transform:none">Click any team name to show broadcast squad</span>
@@ -1057,9 +1058,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/data.js?v=25"></script>
+  <script src="assets/data.js?v=26"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=37"></script>
+  <script src="assets/engine.js?v=38"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1334,6 +1335,28 @@
           </button>
         `).join("") + (isSqView ? `<button class="btn btn-red" style="padding:6px 12px;font-size:12.5px" onclick="closeSquad()">✕ Close Squad</button>` : "");
       }
+      const ownBar = document.getElementById("ownersScrollBar");
+      if (ownBar) {
+        const scrollOn = state.auction.ownersScroll !== false;
+        const sec = Number(state.auction.ownersScrollSec) || 12;
+        ownBar.innerHTML = `
+          <span style="font-size:11.5px;font-weight:900;color:var(--gold-bright);letter-spacing:0.6px;text-transform:uppercase">👑 Owners Scroll:</span>
+          <button class="btn ${scrollOn ? 'btn-green' : 'btn-dark'}" style="padding:4px 10px;font-size:12px" onclick="toggleOwnersScroll()">${scrollOn ? 'ON (Vertical Auto)' : 'OFF (Static 4×2)'}</button>
+          <span style="font-size:11.5px;color:var(--muted)">Loop Time:</span>
+          ${[8, 12, 16, 24].map(s => `<button class="btn btn-dark mode-btn ${sec === s ? 'active' : ''}" style="padding:4px 9px;font-size:11.5px" onclick="setOwnersScrollSec(${s})">${s}s</button>`).join("")}
+        `;
+      }
+    }
+    function toggleOwnersScroll() {
+      const next = !(state.auction.ownersScroll !== false);
+      KBPL.setOwnersScroll(state, { enabled: next });
+      renderModes();
+      toast(`Owners auto-scroll ${next ? "ON" : "OFF"}`);
+    }
+    function setOwnersScrollSec(sec) {
+      KBPL.setOwnersScroll(state, { enabled: true, sec });
+      renderModes();
+      toast(`Owners scroll loop: ${sec}s`);
     }
     function setMode(mode) { KBPL.setDisplayMode(state, mode); renderModes(); }
     function showSquad(teamId) { KBPL.showTeamSquad(state, teamId); renderModes(); }

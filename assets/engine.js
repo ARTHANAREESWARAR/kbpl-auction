@@ -68,7 +68,9 @@
         stingerIntervalSec: 20, // sleep gap between wipe repeats (default 20s)
         stingerDurationSec: 3, // wipe animation duration (default 3s)
         stingerVersion: 3,
-        ownersVersion: 2,
+        ownersVersion: 3,
+        ownersScroll: true,
+        ownersScrollSec: 12,
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -95,7 +97,7 @@
     if (!parsed.auction.stingerIntervalSec) parsed.auction.stingerIntervalSec = 20;
     if (!parsed.auction.stingerDurationSec) parsed.auction.stingerDurationSec = 3;
     if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
-    if (!parsed.auction.ownersVersion || parsed.auction.ownersVersion < 2) {
+    if (!parsed.auction.ownersVersion || parsed.auction.ownersVersion < 3) {
       const defTeams = (window.KBPL_DEFAULT_DATA && window.KBPL_DEFAULT_DATA.teams) || [];
       (parsed.teams || []).forEach((t) => {
         const dt = defTeams.find((x) => x.id === t.id || x.code === t.code);
@@ -107,15 +109,17 @@
           t.owners = clone(dt.owners || []);
         } else if (Array.isArray(t.owners) && Array.isArray(dt.owners)) {
           t.owners.forEach((o) => {
-            if (!o.crop) {
-              const defO = dt.owners.find((x) => x.photoUrl === o.photoUrl || (x.name && o.name && x.name.toLowerCase() === o.name.toLowerCase()));
-              if (defO && defO.crop) o.crop = clone(defO.crop);
-            }
+            const defO = dt.owners.find((x) => x.photoUrl === o.photoUrl || (x.name && o.name && x.name.toLowerCase() === o.name.toLowerCase()));
+            if (defO && defO.crop) o.crop = clone(defO.crop);
           });
         }
       });
-      parsed.auction.ownersVersion = 2;
+      if (parsed.auction.ownersScroll === undefined) parsed.auction.ownersScroll = true;
+      if (!parsed.auction.ownersScrollSec) parsed.auction.ownersScrollSec = 12;
+      parsed.auction.ownersVersion = 3;
     }
+    if (parsed.auction.ownersScroll === undefined) parsed.auction.ownersScroll = true;
+    if (!parsed.auction.ownersScrollSec) parsed.auction.ownersScrollSec = 12;
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
     });
@@ -1014,88 +1018,115 @@
     const season = (state.event && state.event.season) || "Season 1";
     const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
-    const cardsHTML = tStats
-      .map((t, i) => {
-        const owners = getTeamOwners(t);
-        const isMulti = owners.length > 1;
-        const textCol = getContrastText(t.color);
-        const ownerDisplay = String(t.owner || owners.map((o) => o.name).filter(Boolean).join(" & ") || "Owner TBA").trim();
-        const roleLabel = isMulti ? "CO-OWNERS" : "OWNER";
-        const delayMs = i * 70;
+    const scrollOn = !state.auction || state.auction.ownersScroll !== false;
+    const scrollSec = Math.min(40, Math.max(6, Number((state.auction && state.auction.ownersScrollSec) || 12)));
 
-        let photoStageHTML = "";
-        if (!owners.length) {
-          photoStageHTML = `
-            <div class="own-photo-single own-photo-empty" style="--tc:${t.color}">
-              <span class="own-initials">${initials(t.name)}</span>
-            </div>
-          `;
-        } else if (isMulti) {
-          photoStageHTML = `
-            <div class="own-photo-split">
-              ${owners
-                .slice(0, 2)
-                .map((o) => {
-                  const ini = initials(o.name || t.name);
-                  const safeAlt = esc(o.name || "Co-owner");
-                  if (o.photoUrl) {
-                    return `
-                      <div class="own-split-cell" title="${safeAlt}">
-                        <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
-                        <span class="own-split-tag">${esc(o.name)}</span>
-                      </div>
-                    `;
-                  }
+    const cardList = tStats.map((t, i) => {
+      const owners = getTeamOwners(t);
+      const isMulti = owners.length > 1;
+      const textCol = getContrastText(t.color);
+      const ownerDisplay = String(t.owner || owners.map((o) => o.name).filter(Boolean).join(" & ") || "Owner TBA").trim();
+      const roleLabel = isMulti ? "CO-OWNERS" : "OWNER";
+      const delayMs = (i % 4) * 75;
+
+      let photoStageHTML = "";
+      if (!owners.length) {
+        photoStageHTML = `
+          <div class="own-photo-single own-photo-empty" style="--tc:${t.color}">
+            <span class="own-initials">${initials(t.name)}</span>
+          </div>
+        `;
+      } else if (isMulti) {
+        photoStageHTML = `
+          <div class="own-photo-split">
+            ${owners
+              .slice(0, 2)
+              .map((o) => {
+                const ini = initials(o.name || t.name);
+                const safeAlt = esc(o.name || "Co-owner");
+                if (o.photoUrl) {
                   return `
-                    <div class="own-split-cell own-photo-empty" title="${safeAlt}">
-                      <span class="own-initials">${ini}</span>
+                    <div class="own-split-cell" title="${safeAlt}">
+                      <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
                       <span class="own-split-tag">${esc(o.name)}</span>
                     </div>
                   `;
-                })
-                .join("")}
+                }
+                return `
+                  <div class="own-split-cell own-photo-empty" title="${safeAlt}">
+                    <span class="own-initials">${ini}</span>
+                    <span class="own-split-tag">${esc(o.name)}</span>
+                  </div>
+                `;
+              })
+              .join("")}
+          </div>
+        `;
+      } else {
+        const o = owners[0];
+        const ini = initials(o.name || t.name);
+        const safeAlt = esc(o.name || "Owner");
+        photoStageHTML = o.photoUrl
+          ? `
+            <div class="own-photo-single">
+              <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
+            </div>
+          `
+          : `
+            <div class="own-photo-single own-photo-empty">
+              <span class="own-initials">${ini}</span>
             </div>
           `;
-        } else {
-          const o = owners[0];
-          const ini = initials(o.name || t.name);
-          const safeAlt = esc(o.name || "Owner");
-          photoStageHTML = o.photoUrl
-            ? `
-              <div class="own-photo-single">
-                <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
-              </div>
-            `
-            : `
-              <div class="own-photo-single own-photo-empty">
-                <span class="own-initials">${ini}</span>
-              </div>
-            `;
-        }
+      }
 
-        return `
-          <div class="own-card" style="--tc:${t.color};--own-delay:${delayMs}ms">
-            <div class="own-photo-stage">
-              ${photoStageHTML}
-              <span class="own-role-chip">👑 ${roleLabel}</span>
-              <span class="own-code-chip" style="background:${t.color};color:${textCol}">${esc(t.code)}</span>
-              <div class="own-sheen"></div>
+      return `
+        <div class="own-card" style="--tc:${t.color};--own-delay:${delayMs}ms">
+          <div class="own-photo-stage">
+            ${photoStageHTML}
+            <span class="own-role-chip">👑 ${roleLabel}</span>
+            <span class="own-code-chip" style="background:${t.color};color:${textCol}">${esc(t.code)}</span>
+            <div class="own-sheen"></div>
+          </div>
+          <div class="own-info">
+            <div class="own-logo-side" style="border-color:${t.color};box-shadow:0 0 12px ${t.color}88">
+              ${renderTeamLogoHTML(t, "own-logo-inner", 0)}
             </div>
-            <div class="own-info">
-              <div class="own-logo-side" style="border-color:${t.color};box-shadow:0 0 12px ${t.color}88">
-                ${renderTeamLogoHTML(t, "own-logo-inner", 0)}
-              </div>
-              <div class="own-meta">
-                <div class="own-name">${esc(ownerDisplay)}</div>
-                <div class="own-team-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
-                  ${esc(t.name)}
-                </div>
+            <div class="own-meta">
+              <div class="own-name">${esc(ownerDisplay)}</div>
+              <div class="own-team-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
+                ${esc(t.name)}
               </div>
             </div>
           </div>
-        `;
-      })
-      .join("");
+        </div>
+      `;
+    });
+
+    const row1 = cardList.slice(0, 4).join("");
+    const row2 = cardList.slice(4, 8).join("");
+    const extraRows = [];
+    for (let k = 8; k < cardList.length; k += 4) {
+      extraRows.push(cardList.slice(k, k + 4).join(""));
+    }
+
+    if (scrollOn && cardList.length > 4) {
+      return `
+        <div class="owners-wrap owners-scroll-mode">
+          <div class="owners-title anim-up">
+            <span>👑 ${esc(leagueTitle)} ${esc(season)} — Team Owners</span>
+            <span class="owners-sub">${tStats.length} Franchises · Auto-Scrolling (${scrollSec}s loop · Hover to pause)</span>
+          </div>
+          <div class="owners-viewport" style="--own-scroll-dur:${scrollSec}s">
+            <div class="owners-scroll-track">
+              <div class="owners-row">${row1}</div>
+              <div class="owners-row">${row2}</div>
+              ${extraRows.map((r) => `<div class="owners-row">${r}</div>`).join("")}
+              <div class="owners-row" aria-hidden="true">${row1}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
 
     return `
       <div class="owners-wrap">
@@ -1104,7 +1135,7 @@
           <span class="owners-sub">${tStats.length} Franchises · Official Team Owners</span>
         </div>
         <div class="owners-grid">
-          ${cardsHTML}
+          ${cardList.join("")}
         </div>
       </div>
     `;
@@ -1386,6 +1417,12 @@
       if (opts.intervalSec !== undefined) state.auction.stingerIntervalSec = Math.min(120, Math.max(3, Number(opts.intervalSec) || 20));
       if (opts.durationSec !== undefined) state.auction.stingerDurationSec = Math.min(10, Math.max(1, Number(opts.durationSec) || 3));
       state.auction.stingerVersion = 3;
+      saveState(state);
+      return state;
+    },
+    setOwnersScroll(state, opts = {}) {
+      if (typeof opts.enabled === "boolean") state.auction.ownersScroll = opts.enabled;
+      if (opts.sec !== undefined) state.auction.ownersScrollSec = Math.min(40, Math.max(6, Number(opts.sec) || 12));
       saveState(state);
       return state;
     },
