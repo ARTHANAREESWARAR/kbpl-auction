@@ -65,8 +65,8 @@
         biddingWarBids: 4,
         biddingWarAmount: 0, // 0 = auto (uses rules.bidSwitchAt), -1 = off
         autoStinger: true,
-        stingerIntervalSec: 20, // sleep gap between repeats
-        stingerDurationSec: 3, // animation play duration
+        stingerIntervalSec: 3, // sleep gap between repeats (default 3s)
+        stingerDurationSec: 30, // banner animation play duration (default 30s)
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -85,8 +85,8 @@
     if (!parsed.auction.biddingWarBids) parsed.auction.biddingWarBids = 4;
     if (parsed.auction.biddingWarAmount === undefined) parsed.auction.biddingWarAmount = 0;
     if (parsed.auction.autoStinger === undefined) parsed.auction.autoStinger = true;
-    if (!parsed.auction.stingerIntervalSec) parsed.auction.stingerIntervalSec = 20;
-    if (!parsed.auction.stingerDurationSec) parsed.auction.stingerDurationSec = 3;
+    if (!parsed.auction.stingerIntervalSec || parsed.auction.stingerIntervalSec === 20) parsed.auction.stingerIntervalSec = 3;
+    if (!parsed.auction.stingerDurationSec || parsed.auction.stingerDurationSec === 3) parsed.auction.stingerDurationSec = 30;
     if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
@@ -1188,8 +1188,8 @@
     },
     setStingerCycle(state, opts = {}) {
       if (typeof opts.enabled === "boolean") state.auction.autoStinger = opts.enabled;
-      if (opts.intervalSec !== undefined) state.auction.stingerIntervalSec = Math.min(120, Math.max(5, Number(opts.intervalSec) || 20));
-      if (opts.durationSec !== undefined) state.auction.stingerDurationSec = Math.min(8, Math.max(1, Number(opts.durationSec) || 3));
+      if (opts.intervalSec !== undefined) state.auction.stingerIntervalSec = Math.min(120, Math.max(1, Number(opts.intervalSec) || 3));
+      if (opts.durationSec !== undefined) state.auction.stingerDurationSec = Math.min(120, Math.max(3, Number(opts.durationSec) || 30));
       saveState(state);
       return state;
     },

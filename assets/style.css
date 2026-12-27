@@ -1077,83 +1077,91 @@ html, body {
   100% { transform: skewX(-24deg) translateX(720%); opacity: 0; }
 }
 
-/* IPL-style Mode Transition Wipe Stinger */
+/* IPL-style Animated Broadcast Banner (30s Show / 3s Sleep Cycle, Non-Blocking) */
 .fx-stinger {
   position: fixed;
-  inset: 0;
+  top: clamp(10px, 1.5vh, 20px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-130%) scale(0.92);
   pointer-events: none;
   overflow: hidden;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  padding: clamp(6px, 0.85vh, 10px) clamp(26px, 3.6vw, 54px);
+  border-radius: 999px;
+  border: 2.5px solid var(--fx-stinger-col, #ffe074);
+  background: linear-gradient(90deg, rgba(11, 5, 24, 0.94), rgba(56, 16, 98, 0.94), rgba(11, 5, 24, 0.94));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.65), 0 0 28px var(--fx-stinger-col, rgba(255, 224, 116, 0.52));
   opacity: 0;
   visibility: hidden;
+  white-space: nowrap;
+  max-width: 92vw;
 }
 .fx-stinger.active {
   visibility: visible;
   opacity: 1;
-  animation: fxStingerFade var(--fx-stinger-dur, 3s) ease forwards;
+  animation: fxBannerInOut var(--fx-stinger-dur, 30s) cubic-bezier(0.22, 1, 0.36, 1) forwards, fxBannerGlow 2.2s ease-in-out infinite;
 }
 .fx-stinger-slab {
   position: absolute;
-  top: -25%;
-  bottom: -25%;
-  width: 145%;
-  left: -175%;
-  transform: skewX(-22deg);
+  top: -30%;
+  bottom: -30%;
+  pointer-events: none;
 }
 .fx-stinger-slab.s1 {
-  background: linear-gradient(90deg, rgba(9,6,18,0.92), rgba(43,15,77,0.92), rgba(192,38,211,0.88), var(--fx-stinger-col, #ffe074), rgba(9,6,18,0.92));
-  opacity: 0.96;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(192, 38, 211, 0.22), transparent 45%, rgba(255, 224, 116, 0.22));
+  animation: fxBannerAmbient 3.6s ease-in-out infinite alternate;
 }
 .fx-stinger-slab.s2 {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
-  width: 38%;
-  left: -65%;
-}
-.fx-stinger.active .fx-stinger-slab.s1 {
-  animation: fxSlabHold var(--fx-stinger-dur, 3s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  width: 34%;
+  left: -45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  transform: skewX(-24deg);
 }
 .fx-stinger.active .fx-stinger-slab.s2 {
-  animation: fxSlabGlint var(--fx-stinger-dur, 3s) ease-in-out forwards;
+  animation: fxBannerSheen 2.8s linear infinite;
 }
 .fx-stinger-text {
   position: relative;
   z-index: 2;
-  font-size: clamp(32px, 6vw, 84px);
+  font-size: clamp(14px, 1.55vw, 24px);
   font-weight: 900;
-  letter-spacing: 6px;
+  letter-spacing: clamp(2.5px, 0.45vw, 6px);
   text-transform: uppercase;
   color: #ffffff;
-  text-shadow: 0 0 36px var(--fx-stinger-col, #ffd95b), 0 8px 28px rgba(0, 0, 0, 0.85);
-  opacity: 0;
-  transform: scale(0.84) skewX(-8deg);
+  text-shadow: 0 0 18px var(--fx-stinger-col, #ffe074), 0 3px 10px rgba(0, 0, 0, 0.8);
 }
 .fx-stinger.active .fx-stinger-text {
-  animation: fxStingerTextHold var(--fx-stinger-dur, 3s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fxBannerTextPulse 2.4s ease-in-out infinite;
 }
-@keyframes fxSlabHold {
-  0% { transform: skewX(-22deg) translateX(0); }
-  22% { transform: skewX(-22deg) translateX(108%); }
-  76% { transform: skewX(-22deg) translateX(116%); }
-  100% { transform: skewX(-22deg) translateX(270%); }
+@keyframes fxBannerInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-130%) scale(0.86); }
+  2.2% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1.03); }
+  3.6% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  96.5% { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-130%) scale(0.88); }
 }
-@keyframes fxSlabGlint {
-  0%, 16% { transform: skewX(-22deg) translateX(0); opacity: 0; }
-  24% { opacity: 0.9; }
-  58% { transform: skewX(-22deg) translateX(460%); opacity: 0.85; }
-  66%, 100% { transform: skewX(-22deg) translateX(520%); opacity: 0; }
+@keyframes fxBannerSheen {
+  0% { left: -45%; }
+  55%, 100% { left: 135%; }
 }
-@keyframes fxStingerTextHold {
-  0% { opacity: 0; transform: scale(0.72) skewX(-8deg) translateX(-40px); }
-  20% { opacity: 1; transform: scale(1.04) skewX(-8deg) translateX(0); }
-  48% { opacity: 1; transform: scale(1.09) skewX(-8deg) translateX(0); letter-spacing: 8px; }
-  74% { opacity: 1; transform: scale(1.0) skewX(-8deg) translateX(0); letter-spacing: 6px; }
-  100% { opacity: 0; transform: scale(1.14) skewX(-8deg) translateX(45px); }
+@keyframes fxBannerGlow {
+  0%, 100% {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.62), 0 0 18px var(--fx-stinger-col, rgba(255, 224, 116, 0.45));
+  }
+  50% {
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7), 0 0 38px var(--fx-stinger-col, rgba(255, 224, 116, 0.9)), 0 0 16px rgba(192, 38, 211, 0.6);
+  }
 }
-@keyframes fxStingerFade {
-  0%, 86% { opacity: 1; }
-  100% { opacity: 0; }
+@keyframes fxBannerAmbient {
+  0% { opacity: 0.4; }
+  100% { opacity: 1; }
+}
+@keyframes fxBannerTextPulse {
+  0%, 100% { transform: scale(1); letter-spacing: clamp(2.5px, 0.45vw, 6px); }
+  50% { transform: scale(1.045); letter-spacing: clamp(3.5px, 0.58vw, 7.5px); }
 }
 
 /* Pulsing Electric Bidding-War / Hype Border */

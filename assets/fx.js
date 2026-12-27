@@ -519,9 +519,9 @@
     later(() => _sweepEl.classList.remove("active"), 980);
   }
 
-  function stinger(color = "#ffd95b", label = "", durationMs = 3000) {
+  function stinger(color = "#ffd95b", label = "", durationMs = 30000) {
     if (!cfg().stinger || !_stingerEl) return;
-    const dur = Math.max(700, Math.min(8000, Number(durationMs) || 3000));
+    const dur = Math.max(1000, Math.min(120000, Number(durationMs) || 30000));
     if (_stingerTimer) {
       clearTimeout(_stingerTimer);
       _stingerTimer = 0;
@@ -542,7 +542,7 @@
     _stingerTimer = setTimeout(() => {
       _stingerEl.classList.remove("active");
       _stingerTimer = 0;
-    }, dur + 60);
+    }, dur);
   }
 
   function setHype(active, teamColor = "#ff6d00") {
