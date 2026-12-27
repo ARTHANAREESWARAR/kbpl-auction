@@ -69,6 +69,7 @@
         stingerDurationSec: 3, // wipe animation duration (default 3s)
         stingerVersion: 3,
         ownersVersion: 3,
+        teamCodesVersion: 1,
         ownersScroll: true,
         ownersScrollSec: 12,
         fxTrigger: null, // { id, type, color, ts }
@@ -120,6 +121,21 @@
     }
     if (parsed.auction.ownersScroll === undefined) parsed.auction.ownersScroll = true;
     if (!parsed.auction.ownersScrollSec) parsed.auction.ownersScrollSec = 12;
+    if (!parsed.auction.teamCodesVersion || parsed.auction.teamCodesVersion < 1) {
+      const codeById = { T01: "SSK", T02: "SSC", T03: "RD", T04: "PH", T05: "MSDK", T06: "DD", T07: "CL", T08: "BM" };
+      (parsed.teams || []).forEach((t) => {
+        if (codeById[t.id]) t.code = codeById[t.id];
+      });
+      if (Array.isArray(parsed.auction.bidTrail)) {
+        parsed.auction.bidTrail.forEach((b) => {
+          if (b && codeById[b.teamId]) b.teamCode = codeById[b.teamId];
+        });
+      }
+      if (parsed.auction.lastSoldInfo && codeById[parsed.auction.lastSoldInfo.teamId]) {
+        parsed.auction.lastSoldInfo.teamCode = codeById[parsed.auction.lastSoldInfo.teamId];
+      }
+      parsed.auction.teamCodesVersion = 1;
+    }
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
     });
@@ -490,7 +506,7 @@
   function renderTeamLogoHTML(team, extraClass = "", sizePx = 0) {
     if (!team) return "";
     const color = team.color || "#f4b400";
-    const code = String(team.code || initials(team.name || "TM")).slice(0, 3).toUpperCase();
+    const code = String(team.code || initials(team.name || "TM")).slice(0, 4).toUpperCase();
     const safeAlt = String(team.name || code).replace(/"/g, "&quot;");
     const sizeStyle = sizePx ? `width:${sizePx}px;height:${sizePx}px;` : "";
     if (team.logoUrl) {

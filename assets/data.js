@@ -53,7 +53,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "T03",
       "name": "RED DRAGON",
-      "code": "RDR",
+      "code": "RD",
       "color": "#1E88E5",
       "owner": "Sanjai",
       "logoUrl": "https://drive.google.com/thumbnail?id=1KcbpsQa3SWd5ABNdYzRGnz6Y_EGt5BFG&sz=w800",
@@ -69,7 +69,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "T04",
       "name": "POWER HOUSE",
-      "code": "PWH",
+      "code": "PH",
       "color": "#E53935",
       "owner": "K.Bakkiyaraj",
       "logoUrl": "https://drive.google.com/thumbnail?id=1Cu8KG3hpwhekIVVOhszNAGfHLYPgwhNW&sz=w800",
@@ -85,7 +85,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "T05",
       "name": "MSD KINGS",
-      "code": "MSD",
+      "code": "MSDK",
       "color": "#43A047",
       "owner": "Jai & Tamil",
       "logoUrl": "https://drive.google.com/thumbnail?id=1bSYdbvVJxYJsBJXgsHLodjYJkEL2NJ3H&sz=w800",
@@ -106,7 +106,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "T06",
       "name": "DHARMAPURI DOMINATORS",
-      "code": "DMD",
+      "code": "DD",
       "color": "#FB8C00",
       "owner": "Mahendiran.S",
       "logoUrl": "https://drive.google.com/thumbnail?id=1VMWMkej0x_vVN0dX3Y6KLAtfOsy4b21G&sz=w800",
@@ -122,7 +122,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "T07",
       "name": "CRICKET LOVERS",
-      "code": "CLV",
+      "code": "CL",
       "color": "#00ACC1",
       "owner": "G.Parthasarathi",
       "logoUrl": "https://drive.google.com/thumbnail?id=1cCKFP8ikpvm9kJnw8tkyuDQAUdI4CemU&sz=w800",
@@ -138,7 +138,7 @@ window.KBPL_DEFAULT_DATA = {
     {
       "id": "T08",
       "name": "BOUNDARY MAX",
-      "code": "BMX",
+      "code": "BM",
       "color": "#CFD8DC",
       "owner": "Ajay",
       "logoUrl": "https://drive.google.com/thumbnail?id=12ftp-I-2EU1VUq6hx7WIlzOyujcy18i-&sz=w800",

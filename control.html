@@ -1058,9 +1058,9 @@
 
   <div class="toast" id="toast"></div>
 
-  <script src="assets/data.js?v=26"></script>
+  <script src="assets/data.js?v=27"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=38"></script>
+  <script src="assets/engine.js?v=39"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1208,7 +1208,7 @@
       }
       if (!team) return "";
       const color = team.color || "#f4b400";
-      const code = String(team.code || "TM").slice(0, 3).toUpperCase();
+      const code = String(team.code || "TM").slice(0, 4).toUpperCase();
       if (team.logoUrl) {
         return `<span class="team-logo-wrap" style="width:${sizePx}px;height:${sizePx}px;border-color:${color}"><img src="${team.logoUrl}" alt="${code}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover;display:block;border-radius:50%" /></span>`;
       }
