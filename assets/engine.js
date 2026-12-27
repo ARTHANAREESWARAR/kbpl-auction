@@ -1127,13 +1127,6 @@
         <div class="owners-wrap owners-scroll-mode">
           <div class="owners-title anim-up">
             <span>👑 ${esc(leagueTitle)} ${esc(season)} — Team Owners</span>
-            <span class="owners-sub-row">
-              <span class="owners-sub">${tStats.length} Franchises · 4 per slide (Hover to pause)</span>
-              <span class="owners-dots" style="--own-scroll-dur:${scrollSec}s" aria-hidden="true">
-                <span class="owners-dot dot-1"></span>
-                <span class="owners-dot dot-2"></span>
-              </span>
-            </span>
           </div>
           <div class="owners-viewport owners-slide-viewport" style="--own-scroll-dur:${scrollSec}s">
             <div class="owners-slide-track">
@@ -1150,7 +1143,6 @@
       <div class="owners-wrap">
         <div class="owners-title anim-up">
           <span>👑 ${esc(leagueTitle)} ${esc(season)} — Team Owners</span>
-          <span class="owners-sub">${tStats.length} Franchises · Official Team Owners</span>
         </div>
         <div class="owners-grid">
           ${cardList.join("")}
