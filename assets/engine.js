@@ -68,6 +68,7 @@
         stingerIntervalSec: 20, // sleep gap between wipe repeats (default 20s)
         stingerDurationSec: 3, // wipe animation duration (default 3s)
         stingerVersion: 3,
+        ownersVersion: 1,
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -94,6 +95,21 @@
     if (!parsed.auction.stingerIntervalSec) parsed.auction.stingerIntervalSec = 20;
     if (!parsed.auction.stingerDurationSec) parsed.auction.stingerDurationSec = 3;
     if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
+    if (!parsed.auction.ownersVersion || parsed.auction.ownersVersion < 1) {
+      const defTeams = (window.KBPL_DEFAULT_DATA && window.KBPL_DEFAULT_DATA.teams) || [];
+      (parsed.teams || []).forEach((t) => {
+        const hasOwner = !!(String(t.owner || "").trim() || String(t.ownerPhoto || "").trim() || (Array.isArray(t.owners) && t.owners.length));
+        if (!hasOwner) {
+          const dt = defTeams.find((x) => x.id === t.id || x.code === t.code);
+          if (dt && (dt.owner || dt.ownerPhoto || (Array.isArray(dt.owners) && dt.owners.length))) {
+            t.owner = dt.owner || "";
+            t.ownerPhoto = dt.ownerPhoto || "";
+            t.owners = clone(dt.owners || []);
+          }
+        }
+      });
+      parsed.auction.ownersVersion = 1;
+    }
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
     });
@@ -473,6 +489,50 @@
     return `<span class="team-logo-wrap ${extraClass}" style="${sizeStyle}border-color:${color}"><span class="team-logo-fallback" style="background:${color}">${code}</span></span>`;
   }
 
+  function getTeamOwners(team) {
+    if (!team) return [];
+    if (Array.isArray(team.owners) && team.owners.length) {
+      return team.owners
+        .filter((o) => o && (String(o.name || "").trim() || String(o.photoUrl || "").trim()))
+        .map((o) => ({
+          name: String(o.name || "").trim(),
+          photoUrl: String(o.photoUrl || "").trim(),
+        }));
+    }
+    const name = String(team.owner || "").trim();
+    const photoUrl = String(team.ownerPhoto || "").trim();
+    if (name || photoUrl) return [{ name, photoUrl }];
+    return [];
+  }
+
+  function renderOwnerAvatarsHTML(team, sizePx = 26, extraClass = "") {
+    const owners = getTeamOwners(team);
+    if (!owners.length) return "";
+    const color = (team && team.color) || "#f4b400";
+    const esc = (v) => String(v || "").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const imgs = owners
+      .map((o) => {
+        const ini = initials(o.name || (team && team.name) || "OW");
+        const safeAlt = esc(o.name || "Team Owner");
+        const fontPx = Math.max(8, Math.round(sizePx * 0.36));
+        if (o.photoUrl) {
+          return `<span class="owner-avatar" style="width:${sizePx}px;height:${sizePx}px;border-color:${color}" title="${safeAlt}"><img src="${o.photoUrl}" alt="${safeAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'owner-avatar-fallback\\' style=\\'background:${color};font-size:${fontPx}px\\'>${ini}</span>';}" /></span>`;
+        }
+        return `<span class="owner-avatar" style="width:${sizePx}px;height:${sizePx}px;border-color:${color}" title="${safeAlt}"><span class="owner-avatar-fallback" style="background:${color};font-size:${fontPx}px">${ini}</span></span>`;
+      })
+      .join("");
+    return `<span class="owner-avatars ${owners.length > 1 ? "multi" : ""} ${extraClass}">${imgs}</span>`;
+  }
+
+  function renderOwnerChipHTML(team, sizePx = 22, showLabel = false, extraClass = "") {
+    const owners = getTeamOwners(team);
+    if (!owners.length) return "";
+    const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const nameText = String(team.owner || owners.map((o) => o.name).filter(Boolean).join(" & ")).trim();
+    const labelHTML = showLabel ? `<span class="owner-chip-lbl">${owners.length > 1 ? "Owners" : "Owner"}</span>` : "";
+    return `<span class="owner-chip ${extraClass}" title="${esc(nameText)}">${renderOwnerAvatarsHTML(team, sizePx)}${labelHTML}${nameText ? `<span class="owner-chip-name">${esc(nameText)}</span>` : ""}</span>`;
+  }
+
   function initials(name) {
     if (!name) return "KB";
     const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -657,6 +717,9 @@
       teamCode: team.code,
       teamColor: team.color,
       teamLogo: team.logoUrl || "",
+      owner: team.owner || "",
+      ownerPhoto: team.ownerPhoto || "",
+      owners: getTeamOwners(team),
       points: player.soldPoints,
     };
     addLog(state, `SOLD! ${player.name} -> ${team.name} for ${formatPts(player.soldPoints)}`, "sold");
@@ -830,7 +893,10 @@
               ${renderTeamLogoHTML(team, "tsq-banner-logo", 46)}
               <div class="tsq-banner-name">${team.name}</div>
             </div>
-            <div class="tsq-sub-bar">SQUAD</div>
+            <div class="tsq-sub-bar">
+              <span>SQUAD</span>
+              ${renderOwnerChipHTML(team, 24, true, "tsq-owner-chip")}
+            </div>
           </div>
           <div class="tsq-right-ctrl">
             <span class="tsq-stat-chip">SQUAD <strong>${team.squadCount}/${maxSq}</strong></span>
@@ -919,6 +985,106 @@
         <div class="top10-cols">
           <div class="top10-col">${leftCol.map((x, i) => renderRow(x, i + 1)).join("")}</div>
           <div class="top10-col">${rightCol.map((x, i) => renderRow(x, i + 6)).join("")}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderTeamOwnersHTML(state) {
+    const tStats = computeTeamStats(state);
+    const leagueTitle = (state.event && state.event.leagueName) || "KBPL";
+    const season = (state.event && state.event.season) || "Season 1";
+    const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const cardsHTML = tStats
+      .map((t, i) => {
+        const owners = getTeamOwners(t);
+        const isMulti = owners.length > 1;
+        const textCol = getContrastText(t.color);
+        const ownerDisplay = String(t.owner || owners.map((o) => o.name).filter(Boolean).join(" & ") || "Owner TBA").trim();
+        const roleLabel = isMulti ? "CO-OWNERS" : "OWNER";
+        const delayMs = i * 70;
+
+        let photoStageHTML = "";
+        if (!owners.length) {
+          photoStageHTML = `
+            <div class="own-photo-single own-photo-empty" style="--tc:${t.color}">
+              <span class="own-initials">${initials(t.name)}</span>
+            </div>
+          `;
+        } else if (isMulti) {
+          photoStageHTML = `
+            <div class="own-photo-split">
+              ${owners
+                .slice(0, 2)
+                .map((o) => {
+                  const ini = initials(o.name || t.name);
+                  const safeAlt = esc(o.name || "Co-owner");
+                  if (o.photoUrl) {
+                    return `
+                      <div class="own-split-cell" title="${safeAlt}">
+                        <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
+                        <span class="own-split-tag">${esc(o.name)}</span>
+                      </div>
+                    `;
+                  }
+                  return `
+                    <div class="own-split-cell own-photo-empty" title="${safeAlt}">
+                      <span class="own-initials">${ini}</span>
+                      <span class="own-split-tag">${esc(o.name)}</span>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>
+          `;
+        } else {
+          const o = owners[0];
+          const ini = initials(o.name || t.name);
+          const safeAlt = esc(o.name || "Owner");
+          photoStageHTML = o.photoUrl
+            ? `
+              <div class="own-photo-single">
+                <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
+              </div>
+            `
+            : `
+              <div class="own-photo-single own-photo-empty">
+                <span class="own-initials">${ini}</span>
+              </div>
+            `;
+        }
+
+        return `
+          <div class="own-card team-clickable" style="--tc:${t.color};--own-delay:${delayMs}ms" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${esc(t.name)} squad">
+            <div class="own-photo-stage">
+              ${photoStageHTML}
+              <span class="own-role-chip">👑 ${roleLabel}</span>
+              <span class="own-code-chip" style="background:${t.color};color:${textCol}">${esc(t.code)}</span>
+              <div class="own-sheen"></div>
+            </div>
+            <div class="own-info">
+              <div class="own-logo-badge" style="border-color:${t.color};box-shadow:0 0 18px ${t.color}99,0 6px 16px rgba(0,0,0,0.65)">
+                ${renderTeamLogoHTML(t, "own-logo-inner", 0)}
+              </div>
+              <div class="own-name">${esc(ownerDisplay)}</div>
+              <div class="own-team-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
+                ${esc(t.name)}
+              </div>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="owners-wrap">
+        <div class="owners-title anim-up">
+          <span>👑 ${esc(leagueTitle)} ${esc(season)} — Team Owners</span>
+          <span class="owners-sub">${tStats.length} Franchises · Click any card to view squad</span>
+        </div>
+        <div class="owners-grid">
+          ${cardsHTML}
         </div>
       </div>
     `;
@@ -1159,6 +1325,9 @@
     getPhotoImgStyle,
     renderPhotoHTML,
     renderTeamLogoHTML,
+    getTeamOwners,
+    renderOwnerAvatarsHTML,
+    renderOwnerChipHTML,
     initials,
     skillIcon,
     computeTeamStats,
@@ -1230,6 +1399,7 @@
     getContrastText,
     renderTeamSquadBroadcastHTML,
     renderTopBuysHTML,
+    renderTeamOwnersHTML,
     parseCSV,
     exportSquadsCSV,
     subscribe,

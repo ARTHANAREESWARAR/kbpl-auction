@@ -949,10 +949,10 @@
     </div>
 
     <div class="panel">
-      <h3>2. Edit 8 Franchises (Names, Colours, Owners &amp; Logo Links)</h3>
+      <h3>2. Edit 8 Franchises (Names, Colours, Owners, Owner Photos &amp; Logo Links)</h3>
       <div class="table-scroll">
         <table>
-          <thead><tr><th>ID</th><th>Team Name</th><th>Code</th><th>Colour</th><th>Owner Name</th><th>Logo URL</th><th>Remaining</th><th>Squad</th></tr></thead>
+          <thead><tr><th>ID</th><th>Team Name</th><th>Code</th><th>Colour</th><th>Owner Name</th><th>Owner Photo URL</th><th>Logo URL</th><th>Remaining</th><th>Squad</th></tr></thead>
           <tbody id="adminTeamsBody"></tbody>
         </table>
       </div>
@@ -1071,6 +1071,7 @@
       { id: "player", label: "🃏 Player Card" },
       { id: "teams", label: "📊 Purses Summary" },
       { id: "squads", label: "👥 Team Squads" },
+      { id: "owners", label: "👑 Team Owners" },
       { id: "topbuys", label: "🔥 Top 10 Picks" },
       { id: "unsold", label: "📋 Unsold List" },
       { id: "prize", label: "🏆 Prize Pool" },
@@ -1262,7 +1263,7 @@
           <div class="stage-bid-box" style="${lead ? `border-color:${lead.color};box-shadow:0 12px 32px rgba(0,0,0,0.55),0 0 34px ${lead.color}44,inset 0 1px 0 rgba(255,255,255,0.14)` : ''}">
             <div class="stage-bid-label">${auction.phase === 'sold' ? 'SOLD FOR' : auction.phase === 'unsold' ? 'UNSOLD' : 'CURRENT BID'}</div>
             <div class="stage-bid-val">${KBPL.formatPts(auction.currentBid)}</div>
-            <div class="stage-lead" style="color:${lead ? '#fff' : 'var(--muted)'};display:flex;align-items:center;justify-content:center;gap:7px;${lead ? `border-color:${lead.color}88;background:${lead.color}24` : ''}">${lead ? `${safeTeamLogo(lead, 24)}<span>${lead.name}</span>` : 'Opening bid waiting…'}</div>
+            <div class="stage-lead" style="color:${lead ? '#fff' : 'var(--muted)'};display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;${lead ? `border-color:${lead.color}88;background:${lead.color}24` : ''}">${lead ? `${safeTeamLogo(lead, 24)}<span>${lead.name}</span>${KBPL.renderOwnerChipHTML(lead, 20, false, "")}` : 'Opening bid waiting…'}</div>
             ${lead && auction.phase === 'bidding' ? `<div style="font-size:11.5px;color:#e0d6f5;margin-top:6px;">Left if wins: <strong style="color:var(--gold-bright)">${KBPL.formatPts(afterPts)} pts</strong></div>` : ''}
           </div>
         `;
@@ -1280,7 +1281,7 @@
           <button class="team-btn ${isLead ? 'leading' : ''}" style="--tc:${t.color};--tc-glow:${t.color}38" ${canBid ? '' : 'disabled'} onclick="handleBid('${t.id}')">
             <span class="stripe" style="background:${t.color}"></span>
             <div class="tb-top">
-              <div class="tb-brand">${safeTeamLogo(t, 34)}<span class="tb-name">${t.name}</span></div>
+              <div class="tb-brand">${safeTeamLogo(t, 34)}<div style="min-width:0;display:flex;flex-direction:column;gap:2px"><span class="tb-name">${t.name}</span>${t.owner ? `<span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:#cfc4e8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${KBPL.renderOwnerAvatarsHTML(t, 16)}<span style="overflow:hidden;text-overflow:ellipsis">${t.owner}</span></span>` : ''}</div></div>
               <span class="tb-sq-chip">${t.squadCount}/${rules.maxSquad}</span>
             </div>
             <div class="tb-pts-row">
@@ -1643,18 +1644,29 @@
         <div class="field"><label>Admin PIN</label><input id="r_pin" value="${state.event.adminPin || 'kbpl2027'}" /></div>
       `;
 
-      document.getElementById("adminTeamsBody").innerHTML = KBPL.computeTeamStats(state).map((t, i) => `
+      document.getElementById("adminTeamsBody").innerHTML = KBPL.computeTeamStats(state).map((t, i) => {
+        const owners = KBPL.getTeamOwners(t);
+        const isMulti = owners.length > 1;
+        const ownerNameCell = isMulti
+          ? `<div style="display:flex;flex-direction:column;gap:4px">${owners.map((o, oi) => `<input id="to_${i}_${oi}" value="${o.name.replace(/"/g, '&quot;')}" placeholder="Owner ${oi + 1}" style="width:135px" />`).join("")}</div>`
+          : `<input id="to_${i}" value="${(t.owner || '').replace(/"/g, '&quot;')}" style="width:135px" />`;
+        const ownerPhotoCell = isMulti
+          ? `<div style="display:flex;flex-direction:column;gap:4px">${owners.map((o, oi) => `<input id="top_${i}_${oi}" value="${o.photoUrl.replace(/"/g, '&quot;')}" placeholder="Owner ${oi + 1} Photo URL" style="width:175px" />`).join("")}</div>`
+          : `<input id="top_${i}" value="${(t.ownerPhoto || (owners[0] && owners[0].photoUrl) || '').replace(/"/g, '&quot;')}" placeholder="https://..." style="width:175px" />`;
+        return `
         <tr>
           <td><span style="display:inline-flex;align-items:center;gap:6px">${safeTeamLogo(t, 24)}<span>${t.id}</span></span></td>
           <td><input id="tn_${i}" value="${t.name}" style="width:160px" /></td>
           <td><input id="tc_${i}" value="${t.code}" style="width:65px" /></td>
           <td><input id="tcol_${i}" type="color" value="${t.color}" style="width:46px;height:30px;padding:2px" /></td>
-          <td><input id="to_${i}" value="${t.owner}" style="width:135px" /></td>
-          <td><input id="tl_${i}" value="${t.logoUrl || ''}" placeholder="https://..." style="width:185px" /></td>
+          <td><div style="display:flex;align-items:center;gap:6px">${KBPL.renderOwnerAvatarsHTML(t, 26)}${ownerNameCell}</div></td>
+          <td>${ownerPhotoCell}</td>
+          <td><input id="tl_${i}" value="${t.logoUrl || ''}" placeholder="https://..." style="width:175px" /></td>
           <td style="color:var(--gold-bright);font-weight:800">${KBPL.formatPts(t.remaining)}</td>
           <td>${t.squadCount}/${state.rules.maxSquad}</td>
         </tr>
-      `).join("");
+      `;
+      }).join("");
 
       document.getElementById("photoGallery").innerHTML = state.players.map(p => `
         <div class="g-card" onclick="openCropModal('${p.id}')">
@@ -1709,7 +1721,27 @@
         t.name = document.getElementById(`tn_${i}`).value.trim() || t.name;
         t.code = document.getElementById(`tc_${i}`).value.trim() || t.code;
         t.color = document.getElementById(`tcol_${i}`).value;
-        t.owner = document.getElementById(`to_${i}`).value.trim();
+        const multiEl = document.getElementById(`to_${i}_0`);
+        if (multiEl) {
+          const list = [];
+          let oi = 0;
+          while (document.getElementById(`to_${i}_${oi}`)) {
+            const name = document.getElementById(`to_${i}_${oi}`).value.trim();
+            const photoRaw = document.getElementById(`top_${i}_${oi}`).value.trim();
+            const photoUrl = KBPL.normalizePhotoUrl(photoRaw);
+            if (name || photoUrl) list.push({ name, photoUrl });
+            oi++;
+          }
+          t.owners = list;
+          t.owner = list.map(o => o.name).filter(Boolean).join(" & ");
+          t.ownerPhoto = (list.find(o => o.photoUrl) || {}).photoUrl || "";
+        } else {
+          const name = document.getElementById(`to_${i}`).value.trim();
+          const photoUrl = KBPL.normalizePhotoUrl(document.getElementById(`top_${i}`).value.trim());
+          t.owner = name;
+          t.ownerPhoto = photoUrl;
+          t.owners = (name || photoUrl) ? [{ name, photoUrl }] : [];
+        }
         t.logoUrl = KBPL.normalizePhotoUrl(document.getElementById(`tl_${i}`).value.trim());
       });
       KBPL.saveState(state); toast("Teams saved!"); renderAll();

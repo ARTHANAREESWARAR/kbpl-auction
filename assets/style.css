@@ -131,6 +131,80 @@ html, body {
   letter-spacing: 0.2px;
 }
 
+/* ---------- Team Owner Avatar & Chip ---------- */
+.owner-avatars {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.owner-avatars.multi .owner-avatar + .owner-avatar {
+  margin-left: -7px;
+}
+
+.owner-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #1a0730;
+  border: 2px solid var(--gold-main);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.owner-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+}
+
+.owner-avatar-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.owner-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 2px 9px 2px 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 217, 91, 0.28);
+  vertical-align: middle;
+}
+
+.owner-chip-lbl {
+  font-size: 0.72em;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.owner-chip-name {
+  font-weight: 800;
+  color: #f4eeff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
 .photo-frame::after {
   content: "";
   position: absolute;
@@ -474,18 +548,28 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 10px 14px;
   background: linear-gradient(180deg, #1b3d7a 0%, #0f2552 100%);
   color: #ffffff;
   font-size: clamp(13px, 1.45vw, 22px);
   font-weight: 900;
   letter-spacing: 2.4px;
   text-transform: uppercase;
-  padding: clamp(3px, 0.55vh, 6px) clamp(26px, 3vw, 48px);
+  padding: clamp(3px, 0.55vh, 6px) clamp(22px, 2.8vw, 44px);
   border-left: clamp(7px, 0.65vw, 11px) solid #ffffff;
   border-right: clamp(7px, 0.65vw, 11px) solid #ffffff;
   border-top: 2px solid rgba(255, 255, 255, 0.85);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+}
+
+.tsq-sub-bar .tsq-owner-chip {
+  font-size: clamp(11px, 0.95vw, 14px);
+  letter-spacing: 0.4px;
+  text-transform: none;
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.35);
+  padding: 2px 10px 2px 3px;
 }
 
 /* Frosted Silver-White Broadcast Container Panel */
@@ -1374,9 +1458,338 @@ body[data-fx-level="off"] .anim-right,
 body[data-fx-level="off"] .anim-up,
 body[data-fx-level="off"] .anim-bid-pop,
 body[data-fx-level="off"] .anim-bid-flash,
-body[data-fx-level="off"] .fx-hype-badge {
+body[data-fx-level="off"] .fx-hype-badge,
+body[data-fx-level="off"] .own-card,
+body[data-fx-level="off"] .own-sheen,
+body[data-fx-level="off"] .own-photo-single img,
+body[data-fx-level="off"] .own-split-cell img {
   animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+body[data-fx-level="off"] .own-logo-badge {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: translate(-50%, -50%) !important;
 }
 body[data-fx-level="off"] .fx-sold-rays {
   display: none !important;
+}
+
+/* ---------- Broadcast Team Owners Showcase (4×2 Animated Grid) ---------- */
+.owners-wrap {
+  width: 100%;
+  max-width: 1760px;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.3vh, 14px);
+}
+
+.owners-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 2px;
+  font-size: clamp(20px, 2.8vh, 36px);
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  line-height: 1.08;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7), 0 0 24px rgba(244, 180, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.owners-sub {
+  font-size: clamp(10.5px, 0.85vw, 13.5px);
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.owners-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vh, 18px) clamp(12px, 1.2vw, 20px);
+  perspective: 1200px;
+}
+
+@keyframes ownCardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(34px) scale(0.88) rotateX(12deg);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.02) rotateX(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotateX(0deg);
+  }
+}
+
+@keyframes ownLogoPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes ownPhotoBreathe {
+  0%, 100% { transform: scale(1.0); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes ownSheen {
+  0%, 58% { transform: translateX(-140%) skewX(-22deg); }
+  88%, 100% { transform: translateX(260%) skewX(-22deg); }
+}
+
+.own-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(24, 12, 46, 0.96) 0%, rgba(10, 5, 22, 0.99) 100%);
+  border: 2px solid color-mix(in srgb, var(--tc, #f4b400) 68%, rgba(255, 255, 255, 0.25));
+  border-top: 5px solid var(--tc, #f4b400);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.58), 0 0 22px color-mix(in srgb, var(--tc, #f4b400) 24%, transparent);
+  animation: ownCardReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--own-delay, 0ms) both;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.own-card:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.72), 0 0 32px color-mix(in srgb, var(--tc, #f4b400) 55%, transparent);
+  z-index: 3;
+}
+
+.own-photo-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--tc, #f4b400) 35%, #1d0c35), #0a0414 85%);
+}
+
+.own-photo-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 5, 22, 0.9) 0%, rgba(10, 5, 22, 0.15) 36%, transparent 65%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.own-photo-single {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.own-photo-single img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  display: block;
+  animation: ownPhotoBreathe 9s ease-in-out calc(var(--own-delay, 0ms) + 0.6s) infinite;
+}
+
+.own-photo-split {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: linear-gradient(180deg, rgba(255, 217, 91, 0.9), rgba(255, 217, 91, 0.35));
+}
+
+.own-split-cell {
+  position: relative;
+  overflow: hidden;
+  background: #140826;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.own-split-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 16%;
+  display: block;
+  animation: ownPhotoBreathe 9s ease-in-out calc(var(--own-delay, 0ms) + 0.6s) infinite;
+}
+
+.own-split-tag {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(10, 5, 22, 0.82);
+  border: 1px solid rgba(255, 217, 91, 0.6);
+  color: #ffe89e;
+  font-size: clamp(9px, 0.68vw, 11px);
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.own-split-cell:last-child .own-split-tag {
+  left: auto;
+  right: 8px;
+}
+
+.own-initials {
+  font-size: clamp(28px, 3.2vw, 48px);
+  font-weight: 900;
+  color: var(--gold-bright);
+  letter-spacing: 1px;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+}
+
+.own-role-chip {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(14, 6, 30, 0.8);
+  border: 1px solid rgba(255, 217, 91, 0.6);
+  color: var(--gold-bright);
+  font-size: clamp(8.5px, 0.62vw, 10.5px);
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  backdrop-filter: blur(4px);
+}
+
+.own-code-chip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 3;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: clamp(9px, 0.64vw, 11px);
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+}
+
+.own-sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transform: translateX(-140%) skewX(-22deg);
+  pointer-events: none;
+  z-index: 3;
+  animation: ownSheen 5.8s ease-in-out calc(var(--own-delay, 0ms) + 0.9s) infinite;
+}
+
+.own-logo-badge {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -50%);
+  width: clamp(46px, 6.2vh, 68px);
+  height: clamp(46px, 6.2vh, 68px);
+  border-radius: 50%;
+  background: #140724;
+  border: 3px solid var(--tc, #f4b400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  overflow: hidden;
+  animation: ownLogoPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--own-delay, 0ms) + 220ms) both;
+}
+
+.own-logo-inner {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.own-info {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: clamp(3px, 0.5vh, 6px);
+  padding: clamp(26px, 3.8vh, 38px) clamp(8px, 0.75vw, 12px) clamp(7px, 1vh, 11px);
+  background: linear-gradient(180deg, rgba(16, 7, 32, 0.98) 0%, rgba(9, 4, 19, 1) 100%);
+  z-index: 2;
+}
+
+.own-name {
+  text-align: center;
+  font-size: clamp(12px, 1.12vw, 18.5px);
+  font-weight: 900;
+  color: #fff6db;
+  letter-spacing: 0.3px;
+  line-height: 1.12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+}
+
+.own-team-bar {
+  text-align: center;
+  padding: clamp(3px, 0.45vh, 5px) 8px;
+  border-radius: 7px;
+  font-size: clamp(9.5px, 0.8vw, 13px);
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 900px) {
+  .owners-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(4, minmax(170px, 1fr));
+    overflow-y: auto;
+  }
+  .own-logo-badge {
+    width: 44px;
+    height: 44px;
+  }
+  .own-info {
+    padding-top: 26px;
+  }
 }

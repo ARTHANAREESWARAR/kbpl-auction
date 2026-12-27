@@ -23,72 +23,124 @@ window.KBPL_DEFAULT_DATA = {
       "name": "SS KINGS",
       "code": "SSK",
       "color": "#8E24AA",
-      "owner": "",
+      "owner": "S.S.Soundhararajan",
       "logoUrl": "https://drive.google.com/thumbnail?id=1kdYZ1yekmHDrMGSicynotPQptibQXoqu&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=1SC28nLF9x85Aik3lngfnV1akyrsIkzqr&sz=w800",
+      "owners": [
+        {
+          "name": "S.S.Soundhararajan",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1SC28nLF9x85Aik3lngfnV1akyrsIkzqr&sz=w800"
+        }
+      ]
     },
     {
       "id": "T02",
       "name": "SRI SENTHUR CRACKERS",
       "code": "SSC",
       "color": "#F4B400",
-      "owner": "",
+      "owner": "G.SanthoshRaj",
       "logoUrl": "https://drive.google.com/thumbnail?id=1maX5ZMrIVIMw-1pj0E0dz5ezoNZNCf04&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=1SDqbRblH5pvojhJjDctnt_ERvLLxV_jR&sz=w800",
+      "owners": [
+        {
+          "name": "G.SanthoshRaj",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1SDqbRblH5pvojhJjDctnt_ERvLLxV_jR&sz=w800"
+        }
+      ]
     },
     {
       "id": "T03",
       "name": "RED DRAGON",
       "code": "RDR",
       "color": "#1E88E5",
-      "owner": "",
+      "owner": "Sanjai",
       "logoUrl": "https://drive.google.com/thumbnail?id=1KcbpsQa3SWd5ABNdYzRGnz6Y_EGt5BFG&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=1SO_5oX5j-rAbeEa5sAfK303Zhv6bK2CO&sz=w800",
+      "owners": [
+        {
+          "name": "Sanjai",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1SO_5oX5j-rAbeEa5sAfK303Zhv6bK2CO&sz=w800"
+        }
+      ]
     },
     {
       "id": "T04",
       "name": "POWER HOUSE",
       "code": "PWH",
       "color": "#E53935",
-      "owner": "",
+      "owner": "K.Bakkiyaraj",
       "logoUrl": "https://drive.google.com/thumbnail?id=1Cu8KG3hpwhekIVVOhszNAGfHLYPgwhNW&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=1ffDQZ2QaHFVacrZtMrafl9VJYfmJcndx&sz=w800",
+      "owners": [
+        {
+          "name": "K.Bakkiyaraj",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1ffDQZ2QaHFVacrZtMrafl9VJYfmJcndx&sz=w800"
+        }
+      ]
     },
     {
       "id": "T05",
       "name": "MSD KINGS",
       "code": "MSD",
       "color": "#43A047",
-      "owner": "",
+      "owner": "Jai & Tamil",
       "logoUrl": "https://drive.google.com/thumbnail?id=1bSYdbvVJxYJsBJXgsHLodjYJkEL2NJ3H&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=1jImGrKqo9drMqHgQbqD-J7pP1XLsTTb6&sz=w800",
+      "owners": [
+        {
+          "name": "Jai",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1jImGrKqo9drMqHgQbqD-J7pP1XLsTTb6&sz=w800"
+        },
+        {
+          "name": "Tamil",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1Qhp7lypQZQ9_JtdODdBaHHZ-YueVF3Rq&sz=w800"
+        }
+      ]
     },
     {
       "id": "T06",
       "name": "DHARMAPURI DOMINATORS",
       "code": "DMD",
       "color": "#FB8C00",
-      "owner": "",
+      "owner": "Mahendiran.S",
       "logoUrl": "https://drive.google.com/thumbnail?id=1VMWMkej0x_vVN0dX3Y6KLAtfOsy4b21G&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=1bo3aJzLz8QFJVFKUqBX1D4pveQks_w4w&sz=w800",
+      "owners": [
+        {
+          "name": "Mahendiran.S",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1bo3aJzLz8QFJVFKUqBX1D4pveQks_w4w&sz=w800"
+        }
+      ]
     },
     {
       "id": "T07",
       "name": "CRICKET LOVERS",
       "code": "CLV",
       "color": "#00ACC1",
-      "owner": "",
+      "owner": "G.Parthasarathi",
       "logoUrl": "https://drive.google.com/thumbnail?id=1cCKFP8ikpvm9kJnw8tkyuDQAUdI4CemU&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=1cP_Y7W42JkFnf-A5q4I5RrZ1t0aKYIP3&sz=w800",
+      "owners": [
+        {
+          "name": "G.Parthasarathi",
+          "photoUrl": "https://drive.google.com/thumbnail?id=1cP_Y7W42JkFnf-A5q4I5RrZ1t0aKYIP3&sz=w800"
+        }
+      ]
     },
     {
       "id": "T08",
       "name": "BOUNDARY MAX",
       "code": "BMX",
       "color": "#CFD8DC",
-      "owner": "",
+      "owner": "Ajay",
       "logoUrl": "https://drive.google.com/thumbnail?id=12ftp-I-2EU1VUq6hx7WIlzOyujcy18i-&sz=w800",
-      "ownerPhoto": ""
+      "ownerPhoto": "https://drive.google.com/thumbnail?id=10kV8wGL-naNpV1yWsb5m7LbOMHyxyKIr&sz=w800",
+      "owners": [
+        {
+          "name": "Ajay",
+          "photoUrl": "https://drive.google.com/thumbnail?id=10kV8wGL-naNpV1yWsb5m7LbOMHyxyKIr&sz=w800"
+        }
+      ]
     }
   ],
   "sets": [

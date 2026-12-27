@@ -367,6 +367,50 @@
       min-width: 0;
     }
 
+    .ov-tb-team-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      line-height: 1.1;
+    }
+
+    .ov-tb-owner {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: clamp(8.5px, 0.72vw, 11px);
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+
+    .ov-owner-chip {
+      font-size: clamp(9.5px, 0.78vw, 12px);
+      margin-top: 2px;
+      padding: 1px 8px 1px 2px;
+      max-width: 100%;
+    }
+
+    .ov-lead-owner-chip {
+      font-size: clamp(9.5px, 0.75vw, 11.5px);
+      margin-top: 3px;
+      padding: 1px 8px 1px 2px;
+      background: rgba(0, 0, 0, 0.35);
+      border-color: rgba(255, 217, 91, 0.4);
+      max-width: 100%;
+    }
+
+    .sold-owner-chip {
+      margin-top: 4px;
+      font-size: clamp(11px, 0.9vw, 13.5px);
+      background: rgba(0, 0, 0, 0.42);
+      border-color: rgba(255, 217, 91, 0.5);
+      padding: 2px 9px 2px 3px;
+    }
+
     .ov-tb-num {
       color: var(--gold-bright);
       font-weight: 900;
@@ -1111,7 +1155,10 @@
                   <div class="ov-tb-team">
                     <span class="ov-tb-num">${String(i + 1).padStart(2, "0")}.</span>
                     ${KBPL.renderTeamLogoHTML(t, "", 24)}
-                    <span class="ov-tb-name">${t.name}</span>
+                    <span class="ov-tb-team-meta">
+                      <span class="ov-tb-name">${t.name}</span>
+                      ${t.owner ? `<span class="ov-tb-owner">${KBPL.renderOwnerAvatarsHTML(t, 14)}<span>${t.owner}</span></span>` : ""}
+                    </span>
                   </div>
                   <div class="ov-tb-bal">${KBPL.formatPts(t.remaining)}</div>
                   <div class="ov-tb-sq">${t.squadCount}/${state.rules.maxSquad}</div>
@@ -1202,6 +1249,7 @@
               <div>
                 <div class="s-team" style="color:${lastSold.teamColor}">${lastSold.teamName} — ${KBPL.formatPts(lastSold.points)} PTS</div>
                 <div class="s-player">${lastSold.playerName}</div>
+                ${soldTeam ? KBPL.renderOwnerChipHTML(soldTeam, 20, true, "sold-owner-chip") : ""}
               </div>
             </div>
           </div>
@@ -1230,7 +1278,10 @@
                 <div class="ov-tcard team-clickable" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${t.name} squad" style="border-top-color:${t.color};justify-content:space-between">
                   <div style="display:flex;align-items:center;gap:9px;min-width:0">
                     ${KBPL.renderTeamLogoHTML(t, "", 36)}
-                    <div style="font-size:clamp(13px,1.2vw,18px);font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</div>
+                    <div style="min-width:0;flex:1">
+                      <div style="font-size:clamp(13px,1.2vw,18px);font-weight:900;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t.name}</div>
+                      ${KBPL.renderOwnerChipHTML(t, 20, false, "ov-owner-chip")}
+                    </div>
                   </div>
                   <div style="font-size:clamp(20px,2.8vh,32px);font-weight:900;color:var(--gold-bright);margin:3px 0">${KBPL.formatPts(t.remaining)}</div>
                   <div class="purse-bar" style="margin-bottom:4px"><div class="purse-bar-fill" style="width:${t.pctLeft}%;background:${t.color}"></div></div>
@@ -1287,6 +1338,11 @@
             </div>
           </div>
         `;
+      } else if (mode === "owners") {
+        root.innerHTML = topHud + `<div class="ov-break-panel anim-up">${KBPL.renderTeamOwnersHTML(state)}</div>`;
+        if (modeChanged && !isInitialRender) {
+          KBPL_FX.playerReveal("#ffd95b");
+        }
       } else if (mode === "topbuys") {
         root.innerHTML = topHud + `<div class="ov-break-panel anim-up">${KBPL.renderTopBuysHTML(state, 10)}</div>`;
       } else {
@@ -1349,6 +1405,7 @@
                   ${lead ? KBPL.renderTeamLogoHTML(lead, "", 40) : ""}
                   <div class="ov-lead-name">${lead ? lead.name : 'Waiting for bid…'}</div>
                 </div>
+                ${lead ? KBPL.renderOwnerChipHTML(lead, 22, false, "ov-lead-owner-chip") : ""}
                 ${lead ? `<div class="ov-lead-left">Left if wins: <strong class="tnum">${KBPL.formatPts(afterPts)}</strong></div>` : ''}
               </div>
             </div>
