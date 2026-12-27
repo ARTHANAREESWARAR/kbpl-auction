@@ -65,9 +65,9 @@
         biddingWarBids: 4,
         biddingWarAmount: 0, // 0 = auto (uses rules.bidSwitchAt), -1 = off
         autoStinger: true,
-        stingerIntervalSec: 3, // sleep gap between repeats (default 3s)
-        stingerDurationSec: 20, // banner animation play duration (default 20s)
-        stingerVersion: 2,
+        stingerIntervalSec: 20, // sleep gap between wipe repeats (default 20s)
+        stingerDurationSec: 3, // wipe animation duration (default 3s)
+        stingerVersion: 3,
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -86,13 +86,13 @@
     if (!parsed.auction.biddingWarBids) parsed.auction.biddingWarBids = 4;
     if (parsed.auction.biddingWarAmount === undefined) parsed.auction.biddingWarAmount = 0;
     if (parsed.auction.autoStinger === undefined) parsed.auction.autoStinger = true;
-    if (!parsed.auction.stingerVersion || parsed.auction.stingerVersion < 2) {
-      parsed.auction.stingerIntervalSec = 3;
-      parsed.auction.stingerDurationSec = 20;
-      parsed.auction.stingerVersion = 2;
+    if (!parsed.auction.stingerVersion || parsed.auction.stingerVersion < 3) {
+      parsed.auction.stingerIntervalSec = 20;
+      parsed.auction.stingerDurationSec = 3;
+      parsed.auction.stingerVersion = 3;
     }
-    if (!parsed.auction.stingerIntervalSec) parsed.auction.stingerIntervalSec = 3;
-    if (!parsed.auction.stingerDurationSec) parsed.auction.stingerDurationSec = 20;
+    if (!parsed.auction.stingerIntervalSec) parsed.auction.stingerIntervalSec = 20;
+    if (!parsed.auction.stingerDurationSec) parsed.auction.stingerDurationSec = 3;
     if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
@@ -1194,9 +1194,9 @@
     },
     setStingerCycle(state, opts = {}) {
       if (typeof opts.enabled === "boolean") state.auction.autoStinger = opts.enabled;
-      if (opts.intervalSec !== undefined) state.auction.stingerIntervalSec = Math.min(120, Math.max(1, Number(opts.intervalSec) || 3));
-      if (opts.durationSec !== undefined) state.auction.stingerDurationSec = Math.min(120, Math.max(3, Number(opts.durationSec) || 20));
-      state.auction.stingerVersion = 2;
+      if (opts.intervalSec !== undefined) state.auction.stingerIntervalSec = Math.min(120, Math.max(3, Number(opts.intervalSec) || 20));
+      if (opts.durationSec !== undefined) state.auction.stingerDurationSec = Math.min(10, Math.max(1, Number(opts.durationSec) || 3));
+      state.auction.stingerVersion = 3;
       saveState(state);
       return state;
     },

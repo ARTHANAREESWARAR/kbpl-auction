@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=33" />
+  <link rel="stylesheet" href="assets/style.css?v=34" />
   <style>
     body {
       min-height: 100vh;
@@ -837,7 +837,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=35"></script>
+  <script src="assets/engine.js?v=36"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1163,21 +1163,21 @@
       const autoStingerBar = document.getElementById("autoStingerBar");
       if (autoStingerBar) {
         const stOn = state.auction.autoStinger !== false;
-        const intSec = Math.min(120, Math.max(1, Number(state.auction.stingerIntervalSec) || 3));
-        const durSec = Math.min(120, Math.max(3, Number(state.auction.stingerDurationSec) || 20));
-        const durOpts = [10, 15, 20, 25, 30, 45, 60].map(s => `<option value="${s}" ${durSec === s ? 'selected' : ''}>${s}s show</option>`).join("");
-        const intOpts = [2, 3, 5, 10, 20].map(s => `<option value="${s}" ${intSec === s ? 'selected' : ''}>${s}s sleep</option>`).join("");
+        const intSec = Math.min(120, Math.max(3, Number(state.auction.stingerIntervalSec) || 20));
+        const durSec = Math.min(10, Math.max(1, Number(state.auction.stingerDurationSec) || 3));
+        const intOpts = [10, 15, 20, 30, 45, 60].map(s => `<option value="${s}" ${intSec === s ? 'selected' : ''}>${s}s</option>`).join("");
+        const durOpts = [1, 2, 3, 4, 5].map(s => `<option value="${s}" ${durSec === s ? 'selected' : ''}>${s}s</option>`).join("");
         autoStingerBar.innerHTML = `
           <button class="btn ${stOn ? 'btn-green' : 'btn-dark'}" style="padding:6px 12px;font-size:12px" onclick="toggleAutoStinger()">
-            ${stOn ? '🔁 Auto Banner: ON' : '🔁 Auto Banner: OFF'}
+            ${stOn ? '🔁 Auto Wipe Stinger: ON' : '🔁 Auto Wipe Stinger: OFF'}
           </button>
           <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:800">
-            Show <select style="padding:4px 7px;font-size:12px" onchange="updateStingerCycle('durationSec', this.value)">${durOpts}</select>
+            Every <select style="padding:4px 7px;font-size:12px" onchange="updateStingerCycle('intervalSec', this.value)">${intOpts}</select>
           </label>
           <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:800">
-            Sleep <select style="padding:4px 7px;font-size:12px" onchange="updateStingerCycle('intervalSec', this.value)">${intOpts}</select>
+            Duration <select style="padding:4px 7px;font-size:12px" onchange="updateStingerCycle('durationSec', this.value)">${durOpts}</select>
           </label>
-          <span class="kbpl-badge badge-dark" style="margin-left:auto;font-size:11px;text-transform:none">Live Auction &amp; Franchise Squad (${durSec}s show / ${intSec}s sleep)</span>
+          <span class="kbpl-badge badge-dark" style="margin-left:auto;font-size:11px;text-transform:none">Full-Screen Wipe (${intSec}s gap / ${durSec}s sweep)</span>
         `;
       }
       if (trigBar) {
