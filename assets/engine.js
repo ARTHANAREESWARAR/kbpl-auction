@@ -936,10 +936,7 @@
               ${renderTeamLogoHTML(team, "tsq-banner-logo", 46)}
               <div class="tsq-banner-name">${team.name}</div>
             </div>
-            <div class="tsq-sub-bar">
-              <span>SQUAD</span>
-              ${renderOwnerChipHTML(team, 24, true, "tsq-owner-chip")}
-            </div>
+            <div class="tsq-sub-bar">SQUAD</div>
           </div>
           <div class="tsq-right-ctrl">
             <span class="tsq-stat-chip">SQUAD <strong>${team.squadCount}/${maxSq}</strong></span>

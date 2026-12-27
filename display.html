@@ -131,9 +131,6 @@
     }
     .lead-name { font-size: clamp(20px, 2vw, 32px); font-weight: 900; overflow-wrap: break-word; }
     .lead-owner { font-size: clamp(12px, 0.9vw, 14px); color: var(--muted); margin-top: 2px; }
-    .lead-owner-chip { margin-top: 6px; font-size: clamp(11.5px, 0.9vw, 14px); background: rgba(0, 0, 0, 0.35); border-color: rgba(255, 217, 91, 0.42); padding: 3px 11px 3px 4px; }
-    .tc-owner-chip { margin-top: 3px; font-size: clamp(10px, 0.78vw, 12.5px); padding: 2px 8px 2px 2px; max-width: 100%; }
-    .sold-owner-chip { margin-top: 5px; font-size: clamp(11.5px, 0.95vw, 14.5px); background: rgba(0, 0, 0, 0.42); border-color: rgba(255, 217, 91, 0.5); padding: 2px 10px 2px 3px; }
     .lead-left { font-size: clamp(14px, 1.15vw, 18px); color: #efe7fa; margin-top: 10px; }
     .lead-left strong { color: var(--gold-bright); font-size: clamp(18px, 1.6vw, 26px); }
 
@@ -326,7 +323,7 @@
 
   <script src="assets/data.js?v=27"></script>
   <script src="assets/firebase-config.js?v=19"></script>
-  <script src="assets/engine.js?v=41"></script>
+  <script src="assets/engine.js?v=42"></script>
   <script src="assets/fx.js?v=6"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0, lastBiddingWar = false;
@@ -487,7 +484,6 @@
               <div>
                 <div class="s-team" style="color:${lastSold.teamColor}">${lastSold.teamName} — ${KBPL.formatPts(lastSold.points)} PTS</div>
                 <div class="s-player">${lastSold.playerName} (${lastSold.playerSkill})</div>
-                ${soldTeam ? KBPL.renderOwnerChipHTML(soldTeam, 22, true, "sold-owner-chip") : ""}
               </div>
             </div>
           </div>
@@ -517,7 +513,7 @@
                     ${KBPL.renderTeamLogoHTML(t, "", 40)}
                     <div style="min-width:0;flex:1">
                       <div class="tc-name">${t.name}</div>
-                      ${KBPL.renderOwnerChipHTML(t, 24, false, "tc-owner-chip")}
+                      ${t.owner ? `<div class="tc-owner">${t.owner}</div>` : ''}
                     </div>
                   </div>
                   <div class="tc-pts">${KBPL.formatPts(t.remaining)} <span style="font-size:clamp(11px,0.9vw,14px);color:var(--muted)">pts left</span></div>
@@ -685,7 +681,7 @@
                 ${lead ? `
                   <div style="margin:0 auto 10px;display:flex;justify-content:center">${KBPL.renderTeamLogoHTML(lead, "", 68)}</div>
                   <div class="lead-name">${lead.name}</div>
-                  ${KBPL.renderOwnerChipHTML(lead, 28, true, "lead-owner-chip")}
+                  ${lead.owner ? `<div class="lead-owner">${lead.owner}</div>` : ''}
                   <div class="lead-left">Points left if wins: <strong class="tnum">${KBPL.formatPts(afterPts)}</strong></div>
                   <div class="purse-bar" style="margin-top:10px;height:9px"><div class="purse-bar-fill" style="width:${afterPct}%;background:${lead.color}"></div></div>
                 ` : `<div class="lead-name" style="color:var(--muted)">Waiting for bid…</div>`}

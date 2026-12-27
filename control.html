@@ -1060,7 +1060,7 @@
 
   <script src="assets/data.js?v=27"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=41"></script>
+  <script src="assets/engine.js?v=42"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1264,7 +1264,7 @@
           <div class="stage-bid-box" style="${lead ? `border-color:${lead.color};box-shadow:0 12px 32px rgba(0,0,0,0.55),0 0 34px ${lead.color}44,inset 0 1px 0 rgba(255,255,255,0.14)` : ''}">
             <div class="stage-bid-label">${auction.phase === 'sold' ? 'SOLD FOR' : auction.phase === 'unsold' ? 'UNSOLD' : 'CURRENT BID'}</div>
             <div class="stage-bid-val">${KBPL.formatPts(auction.currentBid)}</div>
-            <div class="stage-lead" style="color:${lead ? '#fff' : 'var(--muted)'};display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;${lead ? `border-color:${lead.color}88;background:${lead.color}24` : ''}">${lead ? `${safeTeamLogo(lead, 24)}<span>${lead.name}</span>${KBPL.renderOwnerChipHTML(lead, 20, false, "")}` : 'Opening bid waiting…'}</div>
+            <div class="stage-lead" style="color:${lead ? '#fff' : 'var(--muted)'};display:flex;align-items:center;justify-content:center;gap:7px;${lead ? `border-color:${lead.color}88;background:${lead.color}24` : ''}">${lead ? `${safeTeamLogo(lead, 24)}<span>${lead.name}</span>` : 'Opening bid waiting…'}</div>
             ${lead && auction.phase === 'bidding' ? `<div style="font-size:11.5px;color:#e0d6f5;margin-top:6px;">Left if wins: <strong style="color:var(--gold-bright)">${KBPL.formatPts(afterPts)} pts</strong></div>` : ''}
           </div>
         `;
@@ -1282,7 +1282,7 @@
           <button class="team-btn ${isLead ? 'leading' : ''}" style="--tc:${t.color};--tc-glow:${t.color}38" ${canBid ? '' : 'disabled'} onclick="handleBid('${t.id}')">
             <span class="stripe" style="background:${t.color}"></span>
             <div class="tb-top">
-              <div class="tb-brand">${safeTeamLogo(t, 34)}<div style="min-width:0;display:flex;flex-direction:column;gap:2px"><span class="tb-name">${t.name}</span>${t.owner ? `<span style="display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:#cfc4e8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${KBPL.renderOwnerAvatarsHTML(t, 16)}<span style="overflow:hidden;text-overflow:ellipsis">${t.owner}</span></span>` : ''}</div></div>
+              <div class="tb-brand">${safeTeamLogo(t, 34)}<span class="tb-name">${t.name}</span></div>
               <span class="tb-sq-chip">${t.squadCount}/${rules.maxSquad}</span>
             </div>
             <div class="tb-pts-row">
