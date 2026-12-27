@@ -71,8 +71,8 @@
         ownersVersion: 3,
         teamCodesVersion: 1,
         ownersScroll: true,
-        ownersScrollSec: 28,
-        ownersScrollVersion: 2,
+        ownersScrollSec: 16,
+        ownersScrollVersion: 3,
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -121,13 +121,11 @@
       parsed.auction.ownersVersion = 3;
     }
     if (parsed.auction.ownersScroll === undefined) parsed.auction.ownersScroll = true;
-    if (!parsed.auction.ownersScrollVersion || parsed.auction.ownersScrollVersion < 2) {
-      if (!parsed.auction.ownersScrollSec || parsed.auction.ownersScrollSec <= 16) {
-        parsed.auction.ownersScrollSec = 28;
-      }
-      parsed.auction.ownersScrollVersion = 2;
+    if (!parsed.auction.ownersScrollVersion || parsed.auction.ownersScrollVersion < 3) {
+      parsed.auction.ownersScrollSec = 16;
+      parsed.auction.ownersScrollVersion = 3;
     }
-    if (!parsed.auction.ownersScrollSec) parsed.auction.ownersScrollSec = 28;
+    if (!parsed.auction.ownersScrollSec) parsed.auction.ownersScrollSec = 16;
     if (!parsed.auction.teamCodesVersion || parsed.auction.teamCodesVersion < 1) {
       const codeById = { T01: "SSK", T02: "SSC", T03: "RD", T04: "PH", T05: "MSDK", T06: "DD", T07: "CL", T08: "BM" };
       (parsed.teams || []).forEach((t) => {
@@ -1042,7 +1040,7 @@
     const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
     const scrollOn = !state.auction || state.auction.ownersScroll !== false;
-    const scrollSec = Math.min(90, Math.max(8, Number((state.auction && state.auction.ownersScrollSec) || 28)));
+    const scrollSec = Math.min(90, Math.max(8, Number((state.auction && state.auction.ownersScrollSec) || 16)));
 
     const cardList = tStats.map((t, i) => {
       const owners = getTeamOwners(t);
@@ -1125,19 +1123,26 @@
       `;
     });
 
-    if (scrollOn && cardList.length > 0) {
-      const flowItems = cardList.map((c) => `<div class="owners-flow-item">${c}</div>`).join("");
-      const flowItemsDup = cardList.map((c) => `<div class="owners-flow-item" aria-hidden="true">${c}</div>`).join("");
+    if (scrollOn && cardList.length > 4) {
+      const page1 = cardList.slice(0, 4).join("");
+      const page2 = cardList.slice(4, 8).join("");
       return `
         <div class="owners-wrap owners-scroll-mode">
           <div class="owners-title anim-up">
             <span>👑 ${esc(leagueTitle)} ${esc(season)} — Team Owners</span>
-            <span class="owners-sub">${tStats.length} Franchises · Flowing Showcase (${scrollSec}s loop · Hover to pause)</span>
+            <span class="owners-sub-row">
+              <span class="owners-sub">${tStats.length} Franchises · 4 per slide (Hover to pause)</span>
+              <span class="owners-dots" style="--own-scroll-dur:${scrollSec}s" aria-hidden="true">
+                <span class="owners-dot dot-1"></span>
+                <span class="owners-dot dot-2"></span>
+              </span>
+            </span>
           </div>
-          <div class="owners-viewport owners-flow-viewport" style="--own-scroll-dur:${scrollSec}s">
-            <div class="owners-flow-track">
-              ${flowItems}
-              ${flowItemsDup}
+          <div class="owners-viewport owners-slide-viewport" style="--own-scroll-dur:${scrollSec}s">
+            <div class="owners-slide-track">
+              <div class="owners-page">${page1}</div>
+              <div class="owners-page">${page2}</div>
+              <div class="owners-page" aria-hidden="true">${page1}</div>
             </div>
           </div>
         </div>
@@ -1438,8 +1443,8 @@
     },
     setOwnersScroll(state, opts = {}) {
       if (typeof opts.enabled === "boolean") state.auction.ownersScroll = opts.enabled;
-      if (opts.sec !== undefined) state.auction.ownersScrollSec = Math.min(90, Math.max(8, Number(opts.sec) || 28));
-      state.auction.ownersScrollVersion = 2;
+      if (opts.sec !== undefined) state.auction.ownersScrollSec = Math.min(90, Math.max(8, Number(opts.sec) || 16));
+      state.auction.ownersScrollVersion = 3;
       saveState(state);
       return state;
     },
