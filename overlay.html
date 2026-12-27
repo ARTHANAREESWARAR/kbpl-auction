@@ -857,10 +857,10 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=15"></script>
-  <script src="assets/engine.js?v=31"></script>
+  <script src="assets/engine.js?v=32"></script>
   <script src="assets/fx.js?v=2"></script>
   <script>
-    let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0;
+    let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0, lastBiddingWar = false;
 
     const MODE_STINGER_LABELS = {
       live: "LIVE AUCTION",
@@ -1064,13 +1064,14 @@
       const fxLevel = state.auction.fxLevel || "extreme";
       const isInitialRender = lastMode === "";
       const modeChanged = !isInitialRender && mode !== lastMode;
-      const trailCount = (state.auction.bidTrail || []).length;
-      const isHighBid = !!lead && state.auction.currentBid >= Number(state.rules.bidSwitchAt || 10000);
-      const isBiddingWar = state.auction.phase === "bidding" && mode === "live" && (!!state.auction.hypeMode || trailCount >= 4 || isHighBid);
+      const bw = KBPL.isBiddingWarActive(state);
+      const trailCount = bw.bidCount;
+      const isHighBid = bw.highBid;
+      const isBiddingWar = mode === "live" && bw.active;
 
       KBPL_FX.setLevel(fxLevel);
       KBPL_FX.setAmbientVisible(mode !== "hide");
-      KBPL_FX.setHype(mode !== "hide" && (!!state.auction.hypeMode || isBiddingWar), (lead && lead.color) || "#ff6d00");
+      KBPL_FX.setHype(mode !== "hide" && (isBiddingWar || bw.manual), (lead && lead.color) || "#ff6d00");
 
       if (mode === "hide") {
         root.innerHTML = "";
@@ -1079,7 +1080,14 @@
         setLayersVisible(false, false);
         syncCutoutMask(false);
         lastMode = mode;
+        lastBiddingWar = false;
         return;
+      }
+
+      if (isBiddingWar && !lastBiddingWar && !isInitialRender) {
+        KBPL_FX.spotlightSweep((lead && lead.color) || "#ff6d00");
+        KBPL_FX.flash((lead && lead.color) || "#ff6d00", 0.25, 400);
+        if (state.auction.soundEnabled && KBPL.SFX && KBPL.SFX.drumroll) KBPL.SFX.drumroll();
       }
 
       if (modeChanged && lastMode !== "hide") {
@@ -1252,7 +1260,7 @@
                 <div style="display:flex;gap:8px;margin-bottom:5px;flex-wrap:wrap;align-items:center;">
                   <span class="kbpl-badge badge-gold">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk && !String(p.skill || '').toLowerCase().includes('keeper') ? ' · WK' : ''}</span>
                   ${p.set ? `<span class="kbpl-badge badge-purple">${p.set}</span>` : ''}
-                  ${isBiddingWar ? `<span class="fx-hype-badge" style="padding:3px 10px;font-size:11px">${isHighBid ? '⚡ MEGA BID!' : '🔥 BIDDING WAR!'}</span>` : ''}
+                  ${isBiddingWar ? `<span class="fx-hype-badge" style="padding:3px 10px;font-size:11px">${bw.label}</span>` : ''}
                 </div>
                 <div class="ov-name">${p.name}</div>
                 <div class="ov-sub">${p.boxTeam || '—'} · Base: ${KBPL.formatPts(basePts)} pts</div>
@@ -1296,6 +1304,7 @@
       lastBidSeq = state.auction.bidSequence;
       lastMode = mode;
       lastBidVal = state.auction.currentBid || 0;
+      lastBiddingWar = isBiddingWar;
 
       requestAnimationFrame(() => syncCutoutMask(showLiveCams));
     }

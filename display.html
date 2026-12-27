@@ -323,10 +323,10 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=19"></script>
-  <script src="assets/engine.js?v=31"></script>
+  <script src="assets/engine.js?v=32"></script>
   <script src="assets/fx.js?v=2"></script>
   <script>
-    let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0;
+    let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0, lastBiddingWar = false;
 
     const MODE_STINGER_LABELS = {
       live: "LIVE AUCTION",
@@ -418,12 +418,19 @@
       const fxLevel = state.auction.fxLevel || "extreme";
       const isInitialRender = lastMode === "";
       const modeChanged = !isInitialRender && mode !== lastMode;
-      const trailCount = (state.auction.bidTrail || []).length;
-      const isHighBid = !!lead && state.auction.currentBid >= Number(state.rules.bidSwitchAt || 10000);
-      const isBiddingWar = state.auction.phase === "bidding" && mode === "live" && (!!state.auction.hypeMode || trailCount >= 4 || isHighBid);
+      const bw = KBPL.isBiddingWarActive(state);
+      const trailCount = bw.bidCount;
+      const isHighBid = bw.highBid;
+      const isBiddingWar = mode === "live" && bw.active;
 
       KBPL_FX.setLevel(fxLevel);
-      KBPL_FX.setHype(!!state.auction.hypeMode || isBiddingWar, (lead && lead.color) || "#ff6d00");
+      KBPL_FX.setHype(isBiddingWar || bw.manual, (lead && lead.color) || "#ff6d00");
+
+      if (isBiddingWar && !lastBiddingWar && !isInitialRender) {
+        KBPL_FX.spotlightSweep((lead && lead.color) || "#ff6d00");
+        KBPL_FX.flash((lead && lead.color) || "#ff6d00", 0.28, 420);
+        if (state.auction.soundEnabled && KBPL.SFX && KBPL.SFX.drumroll) KBPL.SFX.drumroll();
+      }
 
       if (modeChanged && mode !== "hide") {
         KBPL_FX.stinger((lead && lead.color) || "#ffd95b", MODE_STINGER_LABELS[mode] || "KBPL S1");
@@ -612,7 +619,7 @@
               <div class="badges">
                 ${p.set ? `<span class="kbpl-badge badge-purple">${p.set}</span>` : ''}
                 ${p.alsoWk ? `<span class="kbpl-badge badge-dark">🧤 Also Wicket Keeper</span>` : ''}
-                ${isBiddingWar ? `<span class="fx-hype-badge">${isHighBid ? '⚡ MEGA BID!' : '🔥 BIDDING WAR!'}</span>` : ''}
+                ${isBiddingWar ? `<span class="fx-hype-badge">${bw.label}</span>` : ''}
               </div>
               <div class="player-name">${p.name}</div>
               <div class="meta-grid">
@@ -663,6 +670,7 @@
       lastPhase = state.auction.phase;
       lastMode = mode;
       lastBidVal = state.auction.currentBid || 0;
+      lastBiddingWar = isBiddingWar;
     }
 
     KBPL.subscribe(render);

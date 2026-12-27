@@ -61,6 +61,9 @@
         soundEnabled: true,
         fxLevel: "extreme", // off | standard | extreme | god
         hypeMode: false,
+        autoBiddingWar: true,
+        biddingWarBids: 4,
+        biddingWarAmount: 0, // 0 = auto (uses rules.bidSwitchAt), -1 = off
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -75,6 +78,9 @@
     if (!parsed.auction.prevDisplayMode) parsed.auction.prevDisplayMode = "live";
     if (!parsed.auction.fxLevel) parsed.auction.fxLevel = "extreme";
     if (parsed.auction.hypeMode === undefined) parsed.auction.hypeMode = false;
+    if (parsed.auction.autoBiddingWar === undefined) parsed.auction.autoBiddingWar = true;
+    if (!parsed.auction.biddingWarBids) parsed.auction.biddingWarBids = 4;
+    if (parsed.auction.biddingWarAmount === undefined) parsed.auction.biddingWarAmount = 0;
     if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
@@ -1166,6 +1172,29 @@
       state.auction.hypeMode = typeof active === "boolean" ? active : !state.auction.hypeMode;
       saveState(state);
       return state;
+    },
+    setAutoBiddingWar(state, opts = {}) {
+      if (typeof opts.enabled === "boolean") state.auction.autoBiddingWar = opts.enabled;
+      if (opts.bids !== undefined) state.auction.biddingWarBids = Math.min(12, Math.max(2, Number(opts.bids) || 4));
+      if (opts.amount !== undefined) state.auction.biddingWarAmount = Number(opts.amount);
+      saveState(state);
+      return state;
+    },
+    isBiddingWarActive(state) {
+      const auc = (state && state.auction) || {};
+      const rules = (state && state.rules) || {};
+      const manual = !!auc.hypeMode;
+      const autoEnabled = auc.autoBiddingWar !== false;
+      const bidCount = (auc.bidTrail || []).length;
+      const thresholdBids = Math.min(12, Math.max(2, Number(auc.biddingWarBids) || 4));
+      const rawAmt = Number(auc.biddingWarAmount);
+      const thresholdPts = rawAmt === -1 ? 0 : rawAmt > 0 ? rawAmt : Number(rules.bidSwitchAt || 10000);
+      const isBidding = auc.phase === "bidding";
+      const rapidBids = autoEnabled && isBidding && bidCount >= thresholdBids;
+      const highBid = autoEnabled && isBidding && !!auc.leadingTeamId && thresholdPts > 0 && Number(auc.currentBid || 0) >= thresholdPts;
+      const active = manual || rapidBids || highBid;
+      const label = highBid ? "⚡ MEGA BID!" : "🔥 BIDDING WAR!";
+      return { active, manual, autoEnabled, highBid, rapidBids, bidCount, thresholdBids, thresholdPts, label };
     },
     triggerFx(state, type, color = "#ffd95b") {
       state.auction.fxTrigger = {
