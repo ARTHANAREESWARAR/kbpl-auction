@@ -1003,7 +1003,8 @@
     window.addEventListener("resize", () => syncCutoutMask(window._showLiveCams !== false));
     window.addEventListener("scroll", () => syncCutoutMask(window._showLiveCams !== false), { passive: true });
 
-    // Live VDO.Ninja camera embeds (override via ?cam1=ID&cam2=ID, add &audio=1 to unmute cam1)
+    // Live VDO.Ninja / Webcam embeds (?cam1=ID&cam2=ID; Auctioneer cam1 audio is ON by default!)
+    // Audio modes: ?audio=1|on|cam1 (default: cam1 ON), ?audio=both (cam1+cam2 ON), ?audio=2|cam2 (cam2 ON), ?audio=0|off (mute all), ?cam2audio=1 (enable cam2 mic)
     const _params = new URLSearchParams(location.search);
     const DEFAULT_CAM1_ID = "";
     const DEFAULT_CAM2_ID = "";
@@ -1016,37 +1017,72 @@
     }
     const cam1Id = _params.has("cam1") ? extractVdoId(_params.get("cam1")) : DEFAULT_CAM1_ID;
     const cam2Id = _params.has("cam2") ? extractVdoId(_params.get("cam2")) : DEFAULT_CAM2_ID;
-    const camAudio = _params.get("audio") === "1";
+    const audioParam = (_params.get("audio") || "1").trim().toLowerCase();
+    const muteAll = ["0", "false", "off", "none", "mute", "muted"].includes(audioParam);
+    const cam1Audio = !muteAll && !["2", "cam2"].includes(audioParam);
+    const cam2Audio = !muteAll && (["both", "all", "2", "cam2"].includes(audioParam) || ["1", "true", "on"].includes((_params.get("cam2audio") || "").trim().toLowerCase()));
 
     function mountCam(elId, viewId, muted) {
       const box = document.getElementById(elId);
       if (!box || !viewId) return;
       const lower = viewId.toLowerCase();
       if (lower === "webcam" || lower === "local" || lower === "laptop") {
-        box.innerHTML = `<div class="ov-cam-connecting">Starting laptop camera…<span>Click Allow if prompted</span></div><video class="ov-cam-video" autoplay playsinline muted></video>`;
+        box.innerHTML = `<div class="ov-cam-connecting">Starting laptop camera…<span>Click Allow if prompted</span></div><video class="ov-cam-video" autoplay playsinline${muted ? " muted" : ""}></video>`;
         const video = box.querySelector("video");
         const msg = box.querySelector(".ov-cam-connecting");
+        video.muted = !!muted;
+        video.volume = 1;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           msg.innerHTML = `Camera API unavailable<span>Open on HTTPS or localhost</span>`;
           return;
         }
-        navigator.mediaDevices.getUserMedia({
-          video: { width: { ideal: 1280 }, height: { ideal: 720 } },
-          audio: false
-        }).then((stream) => {
+        const attachStream = (stream, hasAudio) => {
           video.srcObject = stream;
-          video.play().catch(() => { });
-          if (msg) msg.style.display = "none";
-        }).catch((err) => {
-          msg.innerHTML = `Camera unavailable or busy<span>Close VDO.Ninja tab &amp; allow camera (${(err && err.name) || "error"})</span>`;
-        });
+          video.muted = !hasAudio || !!muted;
+          video.play().then(() => {
+            if (msg) msg.style.display = "none";
+          }).catch(() => {
+            if (!video.muted) {
+              // Browser blocked unmuted autoplay — start video muted and show click-to-unmute chip
+              video.muted = true;
+              video.play().catch(() => { });
+              if (msg) {
+                msg.style.display = "flex";
+                msg.style.cursor = "pointer";
+                msg.style.pointerEvents = "auto";
+                msg.innerHTML = `🔊 Click to Enable Audio<span>Browser blocked autoplay</span>`;
+                msg.onclick = () => {
+                  video.muted = false;
+                  video.play().catch(() => { });
+                  msg.style.display = "none";
+                };
+              }
+            }
+          });
+        };
+        const videoConstraints = { width: { ideal: 1280 }, height: { ideal: 720 } };
+        const audioConstraints = muted ? false : { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
+        navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: audioConstraints })
+          .then((stream) => attachStream(stream, !muted && stream.getAudioTracks().length > 0))
+          .catch(() => {
+            if (muted) {
+              msg.innerHTML = `Camera unavailable or busy<span>Close VDO.Ninja tab &amp; allow camera</span>`;
+              return;
+            }
+            // Fallback to video-only if mic is unavailable/blocked so camera still shows
+            navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false })
+              .then((stream) => attachStream(stream, false))
+              .catch((err) => {
+                msg.innerHTML = `Camera unavailable or busy<span>Close VDO.Ninja tab &amp; allow camera (${(err && err.name) || "error"})</span>`;
+              });
+          });
         return;
       }
       const src = `https://vdo.ninja/?view=${encodeURIComponent(viewId)}&cleanoutput&cover&transparent&autostart${muted ? "&speakermute&noaudio" : ""}`;
       box.innerHTML = `<div class="ov-cam-connecting">Waiting for camera stream…<span>ID: ${viewId}</span></div><iframe class="ov-cam-iframe" src="${src}" allow="autoplay; fullscreen; picture-in-picture; camera; microphone; display-capture"></iframe>`;
     }
-    mountCam("cam1Media", cam1Id, !camAudio);
-    mountCam("cam2Media", cam2Id, true);
+    mountCam("cam1Media", cam1Id, !cam1Audio);
+    mountCam("cam2Media", cam2Id, !cam2Audio);
 
     function setLayersVisible(showBackdrop, showCams) {
       const bg = document.getElementById("backdropLayer");

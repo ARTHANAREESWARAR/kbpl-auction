@@ -1605,7 +1605,8 @@
               <input value="${l.url}" readonly style="flex:1;font-size:11px;min-width:0" />
               <button class="btn btn-gold" style="padding:4px 10px;font-size:11px" onclick="navigator.clipboard.writeText('${l.url}').then(()=>toast('Link copied!'))">Copy</button>
             </div>
-          `).join("");
+          `).join("") +
+          `<div style="font-size:11px;color:var(--muted);margin-top:4px;line-height:1.45;">OBS + Sony Cameras: Put your <strong>Video Capture Device</strong> (Sony cameras) and <strong>Audio Input Capture</strong> (auctioneer mic) <strong>below</strong> the OBS Overlay Browser Source so cameras shine through the transparent slots and audience hears the auctioneer clearly.</div>`;
       } else if (share) {
         share.style.display = "none";
       }
