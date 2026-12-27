@@ -150,7 +150,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1I4Q3uF6UMj81y0J7j-Dc5JcX0gVJb9nI&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1I4Q3uF6UMj81y0J7j-Dc5JcX0gVJb9nI/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -164,7 +164,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1h1PGdds0HSROMmKxiCWaqY_nWmTZQnl2&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1h1PGdds0HSROMmKxiCWaqY_nWmTZQnl2/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -178,7 +178,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1pwesyWP_lUdW6iOperwIKrA1-nk_ckIk&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1pwesyWP_lUdW6iOperwIKrA1-nk_ckIk/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -192,7 +192,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1QfDiCalxYb9gxiy1ZLTS8vsxebvP317B&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1QfDiCalxYb9gxiy1ZLTS8vsxebvP317B/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -206,7 +206,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1WUzcCJHO1YVLjYthDC0myux5pzZC5z5_&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1WUzcCJHO1YVLjYthDC0myux5pzZC5z5_/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -220,7 +220,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=12fJBfHJME3W_-A6ChEClrRMKFhTgZBHA&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/12fJBfHJME3W_-A6ChEClrRMKFhTgZBHA/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -234,7 +234,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1VLIxCXQ7a-gSMOq5JAwkzs5yBz8qCab8&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1VLIxCXQ7a-gSMOq5JAwkzs5yBz8qCab8/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -262,7 +262,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1SOEElfQnFXG0J8C0g9nvGeYfyF3wU3uI&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1SOEElfQnFXG0J8C0g9nvGeYfyF3wU3uI/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -290,7 +290,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=10ejl9vmqwiCeJQ6WQBimCH9LeL25iEea&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/10ejl9vmqwiCeJQ6WQBimCH9LeL25iEea/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -304,7 +304,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1BpBr4_x3psdzb-VaxPWg5Illc1CvstTi&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1BpBr4_x3psdzb-VaxPWg5Illc1CvstTi/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -318,7 +318,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1xmPdQZ7Fgd-uiwJoZQYFynzfgVr5gXYv&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1xmPdQZ7Fgd-uiwJoZQYFynzfgVr5gXYv/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -332,7 +332,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1hhVd9nwXXjiTJeeUaBkPk5OR_EQzaDhK&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1hhVd9nwXXjiTJeeUaBkPk5OR_EQzaDhK/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -346,7 +346,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1UheydJI_dbNOnVJhE4zLmsXw2K3yI-_D&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1UheydJI_dbNOnVJhE4zLmsXw2K3yI-_D/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -360,7 +360,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=17UGrtG-Dg7DDzWRwmFCeMJcXMzgnYE0A&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/17UGrtG-Dg7DDzWRwmFCeMJcXMzgnYE0A/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -374,7 +374,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1OBG56KEyCXBgehOKkxaXng3rmn1ToXbw&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1OBG56KEyCXBgehOKkxaXng3rmn1ToXbw/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -388,7 +388,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1XRn-bWOPFye29s8lcQxIwohxmr6o_pX2&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1XRn-bWOPFye29s8lcQxIwohxmr6o_pX2/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -402,7 +402,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1_ybSAk3wCrjKB7f4_-RazCibmIxPJ7Pt&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1_ybSAk3wCrjKB7f4_-RazCibmIxPJ7Pt/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -416,7 +416,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=15MkZsraZP5RpyE-tQlrZlbtZhMzQ1aW2&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/15MkZsraZP5RpyE-tQlrZlbtZhMzQ1aW2/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -430,7 +430,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=13wk4KNLAyfw2NC_Xj6PkbL4mEfJchNxi&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/13wk4KNLAyfw2NC_Xj6PkbL4mEfJchNxi/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -458,7 +458,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1nSiCXNnUDc2I1jMZSdNFQDp-wj8MIZ4D&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1nSiCXNnUDc2I1jMZSdNFQDp-wj8MIZ4D/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -472,7 +472,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1F1R4rcuBwVq1yYbK3S3K1m2PyqLZ9cBR&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1F1R4rcuBwVq1yYbK3S3K1m2PyqLZ9cBR/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -500,7 +500,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1B2K08CG6XsZMgeZxuhCit4_242ynxZSc&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1B2K08CG6XsZMgeZxuhCit4_242ynxZSc/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -514,7 +514,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1yh0LHV_7pevUJmG8g4oVCVBfl9rjER2j&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1yh0LHV_7pevUJmG8g4oVCVBfl9rjER2j/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -542,7 +542,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1desFakM-Q_bCA1kpgUHCWJX1lqCNtbGD&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1desFakM-Q_bCA1kpgUHCWJX1lqCNtbGD/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -556,7 +556,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Gie2FwPGRa7I1lwV_dKc4aXTSFLJjSJ4&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1Gie2FwPGRa7I1lwV_dKc4aXTSFLJjSJ4/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -570,7 +570,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1VUp-jo_AiPxLBeHaqxcYCHwC4m3mxZB5&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1VUp-jo_AiPxLBeHaqxcYCHwC4m3mxZB5/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -584,7 +584,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1pF_MgweXqWNOB3QGm6_arFRw2obWi1_V&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1pF_MgweXqWNOB3QGm6_arFRw2obWi1_V/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -598,7 +598,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1q14dBJ_FWf5NHw22nfW4PjJpYDlFqAN7&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1q14dBJ_FWf5NHw22nfW4PjJpYDlFqAN7/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -612,7 +612,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1sMTW40AY-RfCzqDXc8Edy9m7iWXH806A&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1sMTW40AY-RfCzqDXc8Edy9m7iWXH806A/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -626,7 +626,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1MmeBw8zvkwG9FAXSuPiCS0yNFfhKmbOt&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1MmeBw8zvkwG9FAXSuPiCS0yNFfhKmbOt/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -640,7 +640,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Rz219yOAKGNpsltDqeCZHcEnmRaP6TKn&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1Rz219yOAKGNpsltDqeCZHcEnmRaP6TKn/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -654,7 +654,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=19YkoeH59UE0rcjxWb-zhOZw7co_k0qvY&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/19YkoeH59UE0rcjxWb-zhOZw7co_k0qvY/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -668,7 +668,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1t5W2N4By8kZdNVM2yF38-aR14fM9QpwU&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1t5W2N4By8kZdNVM2yF38-aR14fM9QpwU/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -682,7 +682,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1MgW-QANUW7vV0tB7og7-JqkZHPZIbaCr&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1MgW-QANUW7vV0tB7og7-JqkZHPZIbaCr/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -696,7 +696,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1hW2UkjliMe4FZzNIRFfyuKVU__oBKdnh&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1hW2UkjliMe4FZzNIRFfyuKVU__oBKdnh/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -710,7 +710,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1yf8nFCX7ufm5ggLggPjviNmkxqwdFiMw&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1yf8nFCX7ufm5ggLggPjviNmkxqwdFiMw/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -724,7 +724,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1pHIwPCa6DVk1ukZd08ibVp3fZZGwvhJk&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1pHIwPCa6DVk1ukZd08ibVp3fZZGwvhJk/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -738,7 +738,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1X6eT-bSaFFu8aEXd-YCK7AFfRI931xOF&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1X6eT-bSaFFu8aEXd-YCK7AFfRI931xOF/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -752,7 +752,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1SjvrIDNUZK4mRP4_jqj1-pKWpQ9yeEAk&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1SjvrIDNUZK4mRP4_jqj1-pKWpQ9yeEAk/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -766,7 +766,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Jq-7kB3bg97_Mrop2iTa2u_DgwaQ3Otv&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1Jq-7kB3bg97_Mrop2iTa2u_DgwaQ3Otv/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -780,7 +780,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1C8CwD4vyBT1rXCTFCq3Q6iUupwLB0rBd&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1C8CwD4vyBT1rXCTFCq3Q6iUupwLB0rBd/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -794,7 +794,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Y5lqhpR6e5buD37gqIEBe5REvJd3FC9E&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1Y5lqhpR6e5buD37gqIEBe5REvJd3FC9E/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -822,7 +822,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1fp9KEOUA5Xti6nSjCkLPQ9qkJFANjtDZ&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1fp9KEOUA5Xti6nSjCkLPQ9qkJFANjtDZ/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -836,7 +836,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=19GAiVCfBKrnw-q5JR41fcLSbzA8t0C0q&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/19GAiVCfBKrnw-q5JR41fcLSbzA8t0C0q/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -850,7 +850,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1IUAMyN0unyWhqVfUcaz1ohmbacCVusax&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1IUAMyN0unyWhqVfUcaz1ohmbacCVusax/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -864,7 +864,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Q00C0ceqhIVroAFwp6N0grzBf4MpINfe&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1Q00C0ceqhIVroAFwp6N0grzBf4MpINfe/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -878,7 +878,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1kXBa8ruTqmzxNWjSy0EduTDetTrW9-oA&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1kXBa8ruTqmzxNWjSy0EduTDetTrW9-oA/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -892,7 +892,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1la52ocS0P-V063l3fLOLCeHewUmKHlHk&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1la52ocS0P-V063l3fLOLCeHewUmKHlHk/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -906,7 +906,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1iwIjwsh1vI342plizgyWIbdbB4tBpxMZ&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1iwIjwsh1vI342plizgyWIbdbB4tBpxMZ/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -920,7 +920,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1T3fy3Mw-AmTKHG1W33yHYql86zsQ51TC&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1T3fy3Mw-AmTKHG1W33yHYql86zsQ51TC/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -934,7 +934,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Lvuaz210eIDn9OmtNvqVnwubMZQrVl_9&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1Lvuaz210eIDn9OmtNvqVnwubMZQrVl_9/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -948,7 +948,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1qVW9x5tjnUdGuBHTTjR_unIRBLSnZCpR&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1qVW9x5tjnUdGuBHTTjR_unIRBLSnZCpR/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -962,7 +962,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1gAXMY_jrp31xL7BslFQBamJmB4c_Qmss&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1gAXMY_jrp31xL7BslFQBamJmB4c_Qmss/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -976,7 +976,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1_YmzjVARI2FOn8SG0d_fA3NEWrA6wZoc&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1_YmzjVARI2FOn8SG0d_fA3NEWrA6wZoc/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -990,7 +990,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1iTN6YmjRxdtslkbtoIA3zwlDti0wpSXj&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1iTN6YmjRxdtslkbtoIA3zwlDti0wpSXj/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1004,7 +1004,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1OB1AKQUW5sdjlBEtZHNh7oSJ-V7KatYP&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1OB1AKQUW5sdjlBEtZHNh7oSJ-V7KatYP/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1018,7 +1018,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1LkxaOKV--lFlfT2Uyt6cncWSajzgy89d&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1LkxaOKV--lFlfT2Uyt6cncWSajzgy89d/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1032,7 +1032,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1PTJowqJHvf-FcFGUL4O5rvzI-yDjS7ib&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1PTJowqJHvf-FcFGUL4O5rvzI-yDjS7ib/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1046,7 +1046,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1t4DxS_Dvix3QWAQY_C26nwKgcAZJ38N1&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1t4DxS_Dvix3QWAQY_C26nwKgcAZJ38N1/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1060,7 +1060,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1CcbE1e5kceLOjzHtTIDvkUWFS50AG1NM&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1CcbE1e5kceLOjzHtTIDvkUWFS50AG1NM/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1074,7 +1074,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1wOfczazXmcn21awWkeurtD1QeQ8_Sgge&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1wOfczazXmcn21awWkeurtD1QeQ8_Sgge/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1088,7 +1088,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=10JXdUcqbeLzmbIgEQ_DH-h-wV8nDccbF&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/10JXdUcqbeLzmbIgEQ_DH-h-wV8nDccbF/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1102,7 +1102,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1cH7J03rLlKRH4TvKftq2n5Oxpx8vWOZv&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1cH7J03rLlKRH4TvKftq2n5Oxpx8vWOZv/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1116,7 +1116,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1iJas2tWHxdMrEBfQkKjOtM3k9OaPgAdB&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1iJas2tWHxdMrEBfQkKjOtM3k9OaPgAdB/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1130,7 +1130,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1w8wxkMToXh6AenSnpNsW9MOE6YVuM7Nj&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1w8wxkMToXh6AenSnpNsW9MOE6YVuM7Nj/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1144,7 +1144,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1fH-xNKNlIYYURUQv0FPDBc5peKbgTTmE&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1fH-xNKNlIYYURUQv0FPDBc5peKbgTTmE/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1158,7 +1158,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1VaaQlT58sH5KcMyUN8qutXE9rhLzqFO3&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1VaaQlT58sH5KcMyUN8qutXE9rhLzqFO3/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1172,7 +1172,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1cqmoYjuWVdIFcAiHSHBysrUBaT8yoD2J&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1cqmoYjuWVdIFcAiHSHBysrUBaT8yoD2J/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1186,7 +1186,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1xXmhUU3xRuxGjJHUY0_B0YLAcdiWOfPt&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1xXmhUU3xRuxGjJHUY0_B0YLAcdiWOfPt/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1200,7 +1200,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1oR2-TtKSQKC9LnGVeSVUnLPpqd5HT-XJ&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1oR2-TtKSQKC9LnGVeSVUnLPpqd5HT-XJ/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1214,7 +1214,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1LRrZRQdY37izPMHEB9fD_2VpT8lr0m2h&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1LRrZRQdY37izPMHEB9fD_2VpT8lr0m2h/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1228,7 +1228,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1vAAIMWI84p3Ka8d02AkgNMgbp-7HZLCq&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1vAAIMWI84p3Ka8d02AkgNMgbp-7HZLCq/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1242,7 +1242,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1UGcS48Mr83z5O8RvtgLfHlXZt4zddw6V&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1UGcS48Mr83z5O8RvtgLfHlXZt4zddw6V/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1256,7 +1256,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1TOLUp9RjHwXS6XKUjVFIhV6NxbTG-Pjl&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1TOLUp9RjHwXS6XKUjVFIhV6NxbTG-Pjl/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1270,7 +1270,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1ADZ1zyn1y85IdAMTW16PNrU5XwUy-w6v&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1ADZ1zyn1y85IdAMTW16PNrU5XwUy-w6v/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1284,7 +1284,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1mm6b9pfCGStcq-ZoYUHOifdpzwiDneAg&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1mm6b9pfCGStcq-ZoYUHOifdpzwiDneAg/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1298,7 +1298,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1-38SwPlwZYqBtqiygmSuxLwqKfBBSqPX&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1-38SwPlwZYqBtqiygmSuxLwqKfBBSqPX/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1312,7 +1312,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1XI_mM7EzYqMZUIx21Yd_fNwO_5J4zPH6&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1XI_mM7EzYqMZUIx21Yd_fNwO_5J4zPH6/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1326,7 +1326,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1RmJN5-mXfbDzNhiQ7wtyESEflQQkrlzs&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1RmJN5-mXfbDzNhiQ7wtyESEflQQkrlzs/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1340,7 +1340,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1GzEGWEYGZ6Obf_sUyl2rM9Eq1KKbymaH&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1GzEGWEYGZ6Obf_sUyl2rM9Eq1KKbymaH/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1354,7 +1354,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1k9rLjqgIkLJ9mCEuGPckcj3PyAV6IpVB&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1k9rLjqgIkLJ9mCEuGPckcj3PyAV6IpVB/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1368,7 +1368,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1NHwI4cFrDFiA-BtO3qrWT5H1PVxMDNs0&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1NHwI4cFrDFiA-BtO3qrWT5H1PVxMDNs0/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1382,7 +1382,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1QCZ1Zi2cp-W4ShX3eNAFiCQfesKUK76U&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1QCZ1Zi2cp-W4ShX3eNAFiCQfesKUK76U/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1424,7 +1424,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=17x5ugc6T1HUtlcpdp13ckwUvJVxAHvFZ&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/17x5ugc6T1HUtlcpdp13ckwUvJVxAHvFZ/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1438,7 +1438,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1cRVm75THoLTsvfy--ka5ahD_-1fmqV3y&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1cRVm75THoLTsvfy--ka5ahD_-1fmqV3y/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1452,7 +1452,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1Z5eKhXoyaBwv01TL9Y4s94PcJzQCi1PT&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1Z5eKhXoyaBwv01TL9Y4s94PcJzQCi1PT/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1466,7 +1466,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1ZQzMnhNF0cAdZ_FuZcSrDJB-5jg5z1aO&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1ZQzMnhNF0cAdZ_FuZcSrDJB-5jg5z1aO/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1480,7 +1480,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=13pb31qCVJuQ1ptM-Tz4N9hewBvW1oVQA&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/13pb31qCVJuQ1ptM-Tz4N9hewBvW1oVQA/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1494,7 +1494,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1FQTVgDWTsbyN0A9hPmCXQF3jhSIY5pMF&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1FQTVgDWTsbyN0A9hPmCXQF3jhSIY5pMF/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1508,7 +1508,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1wJjJL2I39SMhGPGneJNfQ_JqmHSj1SgI&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1wJjJL2I39SMhGPGneJNfQ_JqmHSj1SgI/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 3",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1522,7 +1522,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1wo10qXVyWJtSHEl1yrFe9zWW-jdTxwVy&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1wo10qXVyWJtSHEl1yrFe9zWW-jdTxwVy/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 2",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
@@ -1536,7 +1536,7 @@ window.KBPL_DEFAULT_DATA = {
       "basePoints": 1000,
       "photoUrl": "https://drive.google.com/thumbnail?id=1B9e08eroHmecpctXQ_vC0CztGIS2PZvc&sz=w800",
       "photoRaw": "https://drive.google.com/file/d/1B9e08eroHmecpctXQ_vC0CztGIS2PZvc/view?usp=drivesdk",
-      "set": "",
+      "set": "Set 1",
       "status": "Available",
       "teamId": "",
       "soldPoints": 0
