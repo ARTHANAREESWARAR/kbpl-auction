@@ -59,12 +59,12 @@
 
     /* Live KPI Ribbon */
     .kpi-ribbon {
-      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 8px; padding: 9px 16px;
       background: rgba(11, 8, 28, 0.78);
       border-bottom: 1px solid rgba(255, 224, 116, 0.18);
     }
-    @media (max-width: 960px) { .kpi-ribbon { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 960px) { .kpi-ribbon { grid-template-columns: repeat(3, 1fr); } }
     .kpi-box {
       position: relative; overflow: hidden;
       background:
@@ -1119,7 +1119,6 @@
       const sold = state.players.filter(p => p.status === "Sold").length;
       const unsold = state.players.filter(p => p.status === "Unsold").length;
       const icons = state.players.filter(p => p.status === "ICON").length;
-      const spent = state.players.filter(p => p.status === "Sold" || p.status === "ICON").reduce((s, p) => s + (Number(p.soldPoints) || 0), 0);
       const under = KBPL.computeTeamStats(state).filter(t => t.needed > 0).length;
 
       document.getElementById("kpiRibbon").innerHTML = `
@@ -1128,7 +1127,6 @@
         <div class="kpi-box" style="--kc:#00e676;--kc-glow:rgba(0,230,118,0.30)"><div class="kpi-lbl">Sold</div><div class="kpi-val">${sold}</div></div>
         <div class="kpi-box" style="--kc:#ff5c7c;--kc-glow:rgba(255,92,124,0.30)"><div class="kpi-lbl">Unsold</div><div class="kpi-val">${unsold}</div></div>
         <div class="kpi-box" style="--kc:#ffd95b;--kc-glow:rgba(255,217,91,0.34)"><div class="kpi-lbl">ICONs</div><div class="kpi-val">${icons}</div></div>
-        <div class="kpi-box" style="--kc:#e879f9;--kc-glow:rgba(232,121,249,0.30)"><div class="kpi-lbl">Total Spent</div><div class="kpi-val">${KBPL.formatPts(spent)}</div></div>
         <div class="kpi-box ${under > 0 ? 'warn' : 'ok'}"><div class="kpi-lbl">Below Min (${state.rules.minSquad})</div><div class="kpi-val">${under === 0 ? 'READY' : under + ' Teams'}</div></div>
       `;
     }
@@ -1720,6 +1718,8 @@
       KBPL.saveState(state); toast("Teams saved!"); renderAll();
     }
     function savePlayers() {
+      const prevActive = state.players.find(p => p.id === state.auction.activePlayerId);
+      const prevActiveStatus = prevActive ? prevActive.status : "";
       state.players.forEach((p, i) => {
         p.name = document.getElementById(`pn_${i}`).value.trim() || p.name;
         p.skill = document.getElementById(`ps_${i}`).value;
@@ -1727,12 +1727,34 @@
         p.basePoints = Number(document.getElementById(`pbase_${i}`).value) || state.rules.basePoints;
         p.set = document.getElementById(`pset_${i}`).value.trim();
         p.status = document.getElementById(`pst_${i}`).value;
-        p.teamId = document.getElementById(`pt_${i}`).value;
-        p.soldPoints = Number(document.getElementById(`ppts_${i}`).value) || 0;
+        if (p.status === "Available" || p.status === "Unsold") {
+          p.teamId = "";
+          p.soldPoints = 0;
+        } else {
+          p.teamId = document.getElementById(`pt_${i}`).value;
+          p.soldPoints = Number(document.getElementById(`ppts_${i}`).value) || 0;
+        }
         const raw = document.getElementById(`pimg_${i}`).value.trim();
         p.photoRaw = raw; p.photoUrl = KBPL.normalizePhotoUrl(raw);
       });
-      KBPL.saveState(state); toast("Players saved!"); renderAll();
+      // Keep live auction stage in sync if the currently active player's status was edited in Admin
+      const active = state.players.find(p => p.id === state.auction.activePlayerId);
+      if (active) {
+        if (active.status === "Available" && state.auction.phase !== "bidding") {
+          state.auction.phase = "bidding";
+          state.auction.currentBid = Math.max(Number(active.basePoints) || 0, Number(state.rules.basePoints) || 1000);
+          state.auction.leadingTeamId = null;
+          state.auction.bidTrail = [];
+          state.auction.lastSoldInfo = null;
+        } else if (active.status === "Unsold" && prevActiveStatus !== "Unsold") {
+          state.auction.phase = "unsold";
+          state.auction.leadingTeamId = null;
+          state.auction.lastSoldInfo = null;
+        } else if (active.status === "Sold" && prevActiveStatus !== "Sold") {
+          state.auction.phase = "sold";
+        }
+      }
+      KBPL.saveState(state); toast("Players saved!"); renderAll(); renderAdmin();
     }
     function addBlankPlayer() {
       const n = state.players.length + 1;
