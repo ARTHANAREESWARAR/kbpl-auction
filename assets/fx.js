@@ -125,7 +125,7 @@
         vy: rand(-34, -10),
         alpha: rand(0.18, 0.72),
         phase: rand(0, Math.PI * 2),
-        color: gold ? (Math.random() < 0.5 ? "#ffd95b" : "#f4b400") : (Math.random() < 0.5 ? "#c59bff" : "#ffffff"),
+        color: gold ? (Math.random() < 0.5 ? "#ffe074" : "#f5b800") : (Math.random() < 0.55 ? "#d946ef" : "#e9d5ff"),
       });
     }
   }
@@ -150,8 +150,8 @@
     if (!c.beams || !_ambientVisible) return;
     const speed = _hype ? 0.85 : 0.32;
     const baseAlpha = (_surface === "overlay" ? 0.055 : 0.095) + _ambientEnergy * 0.065 + (_hype ? 0.06 : 0);
-    const col1 = _hype ? _hypeColor : "#ffd95b";
-    const col2 = _hype ? "#ff5722" : "#a85cf5";
+    const col1 = _hype ? _hypeColor : "#ffe074";
+    const col2 = _hype ? "#ff5722" : "#c026d3";
 
     const beams = [
       { ox: _W * 0.14, oy: -40, angle: Math.PI * 0.5 + Math.sin(_elapsed * speed) * 0.42, spread: 0.16, col: col1 },

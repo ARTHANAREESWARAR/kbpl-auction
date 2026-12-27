@@ -1,21 +1,22 @@
-/* KBPL Season 1 — Pro IPL-Style Purple & Gold Broadcast Theme v2 */
+/* KBPL Season 1 — Obsidian Velvet & Championship Gold Broadcast Theme v3 */
 :root {
-  --purple-deep: #120424;
-  --purple-dark: #250a47;
-  --purple-main: #481a75;
-  --purple-mid: #6b34a6;
-  --purple-soft: #9e70d6;
-  --gold-main: #f4b400;
-  --gold-bright: #ffd95b;
-  --gold-deep: #a66f00;
+  --purple-deep: #090612;
+  --purple-dark: #130b24;
+  --purple-main: #241145;
+  --purple-mid: #3a1869;
+  --purple-soft: #a855f7;
+  --magenta-glow: #c026d3;
+  --gold-main: #f5b800;
+  --gold-bright: #ffe074;
+  --gold-deep: #a87500;
   --white: #ffffff;
-  --muted: #d5c5eb;
+  --muted: #ddd6fe;
   --green: #00e676;
   --red: #ff3f66;
-  --glass: rgba(28, 8, 54, 0.86);
-  --glass-strong: rgba(20, 5, 39, 0.94);
-  --glass-border: rgba(255, 217, 91, 0.45);
-  --shadow: 0 20px 60px rgba(0, 0, 0, 0.62);
+  --glass: rgba(14, 9, 26, 0.88);
+  --glass-strong: rgba(9, 6, 18, 0.95);
+  --glass-border: rgba(255, 224, 116, 0.45);
+  --shadow: 0 22px 64px rgba(0, 0, 0, 0.72);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -79,8 +80,8 @@ html, body {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 30%, rgba(164, 107, 232, 0.55), transparent 65%),
-    linear-gradient(160deg, #3c156a, #16052c);
+    radial-gradient(circle at 50% 28%, rgba(192, 38, 211, 0.36), transparent 62%),
+    linear-gradient(160deg, #1d0e36, #090612);
   border: 4px solid var(--gold-main);
   display: flex;
   align-items: center;
@@ -165,13 +166,13 @@ html, body {
   position: fixed;
   left: 0; right: 0; bottom: 0;
   height: 60px;
-  background: linear-gradient(90deg, #120324 0%, #340f5e 50%, #120324 100%);
+  background: linear-gradient(90deg, #07040e 0%, #1c0d36 50%, #07040e 100%);
   border-top: 3px solid var(--gold-main);
   overflow: hidden;
   display: flex;
   align-items: center;
   z-index: 40;
-  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 -10px 34px rgba(0, 0, 0, 0.65), 0 -1px 22px rgba(192, 38, 211, 0.16);
 }
 
 .ticker-label {
@@ -885,26 +886,26 @@ html, body {
   display: flex;
   align-items: center;
   gap: clamp(8px, 0.9vw, 14px);
-  background: linear-gradient(100deg, rgba(28, 10, 56, 0.92), rgba(14, 5, 32, 0.94));
-  border: 1.5px solid rgba(255, 217, 91, 0.32);
+  background: linear-gradient(100deg, rgba(18, 10, 34, 0.94), rgba(9, 6, 18, 0.96));
+  border: 1.5px solid rgba(255, 224, 116, 0.34);
   border-left-width: 6px;
   border-radius: 14px;
   padding: clamp(5px, 0.8vh, 10px) clamp(10px, 1.1vw, 18px);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.56);
 }
 .top10-row.top-1 {
-  background: linear-gradient(100deg, rgba(110, 74, 6, 0.52), rgba(24, 9, 48, 0.96));
-  border-color: rgba(255, 217, 91, 0.85);
+  background: linear-gradient(100deg, rgba(122, 82, 6, 0.56), rgba(14, 9, 26, 0.97));
+  border-color: rgba(255, 224, 116, 0.9);
 }
 .top10-row.top-2 {
-  background: linear-gradient(100deg, rgba(120, 132, 154, 0.32), rgba(22, 8, 44, 0.95));
+  background: linear-gradient(100deg, rgba(120, 132, 154, 0.28), rgba(14, 9, 26, 0.96));
   border-color: rgba(214, 224, 240, 0.65);
 }
 .top10-row.top-3 {
-  background: linear-gradient(100deg, rgba(140, 78, 34, 0.36), rgba(22, 8, 44, 0.95));
+  background: linear-gradient(100deg, rgba(140, 78, 34, 0.34), rgba(14, 9, 26, 0.96));
   border-color: rgba(224, 154, 98, 0.65);
 }
 .top10-rank {
@@ -1102,8 +1103,8 @@ html, body {
   transform: skewX(-22deg);
 }
 .fx-stinger-slab.s1 {
-  background: linear-gradient(90deg, #1b0536, #4f1891, var(--fx-stinger-col, #ffd95b), #1b0536);
-  opacity: 0.95;
+  background: linear-gradient(90deg, #090612, #2b0f4d, #c026d3, var(--fx-stinger-col, #ffe074), #090612);
+  opacity: 0.96;
 }
 .fx-stinger-slab.s2 {
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);

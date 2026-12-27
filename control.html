@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=29" />
+  <link rel="stylesheet" href="assets/style.css?v=30" />
   <style>
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 10%, rgba(120, 62, 190, 0.25), transparent 40%),
-        linear-gradient(160deg, #130425 0%, #220840 60%, #10031e 100%);
+        radial-gradient(circle at 12% 10%, rgba(192, 38, 211, 0.16), transparent 40%),
+        linear-gradient(160deg, #07040e 0%, #160d2a 60%, #090612 100%);
       font-size: 13.5px;
     }
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; padding: 10px 18px;
-      background: #120324; border-bottom: 2px solid var(--gold-main);
+      background: #07040e; border-bottom: 2px solid var(--gold-main);
       position: sticky; top: 0; z-index: 30;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 17px; color: var(--gold-bright); }
@@ -36,7 +36,7 @@
     .kpi-ribbon {
       display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 8px; padding: 10px 18px;
-      background: rgba(24, 7, 46, 0.92); border-bottom: 1px solid rgba(255, 217, 91, 0.24);
+      background: rgba(14, 9, 26, 0.94); border-bottom: 1px solid rgba(255, 224, 116, 0.24);
     }
     @media (max-width: 960px) { .kpi-ribbon { grid-template-columns: repeat(4, 1fr); } }
     .kpi-box {
@@ -54,8 +54,8 @@
     }
     @media (max-width: 1080px) { .main-grid { grid-template-columns: 1fr; } }
     .panel {
-      background: rgba(28, 8, 54, 0.9);
-      border: 1px solid rgba(255, 217, 91, 0.28);
+      background: rgba(15, 9, 28, 0.92);
+      border: 1px solid rgba(255, 224, 116, 0.28);
       border-radius: 16px; padding: 14px;
     }
     .panel h3 {
@@ -97,7 +97,7 @@
     .stage-top {
       display: grid; grid-template-columns: 162px 1fr 245px;
       gap: 16px; align-items: center;
-      background: linear-gradient(135deg, #2b0c52, #180530);
+      background: linear-gradient(135deg, #1b0e33, #0b0616);
       border: 2px solid var(--gold-main); border-radius: 16px;
       padding: 14px; margin-bottom: 12px;
     }
@@ -197,7 +197,7 @@
       z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-box {
-      background: #250a47; border: 2px solid var(--gold-main); border-radius: 20px;
+      background: #140c26; border: 2px solid var(--gold-main); border-radius: 20px;
       padding: 24px; max-width: 96vw; box-shadow: var(--shadow);
     }
     .crop-layout { display: grid; grid-template-columns: 270px 260px; gap: 22px; align-items: center; }

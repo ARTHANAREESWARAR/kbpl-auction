@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast OBS Overlay</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=29" />
+  <link rel="stylesheet" href="assets/style.css?v=30" />
   <style>
     /* TRUE TRANSPARENT ROOT FOR OBS BROWSER SOURCE */
     html,
@@ -73,7 +73,7 @@
       display: flex;
       align-items: center;
       gap: 9px;
-      background: linear-gradient(135deg, rgba(35, 9, 66, 0.94), rgba(75, 29, 120, 0.92));
+      background: linear-gradient(135deg, rgba(19, 11, 36, 0.96), rgba(44, 17, 74, 0.94));
       border: 2px solid var(--gold-main);
       border-radius: 999px;
       padding: clamp(4px, 0.6vh, 7px) clamp(13px, 1.2vw, 20px);
@@ -299,7 +299,7 @@
       overflow: hidden;
       border-radius: 14px;
       border: 2.5px solid var(--gold-main);
-      background: linear-gradient(180deg, rgba(22, 6, 44, 0.97) 0%, rgba(12, 3, 26, 0.98) 100%);
+      background: linear-gradient(180deg, rgba(14, 9, 26, 0.97) 0%, rgba(7, 4, 14, 0.99) 100%);
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62);
       pointer-events: auto;
     }
@@ -310,7 +310,7 @@
       grid-template-columns: minmax(0, 1.85fr) minmax(68px, 0.82fr) minmax(56px, 0.58fr);
       align-items: center;
       padding: clamp(4px, 0.7vh, 9px) clamp(10px, 1vw, 16px);
-      background: linear-gradient(90deg, #5d219e 0%, #7c38be 50%, #4d1985 100%);
+      background: linear-gradient(90deg, #2b104f 0%, #4c1d95 50%, #210c3d 100%);
       border-bottom: 2px solid var(--gold-bright);
       font-size: clamp(10px, 0.9vw, 14.5px);
       font-weight: 900;
@@ -421,7 +421,7 @@
       align-items: center;
       gap: clamp(14px, 1.5vw, 24px);
       overflow: hidden;
-      background: linear-gradient(100deg, rgba(22, 5, 42, 0.96) 0%, rgba(56, 18, 99, 0.94) 58%, rgba(20, 4, 38, 0.97) 100%);
+      background: linear-gradient(100deg, rgba(9, 6, 18, 0.97) 0%, rgba(28, 15, 52, 0.96) 58%, rgba(7, 4, 14, 0.98) 100%);
       border: 3px solid var(--gold-main);
       border-radius: 22px;
       padding: clamp(10px, 1.2vh, 14px) clamp(16px, 1.6vw, 26px) clamp(10px, 1.2vh, 14px) clamp(12px, 1.1vw, 18px);
@@ -559,7 +559,7 @@
     .ov-break-panel {
       position: fixed;
       inset: clamp(54px, 7vh, 72px) clamp(16px, 2.8vw, 44px) clamp(62px, 8vh, 78px) clamp(16px, 2.8vw, 44px);
-      background: linear-gradient(155deg, rgba(22, 5, 42, 0.96), rgba(50, 16, 92, 0.95));
+      background: linear-gradient(155deg, rgba(9, 6, 18, 0.97), rgba(26, 13, 48, 0.96));
       border: 4px solid var(--gold-main);
       border-radius: 22px;
       padding: clamp(12px, 2vh, 24px) clamp(14px, 2vw, 30px);
@@ -803,17 +803,17 @@
     <svg id="backdropSvg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
       <defs>
         <linearGradient id="kbplBgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#130329" />
-          <stop offset="48%" stop-color="#2c0b55" />
-          <stop offset="100%" stop-color="#0f0220" />
+          <stop offset="0%" stop-color="#07040e" />
+          <stop offset="48%" stop-color="#160d2a" />
+          <stop offset="100%" stop-color="#090612" />
         </linearGradient>
         <radialGradient id="kbplGlowGold" cx="50%" cy="6%" r="55%">
-          <stop offset="0%" stop-color="rgba(244,180,0,0.34)" />
-          <stop offset="100%" stop-color="rgba(244,180,0,0)" />
+          <stop offset="0%" stop-color="rgba(245,184,0,0.26)" />
+          <stop offset="100%" stop-color="rgba(245,184,0,0)" />
         </radialGradient>
         <radialGradient id="kbplGlowPurp" cx="82%" cy="88%" r="55%">
-          <stop offset="0%" stop-color="rgba(168,92,245,0.32)" />
-          <stop offset="100%" stop-color="rgba(168,92,245,0)" />
+          <stop offset="0%" stop-color="rgba(192,38,211,0.26)" />
+          <stop offset="100%" stop-color="rgba(192,38,211,0)" />
         </radialGradient>
         <pattern id="kbplDots" width="38" height="38" patternUnits="userSpaceOnUse">
           <circle cx="4" cy="4" r="1.4" fill="rgba(255,217,91,0.16)" />
@@ -858,7 +858,7 @@
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=15"></script>
   <script src="assets/engine.js?v=31"></script>
-  <script src="assets/fx.js?v=1"></script>
+  <script src="assets/fx.js?v=2"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0;
 
