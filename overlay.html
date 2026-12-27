@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast OBS Overlay</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=28" />
+  <link rel="stylesheet" href="assets/style.css?v=29" />
   <style>
     /* TRUE TRANSPARENT ROOT FOR OBS BROWSER SOURCE */
     html,
@@ -857,9 +857,40 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=15"></script>
-  <script src="assets/engine.js?v=30"></script>
+  <script src="assets/engine.js?v=31"></script>
+  <script src="assets/fx.js?v=1"></script>
   <script>
-    let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "";
+    let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0;
+
+    const MODE_STINGER_LABELS = {
+      live: "LIVE AUCTION",
+      player: "PLAYER SPOTLIGHT",
+      teams: "TEAM PURSES",
+      squads: "TEAM SQUADS",
+      teamSquad: "FRANCHISE SQUAD",
+      topbuys: "TOP 10 PICKS",
+      unsold: "UNSOLD POOL",
+      prize: "PRIZE POOL",
+      sponsors: "SPONSORS",
+    };
+
+    const _initSt = KBPL.loadState();
+    KBPL_FX.init({
+      surface: "overlay",
+      level: (_initSt.auction && _initSt.auction.fxLevel) || "extreme",
+      getCutoutRects: () => {
+        if (window._showLiveCams === false) return [];
+        const out = [];
+        ["slotFeed", "slotAuct"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            const r = el.getBoundingClientRect();
+            if (r.width > 0 && r.height > 0) out.push(r);
+          }
+        });
+        return out;
+      },
+    });
 
     window.KBPL_openTeamSquad = function (teamId) {
       const st = KBPL.loadState();
@@ -1030,6 +1061,16 @@
       const lead = tStats.find(t => t.id === state.auction.leadingTeamId);
       const newPlayer = state.auction.playerSequence !== lastPlayerSeq;
       const newBid = state.auction.bidSequence !== lastBidSeq;
+      const fxLevel = state.auction.fxLevel || "extreme";
+      const isInitialRender = lastMode === "";
+      const modeChanged = !isInitialRender && mode !== lastMode;
+      const trailCount = (state.auction.bidTrail || []).length;
+      const isHighBid = !!lead && state.auction.currentBid >= Number(state.rules.bidSwitchAt || 10000);
+      const isBiddingWar = state.auction.phase === "bidding" && mode === "live" && (!!state.auction.hypeMode || trailCount >= 4 || isHighBid);
+
+      KBPL_FX.setLevel(fxLevel);
+      KBPL_FX.setAmbientVisible(mode !== "hide");
+      KBPL_FX.setHype(mode !== "hide" && (!!state.auction.hypeMode || isBiddingWar), (lead && lead.color) || "#ff6d00");
 
       if (mode === "hide") {
         root.innerHTML = "";
@@ -1037,7 +1078,12 @@
         ticker.style.display = "none";
         setLayersVisible(false, false);
         syncCutoutMask(false);
+        lastMode = mode;
         return;
+      }
+
+      if (modeChanged && lastMode !== "hide") {
+        KBPL_FX.stinger((lead && lead.color) || "#ffd95b", MODE_STINGER_LABELS[mode] || "KBPL S1");
       }
 
       const showLiveCams = !["hide", "teams", "squads", "teamSquad", "prize", "sponsors", "topbuys"].includes(mode);
@@ -1067,6 +1113,7 @@
         const soldTeam = tStats.find(t => t.id === lastSold.teamId || t.code === lastSold.teamCode || t.name === lastSold.teamName);
         stamp.innerHTML = `
           <div class="sold-stamp-overlay" style="background:rgba(12,3,24,0.38)">
+            <div class="fx-sold-rays"></div>
             <div class="sold-stamp">SOLD!</div>
             <div class="sold-banner-detail" style="display:flex;align-items:center;gap:14px;justify-content:center">
               ${soldTeam ? KBPL.renderTeamLogoHTML(soldTeam, "", 48) : ""}
@@ -1077,9 +1124,14 @@
             </div>
           </div>
         `;
-        if (lastPhase !== "sold") spawnConfetti(lastSold.teamColor);
+        if (lastPhase !== "sold" && !isInitialRender) {
+          KBPL_FX.soldExplosion(lastSold.teamColor);
+        }
       } else if ((mode === "live" || mode === "player") && state.auction.phase === "unsold" && p) {
         stamp.innerHTML = `<div class="sold-stamp-overlay" style="background:rgba(12,3,24,0.38)"><div class="unsold-stamp">UNSOLD</div><div class="sold-banner-detail"><div class="s-player">${p.name}</div></div></div>`;
+        if (lastPhase !== "unsold" && !isInitialRender) {
+          KBPL_FX.unsoldImpact();
+        }
       } else {
         stamp.innerHTML = "";
       }
@@ -1194,12 +1246,13 @@
             return `<span class="ov-tp" style="display:inline-flex;align-items:center;gap:5px">${bt ? KBPL.renderTeamLogoHTML(bt, "", 16) : ""}${b.teamCode} ${KBPL.formatPts(b.amount)}</span>`;
           }).join("");
           lowerThirdHTML = `
-            <div class="lower-third ${newPlayer ? 'anim-up' : ''}">
+            <div class="lower-third ${newPlayer ? 'anim-reveal-3d' : ''}">
               ${KBPL.renderPhotoHTML(p, `ov-photo ${newPlayer ? 'anim-photo-in' : ''}`, 48)}
               <div class="ov-info">
-                <div style="display:flex;gap:8px;margin-bottom:5px;flex-wrap:wrap;">
+                <div style="display:flex;gap:8px;margin-bottom:5px;flex-wrap:wrap;align-items:center;">
                   <span class="kbpl-badge badge-gold">${KBPL.skillIcon(p.skill)} ${p.skill || 'TBD'}${p.alsoWk && !String(p.skill || '').toLowerCase().includes('keeper') ? ' · WK' : ''}</span>
                   ${p.set ? `<span class="kbpl-badge badge-purple">${p.set}</span>` : ''}
+                  ${isBiddingWar ? `<span class="fx-hype-badge" style="padding:3px 10px;font-size:11px">${isHighBid ? '⚡ MEGA BID!' : '🔥 BIDDING WAR!'}</span>` : ''}
                 </div>
                 <div class="ov-name">${p.name}</div>
                 <div class="ov-sub">${p.boxTeam || '—'} · Base: ${KBPL.formatPts(basePts)} pts</div>
@@ -1207,7 +1260,7 @@
               </div>
               <div class="ov-bid-block ${newBid ? 'anim-bid-flash' : ''}" style="${lead ? `border-color:${lead.color}` : ''}">
                 <div class="ov-bid-lbl">${!lead ? 'Opening Bid' : 'Current Bid'}</div>
-                <div class="ov-bid-num ${newBid ? 'anim-bid-pop' : ''}">${KBPL.formatPts(state.auction.currentBid)}</div>
+                <div class="ov-bid-num ${newBid ? 'anim-bid-pop' : ''}" id="ovBidNum">${KBPL.formatPts(state.auction.currentBid)}</div>
               </div>
               <div class="ov-lead-block ${newBid && lead ? 'anim-bid-flash' : ''}" style="${lead ? `border-color:${lead.color};background:linear-gradient(135deg,${lead.color}44,rgba(0,0,0,0.48))` : ''}">
                 <div style="display:flex;align-items:center;justify-content:center;gap:10px">
@@ -1223,8 +1276,26 @@
         root.innerHTML = topHud + stageHTML + lowerThirdHTML;
       }
 
+      if (!isInitialRender) {
+        if (newPlayer && p && (mode === "live" || mode === "player")) {
+          KBPL_FX.playerReveal("#ffd95b");
+        }
+        if (newBid && lead && mode === "live") {
+          const bidEl = document.getElementById("ovBidNum");
+          const intensity = isHighBid ? 1.45 : trailCount >= 4 ? 1.32 : 1.0;
+          KBPL_FX.bidShockwave(lead.color, bidEl, intensity);
+          if (bidEl && lastBidVal > 0 && state.auction.currentBid !== lastBidVal) {
+            KBPL_FX.animateNumber(bidEl, lastBidVal, state.auction.currentBid, 320);
+          }
+        }
+      }
+
+      KBPL_FX.handleTrigger(state.auction.fxTrigger, (lead && lead.color) || "#ffd95b");
+
       lastPlayerSeq = state.auction.playerSequence;
       lastBidSeq = state.auction.bidSequence;
+      lastMode = mode;
+      lastBidVal = state.auction.currentBid || 0;
 
       requestAnimationFrame(() => syncCutoutMask(showLiveCams));
     }

@@ -59,6 +59,9 @@
         bidSequence: 0,
         playerSequence: 0,
         soundEnabled: true,
+        fxLevel: "extreme", // off | standard | extreme | god
+        hypeMode: false,
+        fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
       history: [],
@@ -70,6 +73,9 @@
     if (!parsed.auction.bidTrail) parsed.auction.bidTrail = [];
     if (parsed.auction.selectedTeamId === undefined) parsed.auction.selectedTeamId = null;
     if (!parsed.auction.prevDisplayMode) parsed.auction.prevDisplayMode = "live";
+    if (!parsed.auction.fxLevel) parsed.auction.fxLevel = "extreme";
+    if (parsed.auction.hypeMode === undefined) parsed.auction.hypeMode = false;
+    if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
     });
@@ -925,16 +931,69 @@
       osc.start(now);
       osc.stop(now + dur + 0.02);
     },
-    bid() {
-      this.tone(540, 0.08, "triangle", 0.13, 0);
-      this.tone(860, 0.11, "triangle", 0.1, 0.045);
+    bid(tier = 1) {
+      const pitch = Math.min(1.38, 1 + (Math.max(1, tier) - 1) * 0.055);
+      this.tone(540 * pitch, 0.08, "triangle", 0.14, 0);
+      this.tone(860 * pitch, 0.12, "triangle", 0.11, 0.045);
+      if (tier >= 4) {
+        this.tone(1180 * pitch, 0.16, "sine", 0.08, 0.09);
+      }
+    },
+    gavel() {
+      this.tone(145, 0.08, "square", 0.2, 0);
+      this.tone(92, 0.14, "sawtooth", 0.18, 0.02);
+      this.tone(160, 0.06, "triangle", 0.16, 0.12);
+      this.tone(84, 0.18, "sawtooth", 0.16, 0.13);
+    },
+    drumroll() {
+      for (let i = 0; i < 12; i++) {
+        const t = i * 0.055;
+        this.tone(110 + i * 10, 0.05, "triangle", 0.08 + i * 0.008, t);
+      }
+      this.tone(523.25, 0.36, "sawtooth", 0.12, 0.7);
+      this.tone(659.25, 0.42, "sawtooth", 0.11, 0.72);
+    },
+    fanfare() {
+      this.tone(523.25, 0.22, "triangle", 0.16, 0);
+      this.tone(659.25, 0.22, "triangle", 0.16, 0.14);
+      this.tone(783.99, 0.26, "triangle", 0.18, 0.28);
+      this.tone(1046.5, 0.65, "triangle", 0.2, 0.42);
+      this.tone(783.99, 0.55, "sine", 0.12, 0.42);
+    },
+    horn() {
+      this.tone(261.63, 0.48, "sawtooth", 0.13, 0);
+      this.tone(329.63, 0.48, "sawtooth", 0.12, 0);
+      this.tone(392.0, 0.52, "sawtooth", 0.13, 0.02);
+      this.tone(523.25, 0.6, "triangle", 0.12, 0.04);
+    },
+    whoosh() {
+      const ctx = this.getCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(620, now + 0.16);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.36);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(0.08, now + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.4);
+    },
+    fireworkPop() {
+      this.tone(120 + Math.random() * 60, 0.14, "sawtooth", 0.08, 0);
+      this.tone(1400 + Math.random() * 700, 0.07, "sine", 0.045, 0.02);
     },
     sold() {
-      this.tone(175, 0.12, "square", 0.14, 0);
-      this.tone(523.25, 0.35, "triangle", 0.15, 0.1);
-      this.tone(659.25, 0.35, "triangle", 0.15, 0.18);
-      this.tone(783.99, 0.45, "triangle", 0.16, 0.26);
-      this.tone(1046.5, 0.65, "triangle", 0.18, 0.34);
+      this.gavel();
+      this.tone(523.25, 0.35, "triangle", 0.16, 0.16);
+      this.tone(659.25, 0.35, "triangle", 0.16, 0.24);
+      this.tone(783.99, 0.45, "triangle", 0.17, 0.32);
+      this.tone(1046.5, 0.72, "triangle", 0.2, 0.4);
     },
     unsold() {
       this.tone(280, 0.18, "sawtooth", 0.09, 0);
@@ -1097,6 +1156,27 @@
     setDisplayMode,
     showTeamSquad,
     closeTeamSquad,
+    setFxLevel(state, level) {
+      const valid = ["off", "standard", "extreme", "god"];
+      state.auction.fxLevel = valid.includes(level) ? level : "extreme";
+      saveState(state);
+      return state;
+    },
+    toggleHypeMode(state, active) {
+      state.auction.hypeMode = typeof active === "boolean" ? active : !state.auction.hypeMode;
+      saveState(state);
+      return state;
+    },
+    triggerFx(state, type, color = "#ffd95b") {
+      state.auction.fxTrigger = {
+        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+        type: String(type || "fireworks"),
+        color: color || "#ffd95b",
+        ts: Date.now(),
+      };
+      saveState(state);
+      return state;
+    },
     shortRoleTag,
     getContrastText,
     renderTeamSquadBroadcastHTML,

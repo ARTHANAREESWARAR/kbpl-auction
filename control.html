@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=28" />
+  <link rel="stylesheet" href="assets/style.css?v=29" />
   <style>
     body {
       min-height: 100vh;
@@ -300,6 +300,15 @@
         <div class="mode-bar" id="teamSquadBar"></div>
       </div>
 
+      <div class="panel" style="border-color:rgba(255,179,0,0.48)">
+        <h3>
+          <span>🎬 Extreme Animation &amp; Hype FX Control</span>
+          <span style="font-size:11px;color:var(--muted);text-transform:none">Syncs live to Display &amp; OBS Overlay</span>
+        </h3>
+        <div class="mode-bar" id="fxLevelBar" style="margin-bottom:10px"></div>
+        <div class="mode-bar" id="fxTriggerBar"></div>
+      </div>
+
       <div class="panel">
         <h3>
           <span>Live Auction Log</span>
@@ -460,7 +469,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=30"></script>
+  <script src="assets/engine.js?v=31"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -486,7 +495,7 @@
       clearTimeout(window._tt);
       window._tt = setTimeout(() => (el.style.display = "none"), 2400);
     }
-    function playSFX(name) { if (state.auction.soundEnabled && KBPL.SFX[name]) KBPL.SFX[name](); }
+    function playSFX(name, arg) { if (state.auction.soundEnabled && KBPL.SFX[name]) KBPL.SFX[name](arg); }
     function toggleSound() { state.auction.soundEnabled = !state.auction.soundEnabled; KBPL.saveState(state); renderSoundBtn(); }
     function renderSoundBtn() { document.getElementById("soundBtn").textContent = state.auction.soundEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF"; }
 
@@ -677,7 +686,8 @@
     function handleBid(teamId) {
       const res = KBPL.placeBid(state, teamId);
       if (!res.ok) { playSFX("warn"); toast(res.reason); return; }
-      playSFX("bid"); renderAll();
+      const tier = (state.auction.bidTrail || []).length;
+      playSFX("bid", tier); renderAll();
     }
     function handleSold() {
       const res = KBPL.markSold(state);
@@ -712,6 +722,58 @@
     function setMode(mode) { KBPL.setDisplayMode(state, mode); renderModes(); }
     function showSquad(teamId) { KBPL.showTeamSquad(state, teamId); renderModes(); }
     function closeSquad() { KBPL.closeTeamSquad(state); renderModes(); }
+
+    const FX_LEVELS = [
+      { id: "off", label: "Off" },
+      { id: "standard", label: "Standard" },
+      { id: "extreme", label: "🔥 Extreme" },
+      { id: "god", label: "⚡ God Mode" },
+    ];
+    const FX_TRIGGERS = [
+      { type: "fireworks", label: "🎆 Fireworks" },
+      { type: "hammer", label: "🔨 Hammer Slam" },
+      { type: "confetti", label: "🎉 Confetti Blast" },
+      { type: "spotlight", label: "⚡ Spotlight Sweep" },
+      { type: "hype", label: "🥁 Drumroll Hype" },
+      { type: "horn", label: "📣 Stadium Horn" },
+    ];
+    function renderFxControls() {
+      const lvlBar = document.getElementById("fxLevelBar");
+      const trigBar = document.getElementById("fxTriggerBar");
+      const curLvl = state.auction.fxLevel || "extreme";
+      const hypeOn = !!state.auction.hypeMode;
+      if (lvlBar) {
+        lvlBar.innerHTML = FX_LEVELS.map(l =>
+          `<button class="btn btn-dark mode-btn ${curLvl === l.id ? 'active' : ''}" onclick="setFxLvl('${l.id}')">${l.label}</button>`
+        ).join("") +
+        `<button class="btn ${hypeOn ? 'btn-red' : 'btn-purple'}" style="margin-left:auto;border:1.5px solid ${hypeOn ? '#ffd95b' : 'rgba(255,217,91,0.4)'}" onclick="toggleHype()">${hypeOn ? '🔥 Bidding War: ON' : '🔥 Bidding War Aura'}</button>`;
+      }
+      if (trigBar) {
+        trigBar.innerHTML = FX_TRIGGERS.map(t =>
+          `<button class="btn btn-purple" style="padding:7px 12px;font-size:12.5px" onclick="fireFx('${t.type}', '${t.label.replace(/'/g, '')}')">${t.label}</button>`
+        ).join("");
+      }
+    }
+    function setFxLvl(lvl) {
+      KBPL.setFxLevel(state, lvl);
+      renderFxControls();
+      toast(`Animation level set to ${lvl.toUpperCase()}!`);
+    }
+    function toggleHype() {
+      KBPL.toggleHypeMode(state);
+      renderFxControls();
+      toast(state.auction.hypeMode ? "Bidding War Aura ON! 🔥" : "Bidding War Aura OFF");
+    }
+    function fireFx(type, label) {
+      const lead = state.teams.find(t => t.id === state.auction.leadingTeamId);
+      const col = (lead && lead.color) || "#ffd95b";
+      KBPL.triggerFx(state, type, col);
+      if (type === "hammer") playSFX("gavel");
+      else if (type === "hype") playSFX("drumroll");
+      else if (type === "horn") playSFX("horn");
+      else if (type === "fireworks") playSFX("fanfare");
+      toast(`Fired ${label} on Display & OBS!`);
+    }
 
     function renderLog() {
       document.getElementById("logBox").innerHTML = (state.log || []).slice(0, 25).map(l =>
@@ -1051,6 +1113,7 @@
       renderPlayerList();
       renderStage();
       renderModes();
+      renderFxControls();
       renderLog();
     }
 
