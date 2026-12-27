@@ -64,6 +64,9 @@
         autoBiddingWar: true,
         biddingWarBids: 4,
         biddingWarAmount: 0, // 0 = auto (uses rules.bidSwitchAt), -1 = off
+        autoStinger: true,
+        stingerIntervalSec: 20, // sleep gap between repeats
+        stingerDurationSec: 3, // animation play duration
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -81,6 +84,9 @@
     if (parsed.auction.autoBiddingWar === undefined) parsed.auction.autoBiddingWar = true;
     if (!parsed.auction.biddingWarBids) parsed.auction.biddingWarBids = 4;
     if (parsed.auction.biddingWarAmount === undefined) parsed.auction.biddingWarAmount = 0;
+    if (parsed.auction.autoStinger === undefined) parsed.auction.autoStinger = true;
+    if (!parsed.auction.stingerIntervalSec) parsed.auction.stingerIntervalSec = 20;
+    if (!parsed.auction.stingerDurationSec) parsed.auction.stingerDurationSec = 3;
     if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
@@ -1177,6 +1183,13 @@
       if (typeof opts.enabled === "boolean") state.auction.autoBiddingWar = opts.enabled;
       if (opts.bids !== undefined) state.auction.biddingWarBids = Math.min(12, Math.max(2, Number(opts.bids) || 4));
       if (opts.amount !== undefined) state.auction.biddingWarAmount = Number(opts.amount);
+      saveState(state);
+      return state;
+    },
+    setStingerCycle(state, opts = {}) {
+      if (typeof opts.enabled === "boolean") state.auction.autoStinger = opts.enabled;
+      if (opts.intervalSec !== undefined) state.auction.stingerIntervalSec = Math.min(120, Math.max(5, Number(opts.intervalSec) || 20));
+      if (opts.durationSec !== undefined) state.auction.stingerDurationSec = Math.min(8, Math.max(1, Number(opts.durationSec) || 3));
       saveState(state);
       return state;
     },

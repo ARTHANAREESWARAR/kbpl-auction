@@ -25,6 +25,7 @@
   let _elapsed = 0;
   let _ambientEnergy = 0; // decays from 1 -> 0 after bids/events
   let _lastTriggerId = "";
+  let _stingerTimer = 0;
   let _rollTokens = new WeakMap();
 
   const _embers = [];
@@ -518,11 +519,17 @@
     later(() => _sweepEl.classList.remove("active"), 980);
   }
 
-  function stinger(color = "#ffd95b", label = "") {
+  function stinger(color = "#ffd95b", label = "", durationMs = 3000) {
     if (!cfg().stinger || !_stingerEl) return;
+    const dur = Math.max(700, Math.min(8000, Number(durationMs) || 3000));
+    if (_stingerTimer) {
+      clearTimeout(_stingerTimer);
+      _stingerTimer = 0;
+    }
     const txt = _stingerEl.querySelector(".fx-stinger-text");
     if (txt) txt.textContent = label || "KBPL S1";
     _stingerEl.style.setProperty("--fx-stinger-col", color || "#ffd95b");
+    _stingerEl.style.setProperty("--fx-stinger-dur", `${dur}ms`);
     _stingerEl.classList.remove("active");
     void _stingerEl.offsetWidth;
     _stingerEl.classList.add("active");
@@ -532,7 +539,10 @@
         if (st && st.auction && st.auction.soundEnabled) window.KBPL.SFX.whoosh();
       } catch (e) {}
     }
-    later(() => _stingerEl.classList.remove("active"), 760);
+    _stingerTimer = setTimeout(() => {
+      _stingerEl.classList.remove("active");
+      _stingerTimer = 0;
+    }, dur + 60);
   }
 
   function setHype(active, teamColor = "#ff6d00") {

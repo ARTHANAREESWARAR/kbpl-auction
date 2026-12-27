@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast OBS Overlay</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=30" />
+  <link rel="stylesheet" href="assets/style.css?v=31" />
   <style>
     /* TRUE TRANSPARENT ROOT FOR OBS BROWSER SOURCE */
     html,
@@ -857,10 +857,40 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=15"></script>
-  <script src="assets/engine.js?v=32"></script>
-  <script src="assets/fx.js?v=2"></script>
+  <script src="assets/engine.js?v=33"></script>
+  <script src="assets/fx.js?v=3"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0, lastBiddingWar = false;
+    let stingerCycleTimer = 0, latestStingerState = null;
+
+    function scheduleAutoStinger(state, resetNow = false) {
+      latestStingerState = state;
+      if (stingerCycleTimer && resetNow) {
+        clearTimeout(stingerCycleTimer);
+        stingerCycleTimer = 0;
+      }
+      const mode = state.auction.displayMode;
+      const enabled = state.auction.autoStinger !== false && (mode === "live" || mode === "teamSquad");
+      if (!enabled) {
+        if (stingerCycleTimer) { clearTimeout(stingerCycleTimer); stingerCycleTimer = 0; }
+        return;
+      }
+      if (stingerCycleTimer) return;
+      const sleepMs = Math.min(120, Math.max(5, Number(state.auction.stingerIntervalSec) || 20)) * 1000;
+      stingerCycleTimer = setTimeout(() => {
+        stingerCycleTimer = 0;
+        const st = latestStingerState || KBPL.loadState();
+        const curMode = st.auction.displayMode;
+        if (st.auction.autoStinger !== false && (curMode === "live" || curMode === "teamSquad") && st.auction.phase !== "sold" && st.auction.phase !== "unsold") {
+          const tStatsNow = KBPL.computeTeamStats(st);
+          const leadNow = tStatsNow.find(t => t.id === st.auction.leadingTeamId);
+          const selTeam = curMode === "teamSquad" ? tStatsNow.find(t => t.id === st.auction.selectedTeamId) : null;
+          const durMs = Math.min(8, Math.max(1, Number(st.auction.stingerDurationSec) || 3)) * 1000;
+          KBPL_FX.stinger(((selTeam || leadNow) && (selTeam || leadNow).color) || "#ffd95b", MODE_STINGER_LABELS[curMode] || "KBPL S1", durMs);
+        }
+        scheduleAutoStinger(st, false);
+      }, sleepMs);
+    }
 
     const MODE_STINGER_LABELS = {
       live: "LIVE AUCTION",
@@ -1081,6 +1111,7 @@
         syncCutoutMask(false);
         lastMode = mode;
         lastBiddingWar = false;
+        scheduleAutoStinger(state, true);
         return;
       }
 
@@ -1090,9 +1121,12 @@
         if (state.auction.soundEnabled && KBPL.SFX && KBPL.SFX.drumroll) KBPL.SFX.drumroll();
       }
 
+      const stingerDurMs = Math.min(8, Math.max(1, Number(state.auction.stingerDurationSec) || 3)) * 1000;
       if (modeChanged && lastMode !== "hide") {
-        KBPL_FX.stinger((lead && lead.color) || "#ffd95b", MODE_STINGER_LABELS[mode] || "KBPL S1");
+        const selTeam = mode === "teamSquad" ? tStats.find(t => t.id === state.auction.selectedTeamId) : null;
+        KBPL_FX.stinger(((selTeam || lead) && (selTeam || lead).color) || "#ffd95b", MODE_STINGER_LABELS[mode] || "KBPL S1", stingerDurMs);
       }
+      scheduleAutoStinger(state, modeChanged || isInitialRender);
 
       const showLiveCams = !["hide", "teams", "squads", "teamSquad", "prize", "sponsors", "topbuys"].includes(mode);
       setLayersVisible(true, showLiveCams);

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=30" />
+  <link rel="stylesheet" href="assets/style.css?v=31" />
   <style>
     body {
       min-height: 100vh;
@@ -572,6 +572,7 @@
     body.theme-light .slider-row label { color: #4b3b6b; }
     body.theme-light .toast { background: #2b1252; color: #ffffff; }
     body.theme-light #autoBwBar { background: rgba(245, 158, 11, 0.12) !important; border-color: rgba(217, 119, 6, 0.42) !important; }
+    body.theme-light #autoStingerBar { background: rgba(168, 85, 247, 0.10) !important; border-color: rgba(126, 34, 206, 0.36) !important; }
     body.theme-light .badge-dark { background: #ede9fe; border-color: rgba(76, 29, 149, 0.25); color: #2e1065; }
     body.theme-light #syncPill { background: #f3effa; color: #2e1065 !important; }
     body.theme-light .appearance-title { color: #4c1d95 !important; }
@@ -718,6 +719,7 @@
       </h3>
       <div class="mode-bar" id="fxLevelBar" style="margin-bottom:10px"></div>
       <div id="autoBwBar" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;padding:9px 11px;border-radius:12px;background:rgba(255,109,0,0.08);border:1px solid rgba(255,179,0,0.34)"></div>
+      <div id="autoStingerBar" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;padding:9px 11px;border-radius:12px;background:rgba(168,85,247,0.09);border:1px solid rgba(192,38,211,0.34)"></div>
       <div class="mode-bar" id="fxTriggerBar"></div>
     </div>
 
@@ -835,7 +837,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=32"></script>
+  <script src="assets/engine.js?v=33"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1158,6 +1160,26 @@
           <span class="kbpl-badge ${bw.active ? 'badge-gold' : 'badge-dark'}" style="margin-left:auto;font-size:11px;text-transform:none;${bw.active ? 'box-shadow:0 0 14px rgba(255,179,0,0.65)' : ''}">${statusTxt}</span>
         `;
       }
+      const autoStingerBar = document.getElementById("autoStingerBar");
+      if (autoStingerBar) {
+        const stOn = state.auction.autoStinger !== false;
+        const intSec = Math.min(120, Math.max(5, Number(state.auction.stingerIntervalSec) || 20));
+        const durSec = Math.min(8, Math.max(1, Number(state.auction.stingerDurationSec) || 3));
+        const intOpts = [10, 15, 20, 30, 45, 60].map(s => `<option value="${s}" ${intSec === s ? 'selected' : ''}>${s}s sleep</option>`).join("");
+        const durOpts = [1, 2, 3, 4, 5].map(s => `<option value="${s}" ${durSec === s ? 'selected' : ''}>${s}s play</option>`).join("");
+        autoStingerBar.innerHTML = `
+          <button class="btn ${stOn ? 'btn-green' : 'btn-dark'}" style="padding:6px 12px;font-size:12px" onclick="toggleAutoStinger()">
+            ${stOn ? '🔁 Auto Wipe Banner: ON' : '🔁 Auto Wipe Banner: OFF'}
+          </button>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:800">
+            Every <select style="padding:4px 7px;font-size:12px" onchange="updateStingerCycle('intervalSec', this.value)">${intOpts}</select>
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);font-weight:800">
+            Show <select style="padding:4px 7px;font-size:12px" onchange="updateStingerCycle('durationSec', this.value)">${durOpts}</select>
+          </label>
+          <span class="kbpl-badge badge-dark" style="margin-left:auto;font-size:11px;text-transform:none">Live Auction &amp; Franchise Squad (${intSec}s → ${durSec}s loop)</span>
+        `;
+      }
       if (trigBar) {
         trigBar.innerHTML = FX_TRIGGERS.map(t =>
           `<button class="btn btn-purple" style="padding:7px 12px;font-size:12.5px" onclick="fireFx('${t.type}', '${t.label.replace(/'/g, '')}')">${t.label}</button>`
@@ -1174,6 +1196,17 @@
       KBPL.setAutoBiddingWar(state, { [key]: Number(val) });
       renderAll();
       toast("Auto Bidding War rule updated & synced!");
+    }
+    function toggleAutoStinger() {
+      const cur = state.auction.autoStinger !== false;
+      KBPL.setStingerCycle(state, { enabled: !cur });
+      renderFxControls();
+      toast(!cur ? "Auto Wipe Banner loop ON! 🔁" : "Auto Wipe Banner loop OFF.");
+    }
+    function updateStingerCycle(key, val) {
+      KBPL.setStingerCycle(state, { [key]: Number(val) });
+      renderFxControls();
+      toast("Auto Wipe Banner timing updated & synced!");
     }
     function setFxLvl(lvl) {
       KBPL.setFxLevel(state, lvl);

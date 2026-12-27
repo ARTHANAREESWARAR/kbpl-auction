@@ -1092,30 +1092,30 @@ html, body {
 .fx-stinger.active {
   visibility: visible;
   opacity: 1;
-  animation: fxStingerFade 0.74s ease forwards;
+  animation: fxStingerFade var(--fx-stinger-dur, 3s) ease forwards;
 }
 .fx-stinger-slab {
   position: absolute;
   top: -25%;
   bottom: -25%;
-  width: 140%;
-  left: -160%;
+  width: 145%;
+  left: -175%;
   transform: skewX(-22deg);
 }
 .fx-stinger-slab.s1 {
-  background: linear-gradient(90deg, #090612, #2b0f4d, #c026d3, var(--fx-stinger-col, #ffe074), #090612);
+  background: linear-gradient(90deg, rgba(9,6,18,0.92), rgba(43,15,77,0.92), rgba(192,38,211,0.88), var(--fx-stinger-col, #ffe074), rgba(9,6,18,0.92));
   opacity: 0.96;
 }
 .fx-stinger-slab.s2 {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
-  width: 40%;
-  left: -60%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  width: 38%;
+  left: -65%;
 }
 .fx-stinger.active .fx-stinger-slab.s1 {
-  animation: fxSlabSwipe 0.72s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: fxSlabHold var(--fx-stinger-dur, 3s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 .fx-stinger.active .fx-stinger-slab.s2 {
-  animation: fxSlabSwipe 0.62s 0.06s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: fxSlabGlint var(--fx-stinger-dur, 3s) ease-in-out forwards;
 }
 .fx-stinger-text {
   position: relative;
@@ -1130,20 +1130,29 @@ html, body {
   transform: scale(0.84) skewX(-8deg);
 }
 .fx-stinger.active .fx-stinger-text {
-  animation: fxStingerText 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fxStingerTextHold var(--fx-stinger-dur, 3s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-@keyframes fxSlabSwipe {
+@keyframes fxSlabHold {
   0% { transform: skewX(-22deg) translateX(0); }
-  100% { transform: skewX(-22deg) translateX(260%); }
+  22% { transform: skewX(-22deg) translateX(108%); }
+  76% { transform: skewX(-22deg) translateX(116%); }
+  100% { transform: skewX(-22deg) translateX(270%); }
 }
-@keyframes fxStingerText {
-  0% { opacity: 0; transform: scale(0.75) skewX(-8deg); }
-  28% { opacity: 1; transform: scale(1.04) skewX(-8deg); }
-  62% { opacity: 1; transform: scale(1) skewX(-8deg); }
-  100% { opacity: 0; transform: scale(1.16) skewX(-8deg); }
+@keyframes fxSlabGlint {
+  0%, 16% { transform: skewX(-22deg) translateX(0); opacity: 0; }
+  24% { opacity: 0.9; }
+  58% { transform: skewX(-22deg) translateX(460%); opacity: 0.85; }
+  66%, 100% { transform: skewX(-22deg) translateX(520%); opacity: 0; }
+}
+@keyframes fxStingerTextHold {
+  0% { opacity: 0; transform: scale(0.72) skewX(-8deg) translateX(-40px); }
+  20% { opacity: 1; transform: scale(1.04) skewX(-8deg) translateX(0); }
+  48% { opacity: 1; transform: scale(1.09) skewX(-8deg) translateX(0); letter-spacing: 8px; }
+  74% { opacity: 1; transform: scale(1.0) skewX(-8deg) translateX(0); letter-spacing: 6px; }
+  100% { opacity: 0; transform: scale(1.14) skewX(-8deg) translateX(45px); }
 }
 @keyframes fxStingerFade {
-  0%, 82% { opacity: 1; }
+  0%, 86% { opacity: 1; }
   100% { opacity: 0; }
 }
 
