@@ -68,7 +68,7 @@
         stingerIntervalSec: 20, // sleep gap between wipe repeats (default 20s)
         stingerDurationSec: 3, // wipe animation duration (default 3s)
         stingerVersion: 3,
-        ownersVersion: 1,
+        ownersVersion: 2,
         fxTrigger: null, // { id, type, color, ts }
         updatedAt: Date.now(),
       },
@@ -95,20 +95,26 @@
     if (!parsed.auction.stingerIntervalSec) parsed.auction.stingerIntervalSec = 20;
     if (!parsed.auction.stingerDurationSec) parsed.auction.stingerDurationSec = 3;
     if (parsed.auction.fxTrigger === undefined) parsed.auction.fxTrigger = null;
-    if (!parsed.auction.ownersVersion || parsed.auction.ownersVersion < 1) {
+    if (!parsed.auction.ownersVersion || parsed.auction.ownersVersion < 2) {
       const defTeams = (window.KBPL_DEFAULT_DATA && window.KBPL_DEFAULT_DATA.teams) || [];
       (parsed.teams || []).forEach((t) => {
+        const dt = defTeams.find((x) => x.id === t.id || x.code === t.code);
+        if (!dt) return;
         const hasOwner = !!(String(t.owner || "").trim() || String(t.ownerPhoto || "").trim() || (Array.isArray(t.owners) && t.owners.length));
-        if (!hasOwner) {
-          const dt = defTeams.find((x) => x.id === t.id || x.code === t.code);
-          if (dt && (dt.owner || dt.ownerPhoto || (Array.isArray(dt.owners) && dt.owners.length))) {
-            t.owner = dt.owner || "";
-            t.ownerPhoto = dt.ownerPhoto || "";
-            t.owners = clone(dt.owners || []);
-          }
+        if (!hasOwner && (dt.owner || dt.ownerPhoto || (Array.isArray(dt.owners) && dt.owners.length))) {
+          t.owner = dt.owner || "";
+          t.ownerPhoto = dt.ownerPhoto || "";
+          t.owners = clone(dt.owners || []);
+        } else if (Array.isArray(t.owners) && Array.isArray(dt.owners)) {
+          t.owners.forEach((o) => {
+            if (!o.crop) {
+              const defO = dt.owners.find((x) => x.photoUrl === o.photoUrl || (x.name && o.name && x.name.toLowerCase() === o.name.toLowerCase()));
+              if (defO && defO.crop) o.crop = clone(defO.crop);
+            }
+          });
         }
       });
-      parsed.auction.ownersVersion = 1;
+      parsed.auction.ownersVersion = 2;
     }
     parsed.players.forEach((p) => {
       if (!p.crop) p.crop = { ...DEFAULT_CROP };
@@ -497,12 +503,24 @@
         .map((o) => ({
           name: String(o.name || "").trim(),
           photoUrl: String(o.photoUrl || "").trim(),
+          crop: o.crop && typeof o.crop === "object"
+            ? {
+                x: Math.min(100, Math.max(0, Number(o.crop.x ?? 50))),
+                y: Math.min(100, Math.max(0, Number(o.crop.y ?? 28))),
+                zoom: Math.min(3, Math.max(1, Number(o.crop.zoom) || 1)),
+              }
+            : { x: 50, y: 28, zoom: 1 },
         }));
     }
     const name = String(team.owner || "").trim();
     const photoUrl = String(team.ownerPhoto || "").trim();
-    if (name || photoUrl) return [{ name, photoUrl }];
+    if (name || photoUrl) return [{ name, photoUrl, crop: { x: 50, y: 28, zoom: 1 } }];
     return [];
+  }
+
+  function ownerImgStyle(o) {
+    const c = (o && o.crop) || { x: 50, y: 28, zoom: 1 };
+    return `object-fit:cover;object-position:${c.x}% ${c.y}%;transform-origin:${c.x}% ${c.y}%;--own-zoom:${c.zoom};transform:scale(${c.zoom});`;
   }
 
   function renderOwnerAvatarsHTML(team, sizePx = 26, extraClass = "") {
@@ -516,7 +534,7 @@
         const safeAlt = esc(o.name || "Team Owner");
         const fontPx = Math.max(8, Math.round(sizePx * 0.36));
         if (o.photoUrl) {
-          return `<span class="owner-avatar" style="width:${sizePx}px;height:${sizePx}px;border-color:${color}" title="${safeAlt}"><img src="${o.photoUrl}" alt="${safeAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'owner-avatar-fallback\\' style=\\'background:${color};font-size:${fontPx}px\\'>${ini}</span>';}" /></span>`;
+          return `<span class="owner-avatar" style="width:${sizePx}px;height:${sizePx}px;border-color:${color}" title="${safeAlt}"><img src="${o.photoUrl}" alt="${safeAlt}" loading="lazy" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'owner-avatar-fallback\\' style=\\'background:${color};font-size:${fontPx}px\\'>${ini}</span>';}" /></span>`;
         }
         return `<span class="owner-avatar" style="width:${sizePx}px;height:${sizePx}px;border-color:${color}" title="${safeAlt}"><span class="owner-avatar-fallback" style="background:${color};font-size:${fontPx}px">${ini}</span></span>`;
       })
@@ -1023,7 +1041,7 @@
                   if (o.photoUrl) {
                     return `
                       <div class="own-split-cell" title="${safeAlt}">
-                        <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
+                        <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
                         <span class="own-split-tag">${esc(o.name)}</span>
                       </div>
                     `;
@@ -1045,7 +1063,7 @@
           photoStageHTML = o.photoUrl
             ? `
               <div class="own-photo-single">
-                <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
+                <img src="${o.photoUrl}" alt="${safeAlt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" />
               </div>
             `
             : `
@@ -1056,7 +1074,7 @@
         }
 
         return `
-          <div class="own-card team-clickable" style="--tc:${t.color};--own-delay:${delayMs}ms" onclick="KBPL_openTeamSquad('${t.id}')" title="Click to view ${esc(t.name)} squad">
+          <div class="own-card" style="--tc:${t.color};--own-delay:${delayMs}ms">
             <div class="own-photo-stage">
               ${photoStageHTML}
               <span class="own-role-chip">👑 ${roleLabel}</span>
@@ -1064,12 +1082,14 @@
               <div class="own-sheen"></div>
             </div>
             <div class="own-info">
-              <div class="own-logo-badge" style="border-color:${t.color};box-shadow:0 0 18px ${t.color}99,0 6px 16px rgba(0,0,0,0.65)">
+              <div class="own-logo-side" style="border-color:${t.color};box-shadow:0 0 12px ${t.color}88">
                 ${renderTeamLogoHTML(t, "own-logo-inner", 0)}
               </div>
-              <div class="own-name">${esc(ownerDisplay)}</div>
-              <div class="own-team-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
-                ${esc(t.name)}
+              <div class="own-meta">
+                <div class="own-name">${esc(ownerDisplay)}</div>
+                <div class="own-team-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
+                  ${esc(t.name)}
+                </div>
               </div>
             </div>
           </div>
@@ -1081,7 +1101,7 @@
       <div class="owners-wrap">
         <div class="owners-title anim-up">
           <span>👑 ${esc(leagueTitle)} ${esc(season)} — Team Owners</span>
-          <span class="owners-sub">${tStats.length} Franchises · Click any card to view squad</span>
+          <span class="owners-sub">${tStats.length} Franchises · Official Team Owners</span>
         </div>
         <div class="owners-grid">
           ${cardsHTML}

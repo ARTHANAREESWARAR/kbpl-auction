@@ -29,7 +29,8 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "S.S.Soundhararajan",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1SC28nLF9x85Aik3lngfnV1akyrsIkzqr&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1SC28nLF9x85Aik3lngfnV1akyrsIkzqr&sz=w800",
+          "crop": { "x": 50, "y": 24, "zoom": 1.0 }
         }
       ]
     },
@@ -44,7 +45,8 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "G.SanthoshRaj",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1SDqbRblH5pvojhJjDctnt_ERvLLxV_jR&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1SDqbRblH5pvojhJjDctnt_ERvLLxV_jR&sz=w800",
+          "crop": { "x": 50, "y": 34, "zoom": 1.0 }
         }
       ]
     },
@@ -59,7 +61,8 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "Sanjai",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1SO_5oX5j-rAbeEa5sAfK303Zhv6bK2CO&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1SO_5oX5j-rAbeEa5sAfK303Zhv6bK2CO&sz=w800",
+          "crop": { "x": 70, "y": 54, "zoom": 1.25 }
         }
       ]
     },
@@ -74,7 +77,8 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "K.Bakkiyaraj",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1ffDQZ2QaHFVacrZtMrafl9VJYfmJcndx&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1ffDQZ2QaHFVacrZtMrafl9VJYfmJcndx&sz=w800",
+          "crop": { "x": 42, "y": 35, "zoom": 1.0 }
         }
       ]
     },
@@ -89,11 +93,13 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "Jai",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1jImGrKqo9drMqHgQbqD-J7pP1XLsTTb6&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1jImGrKqo9drMqHgQbqD-J7pP1XLsTTb6&sz=w800",
+          "crop": { "x": 43, "y": 58, "zoom": 1.4 }
         },
         {
           "name": "Tamil",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1Qhp7lypQZQ9_JtdODdBaHHZ-YueVF3Rq&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1Qhp7lypQZQ9_JtdODdBaHHZ-YueVF3Rq&sz=w800",
+          "crop": { "x": 50, "y": 14, "zoom": 1.25 }
         }
       ]
     },
@@ -108,7 +114,8 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "Mahendiran.S",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1bo3aJzLz8QFJVFKUqBX1D4pveQks_w4w&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1bo3aJzLz8QFJVFKUqBX1D4pveQks_w4w&sz=w800",
+          "crop": { "x": 50, "y": 24, "zoom": 1.0 }
         }
       ]
     },
@@ -123,7 +130,8 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "G.Parthasarathi",
-          "photoUrl": "https://drive.google.com/thumbnail?id=1cP_Y7W42JkFnf-A5q4I5RrZ1t0aKYIP3&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=1cP_Y7W42JkFnf-A5q4I5RrZ1t0aKYIP3&sz=w800",
+          "crop": { "x": 66, "y": 38, "zoom": 1.2 }
         }
       ]
     },
@@ -138,7 +146,8 @@ window.KBPL_DEFAULT_DATA = {
       "owners": [
         {
           "name": "Ajay",
-          "photoUrl": "https://drive.google.com/thumbnail?id=10kV8wGL-naNpV1yWsb5m7LbOMHyxyKIr&sz=w800"
+          "photoUrl": "https://drive.google.com/thumbnail?id=10kV8wGL-naNpV1yWsb5m7LbOMHyxyKIr&sz=w800",
+          "crop": { "x": 50, "y": 30, "zoom": 1.0 }
         }
       ]
     }

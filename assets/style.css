@@ -1552,8 +1552,8 @@ body[data-fx-level="off"] .fx-sold-rays {
 }
 
 @keyframes ownPhotoBreathe {
-  0%, 100% { transform: scale(1.0); }
-  50% { transform: scale(1.045); }
+  0%, 100% { transform: scale(var(--own-zoom, 1)); }
+  50% { transform: scale(calc(var(--own-zoom, 1) * 1.04)); }
 }
 
 @keyframes ownSheen {
@@ -1568,18 +1568,12 @@ body[data-fx-level="off"] .fx-sold-rays {
   min-height: 0;
   border-radius: 18px;
   overflow: hidden;
+  cursor: default;
   background: linear-gradient(165deg, rgba(24, 12, 46, 0.96) 0%, rgba(10, 5, 22, 0.99) 100%);
   border: 2px solid color-mix(in srgb, var(--tc, #f4b400) 68%, rgba(255, 255, 255, 0.25));
   border-top: 5px solid var(--tc, #f4b400);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.58), 0 0 22px color-mix(in srgb, var(--tc, #f4b400) 24%, transparent);
   animation: ownCardReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--own-delay, 0ms) both;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.own-card:hover {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 20px 38px rgba(0, 0, 0, 0.72), 0 0 32px color-mix(in srgb, var(--tc, #f4b400) 55%, transparent);
-  z-index: 3;
 }
 
 .own-photo-stage {
@@ -1594,7 +1588,7 @@ body[data-fx-level="off"] .fx-sold-rays {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 5, 22, 0.9) 0%, rgba(10, 5, 22, 0.15) 36%, transparent 65%);
+  background: linear-gradient(to top, rgba(10, 5, 22, 0.42) 0%, transparent 28%);
   pointer-events: none;
   z-index: 2;
 }
@@ -1715,22 +1709,17 @@ body[data-fx-level="off"] .fx-sold-rays {
   animation: ownSheen 5.8s ease-in-out calc(var(--own-delay, 0ms) + 0.9s) infinite;
 }
 
-.own-logo-badge {
-  position: absolute;
-  left: 50%;
-  top: 0;
-  transform: translate(-50%, -50%);
-  width: clamp(46px, 6.2vh, 68px);
-  height: clamp(46px, 6.2vh, 68px);
+.own-logo-side {
+  width: clamp(42px, 5.6vh, 58px);
+  height: clamp(42px, 5.6vh, 58px);
   border-radius: 50%;
   background: #140724;
-  border: 3px solid var(--tc, #f4b400);
+  border: 2.5px solid var(--tc, #f4b400);
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 4;
+  flex-shrink: 0;
   overflow: hidden;
-  animation: ownLogoPop 0.55s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--own-delay, 0ms) + 220ms) both;
 }
 
 .own-logo-inner {
@@ -1744,21 +1733,29 @@ body[data-fx-level="off"] .fx-sold-rays {
   position: relative;
   flex-shrink: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: clamp(3px, 0.5vh, 6px);
-  padding: clamp(26px, 3.8vh, 38px) clamp(8px, 0.75vw, 12px) clamp(7px, 1vh, 11px);
-  background: linear-gradient(180deg, rgba(16, 7, 32, 0.98) 0%, rgba(9, 4, 19, 1) 100%);
+  align-items: center;
+  gap: clamp(8px, 0.8vw, 12px);
+  padding: clamp(6px, 0.95vh, 10px) clamp(8px, 0.8vw, 12px);
+  background: linear-gradient(180deg, rgba(18, 8, 36, 0.98) 0%, rgba(9, 4, 19, 1) 100%);
+  border-top: 2px solid color-mix(in srgb, var(--tc, #f4b400) 65%, rgba(255, 255, 255, 0.15));
   z-index: 2;
 }
 
+.own-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3px, 0.45vh, 5px);
+}
+
 .own-name {
-  text-align: center;
-  font-size: clamp(12px, 1.12vw, 18.5px);
+  text-align: left;
+  font-size: clamp(12px, 1.08vw, 17.5px);
   font-weight: 900;
   color: #fff6db;
-  letter-spacing: 0.3px;
-  line-height: 1.12;
+  letter-spacing: 0.25px;
+  line-height: 1.1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1766,12 +1763,12 @@ body[data-fx-level="off"] .fx-sold-rays {
 }
 
 .own-team-bar {
-  text-align: center;
-  padding: clamp(3px, 0.45vh, 5px) 8px;
-  border-radius: 7px;
-  font-size: clamp(9.5px, 0.8vw, 13px);
+  text-align: left;
+  padding: clamp(2px, 0.38vh, 4px) 9px;
+  border-radius: 6px;
+  font-size: clamp(9.5px, 0.76vw, 12.5px);
   font-weight: 900;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.7px;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -1782,14 +1779,11 @@ body[data-fx-level="off"] .fx-sold-rays {
 @media (max-width: 900px) {
   .owners-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(4, minmax(170px, 1fr));
+    grid-template-rows: repeat(4, minmax(185px, 1fr));
     overflow-y: auto;
   }
-  .own-logo-badge {
-    width: 44px;
-    height: 44px;
-  }
-  .own-info {
-    padding-top: 26px;
+  .own-logo-side {
+    width: 38px;
+    height: 38px;
   }
 }
