@@ -27,7 +27,7 @@
   let _fbError = "";
   let _syncListeners = [];
 
-  const DEFAULT_CROP = { zoom: 1.22, x: 50, y: 18 };
+  const DEFAULT_CROP = { zoom: 1.0, x: 50, y: 50 };
 
   function clone(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -682,9 +682,9 @@
     const p = state.players.find((x) => x.id === playerId);
     if (!p) return state;
     p.crop = {
-      zoom: Math.min(3, Math.max(1, Number(crop.zoom) || 1.22)),
+      zoom: Math.min(3, Math.max(1, Number(crop.zoom) || 1.0)),
       x: Math.min(100, Math.max(0, Number(crop.x ?? 50))),
-      y: Math.min(100, Math.max(0, Number(crop.y ?? 18))),
+      y: Math.min(100, Math.max(0, Number(crop.y ?? 50))),
     };
     saveState(state);
     return state;

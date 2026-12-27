@@ -962,7 +962,7 @@
     <div class="panel">
       <h3>
         <span>3. Face Focus Photo Gallery (Click Any Player to Crop / Focus Face)</span>
-        <button class="btn btn-purple" style="padding:4px 10px;font-size:11.5px" onclick="applyFaceZoomAll()">🎯 Apply Default Face Focus to All</button>
+        <button class="btn btn-purple" style="padding:4px 10px;font-size:11.5px" onclick="applyFaceZoomAll()">🖼️ Apply Full Photo to All</button>
       </h3>
       <div class="gallery-grid" id="photoGallery"></div>
     </div>
@@ -1017,23 +1017,20 @@
           <div style="font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;">Drag on the photo to center the face inside the oval!</div>
         </div>
         <div>
-          <div class="preset-grid">
-            <button class="btn btn-purple" style="font-size:12px" onclick="setCropPreset(1.65, 50, 15)">Face Close-Up</button>
-            <button class="btn btn-purple" style="font-size:12px" onclick="setCropPreset(1.22, 50, 18)">Upper Body</button>
-            <button class="btn btn-purple" style="font-size:12px" onclick="setCropPreset(1.45, 50, 8)">High Head</button>
-            <button class="btn btn-dark" style="font-size:12px" onclick="setCropPreset(1.0, 50, 50)">Full Photo</button>
+          <div class="preset-grid" style="grid-template-columns:1fr;">
+            <button class="btn btn-purple" style="font-size:12px" onclick="setCropPreset(1.0, 50, 50)">Full Photo</button>
           </div>
           <div class="slider-row">
-            <label><span>Zoom</span><span id="cropZoomVal">1.22x</span></label>
-            <input type="range" id="cropZoom" min="1" max="2.6" step="0.02" value="1.22" oninput="previewCrop()" />
+            <label><span>Zoom</span><span id="cropZoomVal">1.00x</span></label>
+            <input type="range" id="cropZoom" min="1" max="2.6" step="0.02" value="1" oninput="previewCrop()" />
           </div>
           <div class="slider-row">
             <label><span>Left ↔ Right (X)</span><span id="cropXVal">50%</span></label>
             <input type="range" id="cropX" min="0" max="100" step="1" value="50" oninput="previewCrop()" />
           </div>
           <div class="slider-row">
-            <label><span>Top ↕ Bottom (Y)</span><span id="cropYVal">18%</span></label>
-            <input type="range" id="cropY" min="0" max="100" step="1" value="18" oninput="previewCrop()" />
+            <label><span>Top ↕ Bottom (Y)</span><span id="cropYVal">50%</span></label>
+            <input type="range" id="cropY" min="0" max="100" step="1" value="50" oninput="previewCrop()" />
           </div>
           <div style="display:flex;gap:8px;margin-top:14px;">
             <button class="btn btn-gold" style="flex:1" onclick="saveCrop()">💾 Save &amp; Sync Live</button>
@@ -1062,7 +1059,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=36"></script>
+  <script src="assets/engine.js?v=37"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1522,9 +1519,9 @@
       if (currentTab === "admin") renderAdmin();
     }
     function applyFaceZoomAll() {
-      state.players.forEach(p => (p.crop = { zoom: 1.4, x: 50, y: 16 }));
+      state.players.forEach(p => (p.crop = { zoom: 1.0, x: 50, y: 50 }));
       KBPL.saveState(state);
-      toast("Applied default face close-up focus to all players!");
+      toast("Applied Full Photo to all players!");
       renderAll();
       renderAdmin();
     }
