@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL — Auction Control &amp; Admin</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=32" />
+  <link rel="stylesheet" href="assets/style.css?v=33" />
   <style>
     body {
       min-height: 100vh;
@@ -837,7 +837,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=34"></script>
+  <script src="assets/engine.js?v=35"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1164,8 +1164,8 @@
       if (autoStingerBar) {
         const stOn = state.auction.autoStinger !== false;
         const intSec = Math.min(120, Math.max(1, Number(state.auction.stingerIntervalSec) || 3));
-        const durSec = Math.min(120, Math.max(3, Number(state.auction.stingerDurationSec) || 30));
-        const durOpts = [10, 20, 30, 45, 60].map(s => `<option value="${s}" ${durSec === s ? 'selected' : ''}>${s}s show</option>`).join("");
+        const durSec = Math.min(120, Math.max(3, Number(state.auction.stingerDurationSec) || 20));
+        const durOpts = [10, 15, 20, 25, 30, 45, 60].map(s => `<option value="${s}" ${durSec === s ? 'selected' : ''}>${s}s show</option>`).join("");
         const intOpts = [2, 3, 5, 10, 20].map(s => `<option value="${s}" ${intSec === s ? 'selected' : ''}>${s}s sleep</option>`).join("");
         autoStingerBar.innerHTML = `
           <button class="btn ${stOn ? 'btn-green' : 'btn-dark'}" style="padding:6px 12px;font-size:12px" onclick="toggleAutoStinger()">

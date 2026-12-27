@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KBPL Season 1 — Broadcast Display (1920×1080)</title>
   <link rel="icon" type="image/jpeg" href="assets/kbpl-logo.jpg" />
-  <link rel="stylesheet" href="assets/style.css?v=32" />
+  <link rel="stylesheet" href="assets/style.css?v=33" />
   <style>
     html, body {
       width: 100vw; height: 100vh; overflow: hidden;
@@ -323,8 +323,8 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js?v=19"></script>
-  <script src="assets/engine.js?v=34"></script>
-  <script src="assets/fx.js?v=4"></script>
+  <script src="assets/engine.js?v=35"></script>
+  <script src="assets/fx.js?v=5"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0, lastBiddingWar = false;
     let stingerCycleTimer = 0, latestStingerState = null;
@@ -334,7 +334,7 @@
       const tStatsNow = KBPL.computeTeamStats(st);
       const leadNow = tStatsNow.find(t => t.id === st.auction.leadingTeamId);
       const selTeam = curMode === "teamSquad" ? tStatsNow.find(t => t.id === st.auction.selectedTeamId) : null;
-      const durMs = Math.min(120, Math.max(3, Number(st.auction.stingerDurationSec) || 30)) * 1000;
+      const durMs = Math.min(120, Math.max(3, Number(st.auction.stingerDurationSec) || 20)) * 1000;
       KBPL_FX.stinger(((selTeam || leadNow) && (selTeam || leadNow).color) || "#ffd95b", MODE_STINGER_LABELS[curMode] || "KBPL S1", durMs);
       return durMs;
     }
@@ -352,7 +352,7 @@
         return;
       }
       if (stingerCycleTimer && !playRightNow) return;
-      const showMs = Math.min(120, Math.max(3, Number(state.auction.stingerDurationSec) || 30)) * 1000;
+      const showMs = Math.min(120, Math.max(3, Number(state.auction.stingerDurationSec) || 20)) * 1000;
       const sleepMs = Math.min(120, Math.max(1, Number(state.auction.stingerIntervalSec) || 3)) * 1000;
       const waitNext = playRightNow ? (showMs + sleepMs) : sleepMs;
       if (playRightNow && state.auction.phase !== "sold" && state.auction.phase !== "unsold") {

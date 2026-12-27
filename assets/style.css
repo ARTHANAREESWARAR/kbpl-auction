@@ -1077,7 +1077,7 @@ html, body {
   100% { transform: skewX(-24deg) translateX(720%); opacity: 0; }
 }
 
-/* IPL-style Animated Broadcast Banner (30s Show / 3s Sleep Cycle, Non-Blocking) */
+/* IPL-style Animated Broadcast Banner (20s Show / 3s Sleep Cycle, Non-Blocking) */
 .fx-stinger {
   position: fixed;
   top: clamp(10px, 1.5vh, 20px);

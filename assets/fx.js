@@ -519,9 +519,9 @@
     later(() => _sweepEl.classList.remove("active"), 980);
   }
 
-  function stinger(color = "#ffd95b", label = "", durationMs = 30000) {
+  function stinger(color = "#ffd95b", label = "", durationMs = 20000) {
     if (!cfg().stinger || !_stingerEl) return;
-    const dur = Math.max(1000, Math.min(120000, Number(durationMs) || 30000));
+    const dur = Math.max(1000, Math.min(120000, Number(durationMs) || 20000));
     if (_stingerTimer) {
       clearTimeout(_stingerTimer);
       _stingerTimer = 0;
