@@ -1090,7 +1090,7 @@
         if (state.auction.soundEnabled && KBPL.SFX && KBPL.SFX.drumroll) KBPL.SFX.drumroll();
       }
 
-      if (modeChanged && mode !== "hide" && lastMode !== "hide" && mode !== "live" && mode !== "teamSquad" && lastMode !== "teamSquad") {
+      if (modeChanged && lastMode !== "hide") {
         KBPL_FX.stinger((lead && lead.color) || "#ffd95b", MODE_STINGER_LABELS[mode] || "KBPL S1");
       }
 
