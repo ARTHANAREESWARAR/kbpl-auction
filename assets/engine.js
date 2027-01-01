@@ -1150,6 +1150,78 @@
     `;
   }
 
+  function renderIntroHTML(state) {
+    const tStats = computeTeamStats(state);
+    const ev = state.event || {};
+    const rules = state.rules || {};
+    const leagueName = ev.leagueName || "KBPL";
+    const fullName = ev.fullName || "Kavindapadi Box Premier League";
+    const season = ev.season || "Season 1";
+    const month = ev.tournamentMonth || "";
+    const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const prizeTotal = (state.prizePool || []).reduce((sum, pr) => {
+      const n = Number(String(pr.amount || "").replace(/[^0-9]/g, ""));
+      return sum + (Number.isFinite(n) ? n : 0);
+    }, 0);
+    const prizeLabel = prizeTotal > 0 ? `₹${prizeTotal.toLocaleString("en-IN")}` : "₹75,000";
+    const cupsCount = (state.prizePool || []).length || 4;
+
+    const stats = [
+      { icon: "🏟️", value: String(tStats.length || 8), label: "Franchises" },
+      { icon: "🏏", value: String((state.players || []).length), label: "Players" },
+      { icon: "🏆", value: `${prizeLabel}`, label: `+ ${cupsCount} Cups` },
+      { icon: "💰", value: formatPts(rules.teamPurse || 100000), label: "Purse / Team" },
+      { icon: "👥", value: `${rules.maxSquad || 11}`, label: "Squad Size" },
+      { icon: "🎯", value: formatPts(rules.basePoints || 1000), label: "Base Points" },
+    ];
+
+    return `
+      <div class="intro-wrap">
+        <div class="intro-bg-glow"></div>
+        <div class="intro-hero anim-up">
+          <div class="intro-logo-stage">
+            <div class="intro-logo-ring"></div>
+            <img class="intro-logo-img" src="assets/kbpl-logo.jpg" alt="${esc(leagueName)} Logo" />
+          </div>
+          <div class="intro-title-block">
+            <div class="intro-kicker">
+              <span class="intro-live-dot"></span>
+              <span>${esc(leagueName)} ${esc(season)} · Live Player Auction${month ? ` · ${esc(month)}` : ""}</span>
+            </div>
+            <h1 class="intro-main-title">${esc(fullName)}</h1>
+            <p class="intro-subtitle">Welcome to the grand auction stage — ${tStats.length || 8} franchises, ${(state.players || []).length} players, one championship trophy.</p>
+          </div>
+        </div>
+        <div class="intro-stats-grid anim-up">
+          ${stats
+            .map(
+              (s, i) => `
+            <div class="intro-stat-card" style="--intro-delay:${(i * 60)}ms">
+              <div class="intro-stat-icon">${s.icon}</div>
+              <div class="intro-stat-val tnum">${esc(s.value)}</div>
+              <div class="intro-stat-lbl">${esc(s.label)}</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+        <div class="intro-teams-strip anim-up">
+          ${tStats
+            .map(
+              (t, i) => `
+            <div class="intro-team-chip team-clickable" onclick="if(window.KBPL_openTeamSquad)KBPL_openTeamSquad('${t.id}')" style="--tc:${t.color};--intro-delay:${(i * 45)}ms" title="${esc(t.name)}">
+              <div class="intro-team-logo">${renderTeamLogoHTML(t, "", 0)}</div>
+              <div class="intro-team-code">${esc(t.code)}</div>
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  }
+
   const SFX = {
     ctx: null,
     getCtx() {
@@ -1467,6 +1539,7 @@
     renderTeamSquadBroadcastHTML,
     renderTopBuysHTML,
     renderTeamOwnersHTML,
+    renderIntroHTML,
     parseCSV,
     exportSquadsCSV,
     subscribe,
