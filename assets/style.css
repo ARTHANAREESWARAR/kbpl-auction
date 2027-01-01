@@ -2998,3 +2998,144 @@ body[data-fx-level="off"] .intro-own-slide:first-child {
     min-height: 300px;
   }
 }
+
+/* ---------- Overlay Top-Right Franchise Showcase (Teams-Only, No Owner Duplicate) ---------- */
+.intro-fran-stage {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 1.1vh, 13px);
+  padding: clamp(18px, 2.4vh, 26px) clamp(14px, 1.4vw, 22px) clamp(14px, 1.8vh, 20px);
+  box-sizing: border-box;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--tc, #f4b400) 32%, #1d0c35), #0b0416 86%);
+}
+
+.intro-fran-glow {
+  position: absolute;
+  width: 72%;
+  height: 72%;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--tc, #f4b400) 34%, transparent), transparent 68%);
+  pointer-events: none;
+  animation: introFranPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes introFranPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.72; }
+  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+}
+
+.intro-fran-logo-wrap {
+  position: relative;
+  z-index: 2;
+  width: clamp(92px, 13vh, 148px);
+  height: clamp(92px, 13vh, 148px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.intro-fran-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--tc, #f4b400) 80%, #fff 20%);
+  opacity: 0.78;
+  animation: introFranSpin 18s linear infinite;
+}
+
+@keyframes introFranSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.intro-fran-logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 3px solid var(--tc, var(--gold-bright));
+  overflow: hidden;
+  background: #120624;
+  animation: introOwnerFloat 4s ease-in-out infinite;
+}
+
+.intro-fran-name {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(18px, 1.8vw, 30px);
+  font-weight: 900;
+  color: #fff8e1;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  text-align: center;
+  line-height: 1.08;
+  max-width: 100%;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+}
+
+.intro-fran-code-bar {
+  position: relative;
+  z-index: 2;
+  padding: 3px 14px;
+  border-radius: 999px;
+  font-size: clamp(10px, 0.76vw, 12.5px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.intro-fran-stats {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 0.6vw, 10px);
+  margin-top: 2px;
+}
+
+.intro-fran-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: clamp(5px, 0.7vh, 8px) 6px;
+  border-radius: 10px;
+  background: rgba(10, 4, 22, 0.72);
+  border: 1px solid color-mix(in srgb, var(--tc, #f4b400) 48%, rgba(255, 255, 255, 0.14));
+  backdrop-filter: blur(4px);
+}
+
+.intro-fran-pill small {
+  font-size: clamp(8.5px, 0.56vw, 10px);
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.intro-fran-pill strong {
+  font-size: clamp(12.5px, 1vw, 16.5px);
+  font-weight: 900;
+  color: var(--gold-bright);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+body[data-fx-level="off"] .intro-fran-glow,
+body[data-fx-level="off"] .intro-fran-ring,
+body[data-fx-level="off"] .intro-fran-logo {
+  animation: none !important;
+}
