@@ -814,6 +814,7 @@
       <span class="kbpl-badge badge-dark" id="syncPill" style="font-size:11.5px;padding:6px 12px;text-transform:none">💻 Local Only</span>
       <button class="btn btn-purple" id="soundBtn" onclick="toggleSound()">🔊 SFX: ON</button>
       <button class="btn btn-dark" id="themeToggleBtn" onclick="toggleControlTheme()" title="Switch Dark / Light Mode">☀️ Light</button>
+      <button class="btn btn-dark" id="lockGateBtn" onclick="if(window.KBPL_AUTH)KBPL_AUTH.lock()" title="Lock Screen (Ctrl+Shift+L)">🔒 Lock</button>
     </div>
   </div>
 
@@ -1061,6 +1062,7 @@
   <script src="assets/data.js?v=27"></script>
   <script src="assets/firebase-config.js"></script>
   <script src="assets/engine.js?v=53"></script>
+  <script src="assets/auth-gate.js?v=1"></script>
   <script>
     let state = KBPL.loadState();
     let adminUnlocked = false;
@@ -1738,7 +1740,9 @@
       state.rules.bidInc2 = Number(document.getElementById("r_bidInc2").value) || 1000;
       state.rules.maxIconPerTeam = Number(document.getElementById("r_maxIcon").value) || 1;
       state.event.adminPin = document.getElementById("r_pin").value.trim() || "kbpl2027";
-      KBPL.saveState(state); toast("Rules saved!"); renderAll();
+      KBPL.saveState(state);
+      if (window.KBPL_AUTH) KBPL_AUTH.syncCurrentPin();
+      toast("Rules saved!"); renderAll();
     }
     function saveTeams() {
       state.teams.forEach((t, i) => {

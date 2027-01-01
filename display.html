@@ -311,6 +311,7 @@
       <div class="progress-pill" id="progressPill">Sold <strong>0</strong> / 95</div>
       <div class="clock-pill" id="clockPill"></div>
       <div class="live-pill"><span class="live-dot"></span> LIVE</div>
+      <button type="button" class="btn btn-dark" style="padding:5px 10px;font-size:12px;border-radius:999px" onclick="if(window.KBPL_AUTH)KBPL_AUTH.lock()" title="Lock Display (Ctrl+Shift+L)">🔒</button>
     </div>
   </div>
 
@@ -324,6 +325,7 @@
   <script src="assets/data.js?v=27"></script>
   <script src="assets/firebase-config.js?v=19"></script>
   <script src="assets/engine.js?v=53"></script>
+  <script src="assets/auth-gate.js?v=1"></script>
   <script src="assets/fx.js?v=6"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0, lastBiddingWar = false;
