@@ -1251,80 +1251,72 @@
     }).join("");
 
     return `
-      <div class="ov-intro-layout">
-        <div class="ov-intro-main">
-          <div class="ov-intro-left">
-            <div class="ov-intro-banner">
-              <img class="ov-intro-banner-logo" src="assets/kbpl-logo.jpg" alt="${esc(leagueName)}" />
-              <div class="ov-intro-banner-text">
-                <div class="ov-intro-kicker">
-                  <span class="intro-live-dot"></span>
-                  <span>${esc(leagueName)} ${esc(season)} · GRAND INTRODUCTION${month ? ` · ${esc(month)}` : ""}</span>
-                </div>
-                <div class="ov-intro-banner-title">${esc(fullName)}</div>
+      <div class="ov-bcast-grid">
+        <div class="ov-cam-slot" id="slotFeed">
+          <div class="ov-cam-tab">
+            <span class="ov-cam-dot" style="background:#e53935;box-shadow:0 0 8px #e53935"></span>
+            <span>Live Feed</span>
+          </div>
+        </div>
+        <div class="ov-intro-col-right">
+          <div class="ov-intro-banner ov-intro-banner-side">
+            <img class="ov-intro-banner-logo" src="assets/kbpl-logo.jpg" alt="${esc(leagueName)}" />
+            <div class="ov-intro-banner-text">
+              <div class="ov-intro-kicker">
+                <span class="intro-live-dot"></span>
+                <span>${esc(leagueName)} ${esc(season)} · INTRO${month ? ` · ${esc(month)}` : ""}</span>
               </div>
-              <div class="ov-intro-prize-pill">
-                <span class="ov-intro-prize-lbl">PRIZE POOL</span>
-                <span class="ov-intro-prize-val">${esc(prizeLabel)}</span>
-              </div>
-            </div>
-            <div class="ov-intro-cam-stage">
-              <div class="ov-cam-slot ov-intro-cam-slot" id="slotFeed">
-                <div class="ov-cam-tab">
-                  <span class="ov-cam-dot" style="background:#e53935;box-shadow:0 0 8px #e53935"></span>
-                  <span>Live Feed</span>
-                </div>
-              </div>
+              <div class="ov-intro-banner-title ov-intro-side-title">${esc(fullName)}</div>
             </div>
           </div>
-          <div class="ov-intro-right">
-            <div class="ov-intro-spotlight-box">
-              <div class="ov-intro-box-head">
-                <span>👑 FRANCHISE &amp; OWNER SPOTLIGHT</span>
-                <span class="ov-intro-head-pill">${tStats.length} TEAMS</span>
-              </div>
-              <div class="intro-own-carousel">
-                ${buildIntroOwnerCards(tStats, esc)}
-              </div>
+          <div class="ov-intro-spotlight-box">
+            <div class="ov-intro-box-head">
+              <span>👑 FRANCHISE &amp; OWNER SPOTLIGHT</span>
+              <span class="ov-intro-head-pill">${tStats.length} TEAMS</span>
             </div>
-            <div class="ov-intro-info-box">
-              <div class="ov-intro-box-head">
-                <span>⚡ AUCTION HIGHLIGHTS</span>
-                <span class="ov-intro-head-pill">16:9 HD</span>
-              </div>
-              <div class="ov-intro-stats-grid">
-                ${stats.map((s) => `
-                  <div class="ov-intro-stat">
-                    <span class="ov-intro-stat-ico">${s.icon}</span>
-                    <div class="ov-intro-stat-val tnum">${esc(s.value)}</div>
-                    <div class="ov-intro-stat-lbl">${esc(s.label)}</div>
-                  </div>
-                `).join("")}
-              </div>
-              <div class="ov-intro-prizes-row">
-                ${prizeItems.map((pr, idx) => `
-                  <div class="ov-intro-pz-chip">
-                    <span>${cups[idx] || "🏆"}</span>
-                    <strong>${esc(pr.amount)}</strong>
-                  </div>
-                `).join("")}
-              </div>
+            <div class="intro-own-carousel">
+              ${buildIntroOwnerCards(tStats, esc)}
+            </div>
+          </div>
+          <div class="ov-intro-info-box">
+            <div class="ov-intro-box-head">
+              <span>⚡ AUCTION HIGHLIGHTS</span>
+              <span class="ov-intro-head-pill">${esc(prizeLabel)}</span>
+            </div>
+            <div class="ov-intro-stats-grid">
+              ${stats.map((s) => `
+                <div class="ov-intro-stat">
+                  <span class="ov-intro-stat-ico">${s.icon}</span>
+                  <div class="ov-intro-stat-val tnum">${esc(s.value)}</div>
+                  <div class="ov-intro-stat-lbl">${esc(s.label)}</div>
+                </div>
+              `).join("")}
+            </div>
+            <div class="ov-intro-prizes-row">
+              ${prizeItems.map((pr, idx) => `
+                <div class="ov-intro-pz-chip">
+                  <span>${cups[idx] || "🏆"}</span>
+                  <strong>${esc(pr.amount)}</strong>
+                </div>
+              `).join("")}
             </div>
           </div>
         </div>
-        <div class="ov-intro-ribbon">
-          <div class="ov-intro-rib-label">
-            <span>🏏</span>
-            <div>
-              <strong>${tStats.length} TEAMS</strong>
-              <small>&amp; OWNERS</small>
-            </div>
+      </div>
+      <div class="lower-third ov-intro-lower">
+        <div class="ov-intro-lower-brand">
+          <img src="assets/kbpl-logo.jpg" alt="${esc(leagueName)}" class="ov-intro-lower-logo" />
+          <div class="ov-intro-lower-meta">
+            <span class="kbpl-badge badge-gold">${esc(leagueName)} ${esc(season)}</span>
+            <div class="ov-intro-lower-title">Welcome to the Live Auction</div>
+            <div class="ov-intro-lower-sub">${tStats.length} Franchises · ${(state.players || []).length} Players · ${esc(prizeLabel)} + ${cupsCount} Cups</div>
           </div>
-          <div class="ov-intro-rib-viewport">
-            <div class="ov-intro-rib-track">
-              ${ribbonItems}
-              ${ribbonItems}
-            </div>
+        </div>
+        <div class="ov-intro-lower-divider"></div>
+        <div class="ov-intro-rib-viewport ov-intro-lower-rib">
+          <div class="ov-intro-rib-track">
+            ${ribbonItems}
+            ${ribbonItems}
           </div>
         </div>
       </div>

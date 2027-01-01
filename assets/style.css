@@ -2158,36 +2158,95 @@ body[data-fx-level="off"] .intro-team-chip {
   }
 }
 
-/* ---------- Overlay Introduction Layout (Exact 16:9 Live Feed + Animated Content) ---------- */
-.ov-intro-layout {
-  position: fixed;
-  left: clamp(14px, 1.5vw, 28px);
-  right: clamp(14px, 1.5vw, 28px);
-  top: clamp(50px, 5.8vh, 62px);
-  bottom: clamp(64px, 7vh, 74px);
+/* ---------- Overlay Introduction Layout (Reuses EXACT Live Auction #slotFeed & Lower-Third!) ---------- */
+.ov-intro-col-right {
   display: grid;
-  grid-template-rows: minmax(0, 1fr) clamp(86px, 11.2vh, 122px);
-  gap: clamp(10px, 1.2vh, 16px);
-  background: transparent !important;
-  pointer-events: none;
-}
-
-.ov-intro-main {
-  display: grid;
-  grid-template-columns: minmax(0, 2.08fr) minmax(300px, 1fr);
-  gap: clamp(12px, 1.25vw, 22px);
+  grid-template-rows: auto minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: clamp(8px, 1vh, 13px);
   min-width: 0;
   min-height: 0;
-  background: transparent !important;
+  pointer-events: auto;
 }
 
-.ov-intro-left {
+.ov-intro-banner-side {
+  padding: clamp(6px, 0.75vh, 9px) clamp(10px, 1vw, 14px);
+}
+
+.ov-intro-side-title {
+  font-size: clamp(13px, 1.15vw, 20px) !important;
+}
+
+/* Bottom Lower-Third Intro Ribbon (matches Live Auction player card box pixel-for-pixel!) */
+.ov-intro-lower {
+  gap: clamp(12px, 1.3vw, 20px) !important;
+  padding: clamp(8px, 1vh, 12px) clamp(12px, 1.2vw, 18px) !important;
+}
+
+.ov-intro-lower-brand {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  max-width: clamp(280px, 26vw, 440px);
+}
+
+.ov-intro-lower-logo {
+  height: calc(clamp(132px, 16.5vh, 178px) - 28px);
+  max-height: 118px;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2.5px solid var(--gold-bright);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.58), 0 0 22px rgba(244, 180, 0, 0.35);
+  flex-shrink: 0;
+}
+
+.ov-intro-lower-meta {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: clamp(8px, 1.1vh, 14px);
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.ov-intro-lower-title {
+  font-size: clamp(15px, 1.38vw, 24px);
+  font-weight: 900;
+  line-height: 1.08;
+  color: #fff6db;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ov-intro-lower-sub {
+  font-size: clamp(10.5px, 0.85vw, 14px);
+  font-weight: 700;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ov-intro-lower-divider {
+  width: 2px;
+  align-self: stretch;
+  margin: 8px 0;
+  background: linear-gradient(180deg, transparent, rgba(255, 217, 91, 0.65), transparent);
+  flex-shrink: 0;
+}
+
+.ov-intro-lower-rib {
+  flex: 1 1 0;
   min-width: 0;
-  min-height: 0;
-  background: transparent !important;
+  height: 100%;
+  display: flex;
+  align-items: center;
 }
 
 .ov-intro-banner {
@@ -2274,37 +2333,24 @@ body[data-fx-level="off"] .intro-team-chip {
   line-height: 1.05;
 }
 
-/* Strict 16:9 (1920x1080 proportion) Transparent Camera Stage */
-.ov-intro-cam-stage {
-  flex: 1 1 0;
-  min-width: 0;
-  min-height: 0;
-  container-type: size;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-top: 10px;
-  box-sizing: border-box;
-  background: transparent !important;
+.ov-intro-lower .ov-intro-rib-card {
+  height: calc(clamp(132px, 16.5vh, 178px) - 46px);
+  max-height: 112px;
+  min-width: clamp(230px, 17vw, 310px);
+  padding: clamp(8px, 1vh, 12px) clamp(12px, 1.1vw, 16px);
 }
 
-.ov-intro-cam-slot {
-  width: min(100cqw, 177.7778cqh) !important;
-  height: min(100cqh, 56.25cqw) !important;
-  min-height: 0 !important;
-  aspect-ratio: 16 / 9;
-  box-sizing: border-box;
-  background: transparent !important;
+.ov-intro-lower .ov-intro-rib-logo {
+  width: clamp(46px, 5.4vh, 68px);
+  height: clamp(46px, 5.4vh, 68px);
 }
 
-/* Right Column: Animated Owner Spotlight + Highlights */
-.ov-intro-right {
-  display: grid;
-  grid-template-rows: minmax(0, 1.38fr) minmax(0, 1fr);
-  gap: clamp(10px, 1.15vh, 14px);
-  min-width: 0;
-  min-height: 0;
-  pointer-events: auto;
+.ov-intro-lower .ov-intro-rib-team {
+  font-size: clamp(12.5px, 0.98vw, 16px);
+}
+
+.ov-intro-lower .ov-intro-rib-owner {
+  font-size: clamp(11px, 0.82vw, 13.5px);
 }
 
 .ov-intro-spotlight-box,
