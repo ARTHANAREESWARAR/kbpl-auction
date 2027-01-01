@@ -858,7 +858,6 @@
   <script src="assets/data.js?v=27"></script>
   <script src="assets/firebase-config.js?v=15"></script>
   <script src="assets/engine.js?v=53"></script>
-  <script src="assets/auth-gate.js?v=1"></script>
   <script src="assets/fx.js?v=6"></script>
   <script>
     let lastPlayerSeq = -1, lastBidSeq = -1, lastPhase = "", lastMode = "", lastBidVal = 0, lastBiddingWar = false;
@@ -1004,10 +1003,6 @@
 
     window.addEventListener("resize", () => syncCutoutMask(window._showLiveCams !== false));
     window.addEventListener("scroll", () => syncCutoutMask(window._showLiveCams !== false), { passive: true });
-    window.addEventListener("kbpl:unlocked", () => {
-      syncCutoutMask(window._showLiveCams !== false);
-      requestAnimationFrame(() => syncCutoutMask(window._showLiveCams !== false));
-    });
 
     // Live VDO.Ninja / Webcam embeds (?cam1=ID&cam2=ID; Auctioneer cam1 audio is ON by default!)
     // Audio modes: ?audio=1|on|cam1 (default: cam1 ON), ?audio=both (cam1+cam2 ON), ?audio=2|cam2 (cam2 ON), ?audio=0|off (mute all), ?cam2audio=1 (enable cam2 mic)

@@ -276,7 +276,7 @@
           <button type="submit" class="kbpl-auth-btn" id="kbplAuthSubmit">🔓 Unlock Access</button>
         </form>
         <div class="kbpl-auth-err" id="kbplAuthErr"></div>
-        <div class="kbpl-auth-foot">Stays unlocked on this device until you lock it (or press Ctrl+Shift+L).<br/>In OBS Studio: right-click Overlay → Interact → enter password once.</div>
+        <div class="kbpl-auth-foot">Stays unlocked on this device until you click Lock (or press Ctrl+Shift+L).</div>
       </div>
     `;
     document.body.appendChild(wrap);
