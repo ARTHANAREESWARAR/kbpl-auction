@@ -1240,13 +1240,28 @@
 
     const ribbonItems = tStats.map((t) => {
       const owners = getTeamOwners(t);
+      const isMulti = owners.length > 1;
       const ownerDisplay = String(t.owner || owners.map((o) => o.name).filter(Boolean).join(" & ") || "Owner TBA").trim();
+      const avatarHTML = owners.length
+        ? owners.slice(0, 2).map((o, oi) => {
+            const ini = initials(o.name || t.name);
+            const alt = esc(o.name || "Owner");
+            const cls = isMulti ? `ov-intro-rib-own-img is-multi idx-${oi}` : "ov-intro-rib-own-img";
+            return o.photoUrl
+              ? `<span class="${cls}" style="border-color:${t.color}"><img src="${o.photoUrl}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="this.parentNode.innerHTML='<span class=\\'own-initials\\' style=\\'font-size:16px\\'>${ini}</span>';" /></span>`
+              : `<span class="${cls} own-photo-empty" style="border-color:${t.color}"><span class="own-initials" style="font-size:16px">${ini}</span></span>`;
+          }).join("")
+        : `<span class="ov-intro-rib-own-img own-photo-empty" style="border-color:${t.color}"><span class="own-initials" style="font-size:16px">${initials(t.name)}</span></span>`;
+
       return `
         <div class="ov-intro-rib-card team-clickable" onclick="if(window.KBPL_openTeamSquad)KBPL_openTeamSquad('${t.id}')" style="--tc:${t.color}" title="${esc(t.name)} — ${esc(ownerDisplay)}">
-          <div class="ov-intro-rib-logo">${renderTeamLogoHTML(t, "", 0)}</div>
+          <div class="ov-intro-rib-media${isMulti ? " is-multi" : ""}">
+            ${avatarHTML}
+            <span class="ov-intro-rib-logo-badge" style="border-color:${t.color}">${renderTeamLogoHTML(t, "", 0)}</span>
+          </div>
           <div class="ov-intro-rib-info">
-            <div class="ov-intro-rib-team">${esc(t.name)}</div>
             <div class="ov-intro-rib-owner">👑 ${esc(ownerDisplay)}</div>
+            <div class="ov-intro-rib-team">${esc(t.name)}</div>
           </div>
           <span class="ov-intro-rib-code" style="background:${t.color};color:${getContrastText(t.color)}">${esc(t.code)}</span>
         </div>
@@ -1316,7 +1331,7 @@
           <img src="assets/kbpl-logo.jpg" alt="${esc(leagueName)}" class="ov-intro-lower-logo" />
           <div class="ov-intro-lower-meta">
             <span class="kbpl-badge badge-gold">${esc(leagueName)} ${esc(season)}</span>
-            <div class="ov-intro-lower-title">Welcome to the Live Auction</div>
+            <div class="ov-intro-lower-title">Grand Live Auction</div>
             <div class="ov-intro-lower-sub">${tStats.length} Franchises · ${(state.players || []).length} Players · ${esc(prizeLabel)} + ${cupsCount} Cups</div>
           </div>
         </div>
