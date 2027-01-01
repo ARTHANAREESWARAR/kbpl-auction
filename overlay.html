@@ -1022,7 +1022,7 @@
     const cam1Audio = !muteAll && !["2", "cam2"].includes(audioParam);
     const cam2Audio = !muteAll && (["both", "all", "2", "cam2"].includes(audioParam) || ["1", "true", "on"].includes((_params.get("cam2audio") || "").trim().toLowerCase()));
 
-    function mountCam(elId, viewId, muted) {
+    function mountCam(elId, viewId, muted, width = 1280, height = 720) {
       const box = document.getElementById(elId);
       if (!box || !viewId) return;
       const lower = viewId.toLowerCase();
@@ -1060,7 +1060,7 @@
             }
           });
         };
-        const videoConstraints = { width: { ideal: 1280 }, height: { ideal: 720 } };
+        const videoConstraints = { width: { ideal: width }, height: { ideal: height } };
         const audioConstraints = muted ? false : { echoCancellation: true, noiseSuppression: true, autoGainControl: true };
         navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: audioConstraints })
           .then((stream) => attachStream(stream, !muted && stream.getAudioTracks().length > 0))
@@ -1081,8 +1081,8 @@
       const src = `https://vdo.ninja/?view=${encodeURIComponent(viewId)}&cleanoutput&cover&transparent&autostart${muted ? "&speakermute&noaudio" : ""}`;
       box.innerHTML = `<div class="ov-cam-connecting">Waiting for camera stream…<span>ID: ${viewId}</span></div><iframe class="ov-cam-iframe" src="${src}" allow="autoplay; fullscreen; picture-in-picture; camera; microphone; display-capture"></iframe>`;
     }
-    mountCam("cam1Media", cam1Id, !cam1Audio);
-    mountCam("cam2Media", cam2Id, !cam2Audio);
+    mountCam("cam1Media", cam1Id, !cam1Audio, 1280, 720);
+    mountCam("cam2Media", cam2Id, !cam2Audio, 1920, 1080);
 
     function setLayersVisible(showBackdrop, showCams) {
       const bg = document.getElementById("backdropLayer");
