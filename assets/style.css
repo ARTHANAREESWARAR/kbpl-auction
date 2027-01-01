@@ -2161,7 +2161,7 @@ body[data-fx-level="off"] .intro-team-chip {
 /* ---------- Overlay Introduction Layout (Reuses EXACT Live Auction #slotFeed & Lower-Third!) ---------- */
 .ov-intro-col-right {
   display: grid;
-  grid-template-rows: auto minmax(0, 1.55fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   gap: clamp(8px, 1vh, 13px);
   min-width: 0;
   min-height: 0;
@@ -2431,13 +2431,68 @@ body[data-fx-level="off"] .intro-team-chip {
 .intro-own-photo-single {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px 8px 0;
+  box-sizing: border-box;
 }
 
-.intro-own-photo-single img {
+.intro-own-bg-blur {
+  position: absolute;
+  inset: -14%;
+  width: 128% !important;
+  height: 128% !important;
+  object-fit: cover !important;
+  filter: blur(22px) saturate(1.25) brightness(0.45);
+  transform: scale(1.06);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intro-own-fg {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  display: block;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.72));
+  animation: introOwnerFloat 4s ease-in-out infinite;
+}
+
+@keyframes introOwnerFloat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.028); }
+}
+
+.intro-own-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 45%, transparent 48%, rgba(8, 3, 18, 0.45) 100%),
+    linear-gradient(180deg, rgba(10, 4, 22, 0.24) 0%, transparent 24%, transparent 78%, rgba(10, 4, 22, 0.7) 100%);
+}
+
+.intro-own-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  z-index: 4;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--tc, #f4b400), #ffe588);
+  box-shadow: 0 0 10px var(--tc, #f4b400);
+  animation: introProgressSweep 4s linear var(--intro-off, 0s) infinite;
+}
+
+@keyframes introProgressSweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .intro-own-photo-split {
@@ -2445,8 +2500,8 @@ body[data-fx-level="off"] .intro-team-chip {
   inset: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2px;
-  background: rgba(255, 217, 91, 0.3);
+  gap: 3px;
+  background: linear-gradient(180deg, rgba(255, 217, 91, 0.45), rgba(255, 217, 91, 0.15));
 }
 
 .intro-own-split-cell {
@@ -2454,27 +2509,45 @@ body[data-fx-level="off"] .intro-team-chip {
   overflow: hidden;
   min-width: 0;
   min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 6px 4px 0;
+  box-sizing: border-box;
   background: #140826;
 }
 
-.intro-own-split-cell img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.intro-own-split-cell .intro-own-fg {
+  object-fit: contain !important;
+  object-position: center bottom !important;
 }
 
 .intro-own-split-tag {
   position: absolute;
-  left: 6px;
-  bottom: 6px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(8, 3, 18, 0.86);
-  border: 1px solid rgba(255, 217, 91, 0.55);
+  left: 50%;
+  bottom: 8px;
+  transform: translateX(-50%);
+  z-index: 4;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(8, 3, 18, 0.9);
+  border: 1px solid rgba(255, 217, 91, 0.65);
   color: #fff6db;
   font-size: 10.5px;
   font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.intro-own-code {
+  flex-shrink: 0;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1.5px solid var(--tc, var(--gold-bright));
+  font-size: clamp(10.5px, 0.78vw, 13px);
+  font-weight: 900;
+  letter-spacing: 0.9px;
 }
 
 .intro-own-role {
@@ -2556,41 +2629,61 @@ body[data-fx-level="off"] .intro-team-chip {
   text-overflow: ellipsis;
 }
 
-/* Auction Highlights Grid */
+/* Auction Highlights Grid — crisp horizontal tiles, zero overlap at any height */
 .ov-intro-stats-grid {
-  flex: 1 1 0;
-  min-height: 0;
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  gap: clamp(6px, 0.65vw, 9px);
-  padding: clamp(8px, 0.95vh, 12px);
+  gap: clamp(7px, 0.7vw, 10px);
+  padding: clamp(9px, 1.05vh, 12px) clamp(10px, 0.9vw, 13px) clamp(7px, 0.85vh, 10px);
 }
 
 .ov-intro-stat {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  justify-content: center;
-  text-align: center;
+  justify-content: flex-start;
+  gap: clamp(6px, 0.65vw, 10px);
+  text-align: left;
   border-radius: 10px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 217, 91, 0.24);
-  padding: 4px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.025));
+  border: 1px solid rgba(255, 217, 91, 0.28);
+  padding: clamp(6px, 0.85vh, 10px) clamp(8px, 0.75vw, 11px);
   min-width: 0;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .ov-intro-stat-ico {
-  font-size: clamp(14px, 1.2vw, 20px);
-  line-height: 1.1;
+  font-size: clamp(16px, 1.35vw, 22px);
+  line-height: 1;
+  width: clamp(28px, 2.4vw, 38px);
+  height: clamp(28px, 2.4vw, 38px);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(244, 180, 0, 0.14);
+  border: 1px solid rgba(255, 217, 91, 0.28);
+}
+
+.ov-intro-stat-body {
+  min-width: 0;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .ov-intro-stat-val {
-  font-size: clamp(13px, 1.15vw, 19px);
+  font-size: clamp(13px, 1.08vw, 18px);
   font-weight: 900;
   color: var(--gold-bright);
-  line-height: 1.1;
-  margin-top: 2px;
+  line-height: 1.08;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ov-intro-stat-lbl {
@@ -2598,28 +2691,59 @@ body[data-fx-level="off"] .intro-team-chip {
   font-weight: 800;
   color: var(--muted);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-top: 1px;
+  letter-spacing: 0.45px;
+  line-height: 1.1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .ov-intro-prizes-row {
-  flex-shrink: 0;
+  flex: 0 0 auto;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  padding: 0 clamp(8px, 0.85vw, 12px) clamp(8px, 0.95vh, 11px);
+  gap: clamp(6px, 0.6vw, 9px);
+  padding: 0 clamp(10px, 0.9vw, 13px) clamp(9px, 1.05vh, 12px);
 }
 
 .ov-intro-pz-chip {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  padding: 4px 6px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(244, 180, 0, 0.16), rgba(142, 36, 170, 0.18));
-  border: 1px solid rgba(255, 217, 91, 0.38);
-  font-size: clamp(10px, 0.72vw, 12.5px);
+  gap: clamp(5px, 0.5vw, 8px);
+  padding: clamp(5px, 0.65vh, 7px) clamp(6px, 0.55vw, 9px);
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(244, 180, 0, 0.18), rgba(142, 36, 170, 0.2));
+  border: 1px solid rgba(255, 217, 91, 0.42);
+  color: #fff6db;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ov-intro-pz-cup {
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.ov-intro-pz-txt {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  min-width: 0;
+}
+
+.ov-intro-pz-txt small {
+  font-size: clamp(8px, 0.52vw, 9.5px);
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ov-intro-pz-txt strong {
+  font-size: clamp(10.5px, 0.78vw, 13.5px);
+  font-weight: 900;
   color: #fff6db;
   white-space: nowrap;
 }
@@ -2674,6 +2798,8 @@ body[data-fx-level="off"] .intro-team-chip {
   overflow: hidden;
   display: flex;
   align-items: center;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3.5%, #000 96.5%, transparent 100%);
 }
 
 .ov-intro-rib-track {
@@ -2788,7 +2914,9 @@ body[data-fx-level="off"] .intro-team-chip {
   height: 100%;
 }
 
-body[data-fx-level="off"] .ov-intro-rib-track {
+body[data-fx-level="off"] .ov-intro-rib-track,
+body[data-fx-level="off"] .intro-own-fg,
+body[data-fx-level="off"] .intro-own-progress {
   animation: none !important;
 }
 body[data-fx-level="off"] .intro-own-slide {

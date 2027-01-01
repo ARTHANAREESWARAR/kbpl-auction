@@ -1171,7 +1171,7 @@
               const ini = initials(o.name || t.name);
               const alt = esc(o.name || "Co-owner");
               return o.photoUrl
-                ? `<div class="intro-own-split-cell"><img src="${o.photoUrl}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" /><span class="intro-own-split-tag">${esc(o.name)}</span></div>`
+                ? `<div class="intro-own-split-cell"><img class="intro-own-bg-blur" src="${o.photoUrl}" alt="" aria-hidden="true" loading="eager" decoding="async" referrerpolicy="no-referrer" /><img class="intro-own-fg" src="${o.photoUrl}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" /><span class="intro-own-split-tag">${esc(o.name)}</span></div>`
                 : `<div class="intro-own-split-cell own-photo-empty"><span class="own-initials">${ini}</span><span class="intro-own-split-tag">${esc(o.name)}</span></div>`;
             }).join("")}
           </div>
@@ -1181,7 +1181,7 @@
         const ini = initials(o.name || t.name);
         const alt = esc(o.name || "Owner");
         photoHTML = o.photoUrl
-          ? `<div class="intro-own-photo-single"><img src="${o.photoUrl}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" /></div>`
+          ? `<div class="intro-own-photo-single"><img class="intro-own-bg-blur" src="${o.photoUrl}" alt="" aria-hidden="true" loading="eager" decoding="async" referrerpolicy="no-referrer" /><img class="intro-own-fg" src="${o.photoUrl}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" /></div>`
           : `<div class="intro-own-photo-single own-photo-empty"><span class="own-initials">${ini}</span></div>`;
       }
 
@@ -1189,9 +1189,11 @@
         <div class="intro-own-slide" style="--tc:${t.color};--intro-dur:${durSec}s;--intro-off:${delaySec}s">
           <div class="intro-own-media">
             ${photoHTML}
+            <div class="intro-own-vignette"></div>
             <span class="intro-own-role">👑 ${roleLabel}</span>
             <span class="intro-own-idx">${i + 1} / ${total}</span>
             <div class="own-sheen"></div>
+            <div class="intro-own-progress"></div>
           </div>
           <div class="intro-own-foot">
             <div class="intro-own-logo" style="border-color:${t.color};box-shadow:0 0 14px ${t.color}88">
@@ -1201,6 +1203,7 @@
               <div class="intro-own-name">${esc(ownerDisplay)}</div>
               <div class="intro-own-team" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">${esc(t.name)}</div>
             </div>
+            <span class="intro-own-code" style="border-color:${t.color};color:${t.color}">${esc(t.code)}</span>
           </div>
         </div>
       `;
@@ -1287,16 +1290,21 @@
               ${stats.map((s) => `
                 <div class="ov-intro-stat">
                   <span class="ov-intro-stat-ico">${s.icon}</span>
-                  <div class="ov-intro-stat-val tnum">${esc(s.value)}</div>
-                  <div class="ov-intro-stat-lbl">${esc(s.label)}</div>
+                  <div class="ov-intro-stat-body">
+                    <div class="ov-intro-stat-val tnum">${esc(s.value)}</div>
+                    <div class="ov-intro-stat-lbl">${esc(s.label)}</div>
+                  </div>
                 </div>
               `).join("")}
             </div>
             <div class="ov-intro-prizes-row">
               ${prizeItems.map((pr, idx) => `
                 <div class="ov-intro-pz-chip">
-                  <span>${cups[idx] || "🏆"}</span>
-                  <strong>${esc(pr.amount)}</strong>
+                  <span class="ov-intro-pz-cup">${cups[idx] || "🏆"}</span>
+                  <div class="ov-intro-pz-txt">
+                    <small>${idx === 0 ? "1st" : idx === 1 ? "2nd" : idx === 2 ? "3rd" : `${idx + 1}th`}</small>
+                    <strong>${esc(pr.amount)}</strong>
+                  </div>
                 </div>
               `).join("")}
             </div>
