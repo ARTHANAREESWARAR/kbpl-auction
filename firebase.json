@@ -1,5 +1,25 @@
 {
   "database": {
     "rules": "database.rules.json"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "database.rules.json",
+      "auction_state.json",
+      "server.py",
+      "start_kbpl.bat",
+      "README.md",
+      "*.tmp",
+      "__pycache__/**",
+      ".git",
+      ".git/**",
+      ".firebase",
+      ".firebase/**",
+      "**/.*",
+      "**/.*/**",
+      "**/node_modules/**"
+    ]
   }
 }

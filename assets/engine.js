@@ -6,7 +6,7 @@
   const FB_SDK_VERSION = "10.14.1";
   const channel = "BroadcastChannel" in window ? new BroadcastChannel(CHANNEL_NAME) : null;
   const IS_HTTP = location.protocol === "http:" || location.protocol === "https:";
-  const IS_STATIC_HOST = location.hostname.endsWith("github.io");
+  const IS_STATIC_HOST = /(?:github\.io|web\.app|firebaseapp\.com)$/i.test(location.hostname);
   let _syncOnline = false;
   let _hasPulledServer = false;
   let _pendingPushes = 0;

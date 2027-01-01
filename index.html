@@ -274,7 +274,7 @@
 
   <script src="assets/data.js?v=25"></script>
   <script src="assets/firebase-config.js"></script>
-  <script src="assets/engine.js?v=37"></script>
+  <script src="assets/engine.js?v=54"></script>
   <script>
     const state = KBPL.loadState();
     const sold = state.players.filter(p => p.status === "Sold").length;
@@ -347,7 +347,7 @@
         if (st.databaseURL) renderCloudLinks(st);
       });
       KBPL.subscribe(() => { });
-    } else if (location.hostname.endsWith("github.io")) {
+    } else if (/(?:github\.io|web\.app|firebaseapp\.com)$/i.test(location.hostname)) {
       document.getElementById("wifiBox").style.display = "none";
     } else {
       fetch("/api/info", { cache: "no-store" })

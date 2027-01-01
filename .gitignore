@@ -1,5 +1,6 @@
 auction_state.json
 *.tmp
 __pycache__/
+.firebase/
 .DS_Store
 Thumbs.db
