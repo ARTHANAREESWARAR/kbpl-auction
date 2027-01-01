@@ -1230,12 +1230,10 @@
             <div class="intro-fran-info">
               <div class="intro-fran-badges">
                 <span class="intro-fran-chip">🏟️ FRANCHISE #${i + 1}</span>
+                <span class="intro-fran-chip is-code" style="background:${t.color};border-color:${t.color};color:${textCol}">${esc(t.code)}</span>
                 <span class="intro-fran-chip is-count">${i + 1} / ${total}</span>
               </div>
               <div class="intro-fran-name">${esc(t.name)}</div>
-              <div class="intro-fran-code-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
-                ${esc(t.code)} · SEASON 1 FRANCHISE
-              </div>
               <div class="intro-fran-stats">
                 <div class="intro-fran-pill">
                   <small>PURSE</small>
@@ -1246,7 +1244,7 @@
                   <strong>${t.squadCount} / ${maxSq}</strong>
                 </div>
                 <div class="intro-fran-pill">
-                  <small>BASE BID</small>
+                  <small>BASE</small>
                   <strong>${formatPts(rules.basePoints || 1000)}</strong>
                 </div>
               </div>

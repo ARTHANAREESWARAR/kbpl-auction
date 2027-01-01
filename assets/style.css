@@ -3010,8 +3010,8 @@ body[data-fx-level="off"] .intro-own-slide:first-child {
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: clamp(14px, 1.5vw, 24px);
-  padding: clamp(12px, 1.6vh, 20px) clamp(14px, 1.4vw, 22px);
+  gap: clamp(12px, 1.4vw, 22px);
+  padding: clamp(6px, 1vh, 16px) clamp(12px, 1.3vw, 20px) clamp(9px, 1.1vh, 16px);
   box-sizing: border-box;
   overflow: hidden;
   background: radial-gradient(circle at 26% 50%, color-mix(in srgb, var(--tc, #f4b400) 34%, #1d0c35), #0b0416 84%);
@@ -3097,26 +3097,32 @@ body[data-fx-level="off"] .intro-own-slide:first-child {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: clamp(5px, 0.85vh, 10px);
+  gap: clamp(5px, 0.85vh, 11px);
 }
 
 .intro-fran-badges {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: nowrap;
 }
 
 .intro-fran-chip {
-  padding: 2px 10px;
+  padding: 2px 9px;
   border-radius: 999px;
-  background: rgba(12, 4, 24, 0.85);
+  background: rgba(12, 4, 24, 0.86);
   border: 1px solid rgba(255, 217, 91, 0.6);
   color: var(--gold-bright);
-  font-size: clamp(9px, 0.66vw, 11px);
+  font-size: clamp(8.5px, 0.62vw, 10.5px);
   font-weight: 900;
-  letter-spacing: 0.7px;
+  letter-spacing: 0.65px;
+  line-height: 1.25;
   white-space: nowrap;
+}
+
+.intro-fran-chip.is-code {
+  letter-spacing: 0.8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 
 .intro-fran-chip.is-count {
@@ -3125,13 +3131,13 @@ body[data-fx-level="off"] .intro-own-slide:first-child {
 }
 
 .intro-fran-name {
-  font-size: clamp(18px, 1.85vw, 32px);
+  font-size: clamp(16px, 1.65vw, 30px);
   font-weight: 900;
   color: #fff8e1;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   text-align: left;
-  line-height: 1.05;
+  line-height: 1.08;
   max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
@@ -3139,49 +3145,38 @@ body[data-fx-level="off"] .intro-own-slide:first-child {
   text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
 }
 
-.intro-fran-code-bar {
-  padding: 3px 13px;
-  border-radius: 999px;
-  font-size: clamp(9.5px, 0.7vw, 12px);
-  font-weight: 900;
-  letter-spacing: 0.9px;
-  text-transform: uppercase;
-  white-space: nowrap;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
 .intro-fran-stats {
   width: 100%;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(6px, 0.55vw, 9px);
-  margin-top: 2px;
+  gap: clamp(5px, 0.55vw, 9px);
 }
 
 .intro-fran-pill {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 1px;
-  padding: clamp(4px, 0.65vh, 8px) 6px;
-  border-radius: 9px;
-  background: rgba(10, 4, 22, 0.74);
-  border: 1px solid color-mix(in srgb, var(--tc, #f4b400) 52%, rgba(255, 255, 255, 0.14));
+  gap: clamp(4px, 0.4vw, 7px);
+  padding: clamp(4px, 0.6vh, 8px) clamp(5px, 0.55vw, 9px);
+  border-radius: 8px;
+  background: rgba(10, 4, 22, 0.78);
+  border: 1px solid color-mix(in srgb, var(--tc, #f4b400) 56%, rgba(255, 255, 255, 0.14));
   min-width: 0;
+  overflow: hidden;
 }
 
 .intro-fran-pill small {
-  font-size: clamp(8px, 0.54vw, 9.5px);
+  font-size: clamp(8px, 0.52vw, 9.5px);
   font-weight: 800;
   color: var(--muted);
-  letter-spacing: 0.65px;
+  letter-spacing: 0.5px;
   text-transform: uppercase;
   white-space: nowrap;
 }
 
 .intro-fran-pill strong {
-  font-size: clamp(11.5px, 0.92vw, 15.5px);
+  font-size: clamp(11px, 0.85vw, 15px);
   font-weight: 900;
   color: var(--gold-bright);
   font-variant-numeric: tabular-nums;
