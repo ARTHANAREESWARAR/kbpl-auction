@@ -2157,3 +2157,607 @@ body[data-fx-level="off"] .intro-team-chip {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* ---------- Overlay Introduction Layout (Exact 16:9 Live Feed + Animated Content) ---------- */
+.ov-intro-layout {
+  position: fixed;
+  left: clamp(14px, 1.5vw, 28px);
+  right: clamp(14px, 1.5vw, 28px);
+  top: clamp(50px, 5.8vh, 62px);
+  bottom: clamp(64px, 7vh, 74px);
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) clamp(86px, 11.2vh, 122px);
+  gap: clamp(10px, 1.2vh, 16px);
+  background: transparent !important;
+  pointer-events: none;
+}
+
+.ov-intro-main {
+  display: grid;
+  grid-template-columns: minmax(0, 2.08fr) minmax(300px, 1fr);
+  gap: clamp(12px, 1.25vw, 22px);
+  min-width: 0;
+  min-height: 0;
+  background: transparent !important;
+}
+
+.ov-intro-left {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.1vh, 14px);
+  min-width: 0;
+  min-height: 0;
+  background: transparent !important;
+}
+
+.ov-intro-banner {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1vw, 16px);
+  padding: clamp(7px, 0.9vh, 11px) clamp(12px, 1.2vw, 18px);
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(38, 12, 72, 0.95) 0%, rgba(20, 6, 40, 0.96) 62%, rgba(56, 22, 92, 0.95) 100%);
+  border: 1.5px solid rgba(255, 217, 91, 0.52);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+
+.ov-intro-banner-logo {
+  width: clamp(42px, 4.4vh, 58px);
+  height: clamp(42px, 4.4vh, 58px);
+  border-radius: 12px;
+  object-fit: cover;
+  border: 2px solid var(--gold-bright);
+  box-shadow: 0 0 18px rgba(244, 180, 0, 0.45);
+  flex-shrink: 0;
+}
+
+.ov-intro-banner-text {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ov-intro-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--gold-bright);
+  font-size: clamp(9.5px, 0.72vw, 12px);
+  font-weight: 900;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ov-intro-banner-title {
+  font-size: clamp(16px, 1.65vw, 28px);
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: linear-gradient(180deg, #fff9e3 0%, #ffe07d 58%, #e0a518 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ov-intro-prize-pill {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 5px 12px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(244, 180, 0, 0.24), rgba(244, 180, 0, 0.08));
+  border: 1.5px solid rgba(255, 217, 91, 0.65);
+}
+
+.ov-intro-prize-lbl {
+  font-size: clamp(8.5px, 0.58vw, 10px);
+  font-weight: 800;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+.ov-intro-prize-val {
+  font-size: clamp(14px, 1.25vw, 21px);
+  font-weight: 900;
+  color: var(--gold-bright);
+  line-height: 1.05;
+}
+
+/* Strict 16:9 (1920x1080 proportion) Transparent Camera Stage */
+.ov-intro-cam-stage {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 10px;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+
+.ov-intro-cam-slot {
+  width: min(100cqw, 177.7778cqh) !important;
+  height: min(100cqh, 56.25cqw) !important;
+  min-height: 0 !important;
+  aspect-ratio: 16 / 9;
+  box-sizing: border-box;
+  background: transparent !important;
+}
+
+/* Right Column: Animated Owner Spotlight + Highlights */
+.ov-intro-right {
+  display: grid;
+  grid-template-rows: minmax(0, 1.38fr) minmax(0, 1fr);
+  gap: clamp(10px, 1.15vh, 14px);
+  min-width: 0;
+  min-height: 0;
+  pointer-events: auto;
+}
+
+.ov-intro-spotlight-box,
+.ov-intro-info-box {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid rgba(255, 217, 91, 0.55);
+  background: linear-gradient(180deg, rgba(30, 10, 56, 0.96) 0%, rgba(12, 4, 24, 0.98) 100%);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+}
+
+.ov-intro-box-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(6px, 0.85vh, 9px) clamp(10px, 0.9vw, 14px);
+  background: linear-gradient(90deg, rgba(244, 180, 0, 0.28), rgba(142, 36, 170, 0.34));
+  border-bottom: 1.5px solid rgba(255, 217, 91, 0.38);
+  font-size: clamp(10px, 0.78vw, 12.5px);
+  font-weight: 900;
+  color: #fff6db;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+
+.ov-intro-head-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(244, 180, 0, 0.22);
+  border: 1px solid rgba(255, 217, 91, 0.65);
+  color: var(--gold-bright);
+  font-size: clamp(9px, 0.64vw, 10.5px);
+  letter-spacing: 0.8px;
+  flex-shrink: 0;
+}
+
+/* CSS-only Auto-Cycling Owner Spotlight (4s per team, 8 teams = 32s loop) */
+.intro-own-carousel {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.intro-own-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateX(18px) scale(0.985);
+  pointer-events: none;
+  animation: introOwnerCycle var(--intro-dur, 32s) cubic-bezier(0.25, 0.8, 0.25, 1) var(--intro-off, 0s) infinite;
+}
+
+@keyframes introOwnerCycle {
+  0%      { opacity: 0; transform: translateX(22px) scale(0.97); z-index: 1; }
+  2.2%    { opacity: 1; transform: translateX(0) scale(1); z-index: 2; }
+  10.8%   { opacity: 1; transform: translateX(0) scale(1); z-index: 2; }
+  13.2%   { opacity: 0; transform: translateX(-22px) scale(0.97); z-index: 1; }
+  100%    { opacity: 0; transform: translateX(-22px) scale(0.97); z-index: 0; }
+}
+
+.intro-own-media {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--tc, #f4b400) 36%, #1e0c36), #0a0414 90%);
+}
+
+.intro-own-photo-single {
+  position: absolute;
+  inset: 0;
+}
+
+.intro-own-photo-single img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-own-photo-split {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  background: rgba(255, 217, 91, 0.3);
+}
+
+.intro-own-split-cell {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+  background: #140826;
+}
+
+.intro-own-split-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-own-split-tag {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgba(8, 3, 18, 0.86);
+  border: 1px solid rgba(255, 217, 91, 0.55);
+  color: #fff6db;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+.intro-own-role {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(12, 4, 24, 0.86);
+  border: 1px solid rgba(255, 217, 91, 0.65);
+  color: var(--gold-bright);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  z-index: 3;
+}
+
+.intro-own-idx {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(12, 4, 24, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  z-index: 3;
+}
+
+.intro-own-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(7px, 0.9vh, 10px) clamp(10px, 0.9vw, 13px);
+  background: linear-gradient(180deg, rgba(18, 8, 36, 0.98), rgba(9, 4, 19, 1));
+  border-top: 2px solid color-mix(in srgb, var(--tc, #f4b400) 70%, rgba(255, 255, 255, 0.16));
+}
+
+.intro-own-logo {
+  width: clamp(38px, 4.2vh, 52px);
+  height: clamp(38px, 4.2vh, 52px);
+  border-radius: 50%;
+  border: 2px solid var(--tc, var(--gold-bright));
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #120624;
+}
+
+.intro-own-meta {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.intro-own-name {
+  font-size: clamp(13px, 1.1vw, 19px);
+  font-weight: 900;
+  color: #fff6db;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.08;
+}
+
+.intro-own-team {
+  padding: 2px 9px;
+  border-radius: 6px;
+  font-size: clamp(9.5px, 0.72vw, 12px);
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Auction Highlights Grid */
+.ov-intro-stats-grid {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: clamp(6px, 0.65vw, 9px);
+  padding: clamp(8px, 0.95vh, 12px);
+}
+
+.ov-intro-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 217, 91, 0.24);
+  padding: 4px;
+  min-width: 0;
+}
+
+.ov-intro-stat-ico {
+  font-size: clamp(14px, 1.2vw, 20px);
+  line-height: 1.1;
+}
+
+.ov-intro-stat-val {
+  font-size: clamp(13px, 1.15vw, 19px);
+  font-weight: 900;
+  color: var(--gold-bright);
+  line-height: 1.1;
+  margin-top: 2px;
+}
+
+.ov-intro-stat-lbl {
+  font-size: clamp(8.5px, 0.58vw, 10px);
+  font-weight: 800;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 1px;
+}
+
+.ov-intro-prizes-row {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 clamp(8px, 0.85vw, 12px) clamp(8px, 0.95vh, 11px);
+}
+
+.ov-intro-pz-chip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, rgba(244, 180, 0, 0.16), rgba(142, 36, 170, 0.18));
+  border: 1px solid rgba(255, 217, 91, 0.38);
+  font-size: clamp(10px, 0.72vw, 12.5px);
+  color: #fff6db;
+  white-space: nowrap;
+}
+
+/* Bottom Animated 8-Team & Owner Ribbon */
+.ov-intro-ribbon {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 217, 91, 0.55);
+  background: linear-gradient(90deg, rgba(24, 8, 46, 0.96), rgba(14, 5, 28, 0.97));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+
+.ov-intro-rib-label {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 clamp(12px, 1.2vw, 20px);
+  background: linear-gradient(180deg, #fff1c2 0%, #f1cf77 52%, #d6aa45 100%);
+  color: #1c082f;
+  font-size: clamp(11px, 0.85vw, 14px);
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.ov-intro-rib-label > span {
+  font-size: clamp(18px, 1.6vw, 26px);
+}
+
+.ov-intro-rib-label strong {
+  display: block;
+  font-weight: 900;
+}
+
+.ov-intro-rib-label small {
+  display: block;
+  font-size: 0.78em;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.ov-intro-rib-viewport {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.ov-intro-rib-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  width: max-content;
+  will-change: transform;
+  animation: introRibbonScroll 30s linear infinite;
+}
+
+.ov-intro-rib-viewport:hover .ov-intro-rib-track {
+  animation-play-state: paused;
+}
+
+@keyframes introRibbonScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ov-intro-rib-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(6px, 0.9vh, 10px) clamp(10px, 1vw, 14px);
+  border-radius: 12px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--tc, #f4b400) 24%, rgba(28, 10, 52, 0.96)), rgba(10, 4, 22, 0.96));
+  border: 1.5px solid color-mix(in srgb, var(--tc, #f4b400) 70%, rgba(255, 255, 255, 0.14));
+  flex-shrink: 0;
+  min-width: clamp(210px, 16vw, 290px);
+}
+
+.ov-intro-rib-logo {
+  width: clamp(38px, 4.4vh, 54px);
+  height: clamp(38px, 4.4vh, 54px);
+  border-radius: 50%;
+  border: 2px solid var(--tc, var(--gold-bright));
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #120624;
+}
+
+.ov-intro-rib-logo > * {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.ov-intro-rib-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.ov-intro-rib-team {
+  font-size: clamp(11.5px, 0.85vw, 14px);
+  font-weight: 900;
+  color: #fff6db;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ov-intro-rib-owner {
+  font-size: clamp(10px, 0.72vw, 12px);
+  font-weight: 700;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.ov-intro-rib-code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+  flex-shrink: 0;
+}
+
+/* Enhanced Display.html Stage Intro Grid with Spotlight */
+.intro-stage-grid {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(290px, 0.85fr);
+  gap: clamp(16px, 2vw, 28px);
+  align-items: stretch;
+  min-height: 0;
+}
+
+.intro-stage-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 2vh, 24px);
+  min-width: 0;
+}
+
+.intro-stage-right {
+  display: flex;
+  min-height: clamp(290px, 44vh, 460px);
+  min-width: 0;
+}
+
+.intro-stage-spotlight {
+  width: 100%;
+  height: 100%;
+}
+
+body[data-fx-level="off"] .ov-intro-rib-track {
+  animation: none !important;
+}
+body[data-fx-level="off"] .intro-own-slide {
+  animation: none !important;
+}
+body[data-fx-level="off"] .intro-own-slide:first-child {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+@media (max-width: 1080px) {
+  .intro-stage-grid {
+    grid-template-columns: 1fr;
+  }
+  .intro-stage-right {
+    min-height: 300px;
+  }
+}

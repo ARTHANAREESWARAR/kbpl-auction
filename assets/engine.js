@@ -1150,6 +1150,187 @@
     `;
   }
 
+  function buildIntroOwnerCards(tStats, esc) {
+    return tStats.map((t, i) => {
+      const owners = getTeamOwners(t);
+      const isMulti = owners.length > 1;
+      const textCol = getContrastText(t.color);
+      const ownerDisplay = String(t.owner || owners.map((o) => o.name).filter(Boolean).join(" & ") || "Owner TBA").trim();
+      const roleLabel = isMulti ? "CO-OWNERS" : "TEAM OWNER";
+      const total = Math.max(1, tStats.length);
+      const delaySec = (i * 4).toFixed(2);
+      const durSec = (total * 4).toFixed(2);
+
+      let photoHTML = "";
+      if (!owners.length) {
+        photoHTML = `<div class="intro-own-photo-single own-photo-empty"><span class="own-initials">${initials(t.name)}</span></div>`;
+      } else if (isMulti) {
+        photoHTML = `
+          <div class="intro-own-photo-split">
+            ${owners.slice(0, 2).map((o) => {
+              const ini = initials(o.name || t.name);
+              const alt = esc(o.name || "Co-owner");
+              return o.photoUrl
+                ? `<div class="intro-own-split-cell"><img src="${o.photoUrl}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" /><span class="intro-own-split-tag">${esc(o.name)}</span></div>`
+                : `<div class="intro-own-split-cell own-photo-empty"><span class="own-initials">${ini}</span><span class="intro-own-split-tag">${esc(o.name)}</span></div>`;
+            }).join("")}
+          </div>
+        `;
+      } else {
+        const o = owners[0];
+        const ini = initials(o.name || t.name);
+        const alt = esc(o.name || "Owner");
+        photoHTML = o.photoUrl
+          ? `<div class="intro-own-photo-single"><img src="${o.photoUrl}" alt="${alt}" loading="eager" decoding="async" referrerpolicy="no-referrer" style="${ownerImgStyle(o)}" onerror="var p=this.parentNode;if(p){p.innerHTML='<span class=\\'own-initials\\'>${ini}</span>';}" /></div>`
+          : `<div class="intro-own-photo-single own-photo-empty"><span class="own-initials">${ini}</span></div>`;
+      }
+
+      return `
+        <div class="intro-own-slide" style="--tc:${t.color};--intro-dur:${durSec}s;--intro-off:${delaySec}s">
+          <div class="intro-own-media">
+            ${photoHTML}
+            <span class="intro-own-role">👑 ${roleLabel}</span>
+            <span class="intro-own-idx">${i + 1} / ${total}</span>
+            <div class="own-sheen"></div>
+          </div>
+          <div class="intro-own-foot">
+            <div class="intro-own-logo" style="border-color:${t.color};box-shadow:0 0 14px ${t.color}88">
+              ${renderTeamLogoHTML(t, "own-logo-inner", 0)}
+            </div>
+            <div class="intro-own-meta">
+              <div class="intro-own-name">${esc(ownerDisplay)}</div>
+              <div class="intro-own-team" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">${esc(t.name)}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderIntroOverlayHTML(state) {
+    const tStats = computeTeamStats(state);
+    const ev = state.event || {};
+    const rules = state.rules || {};
+    const leagueName = ev.leagueName || "KBPL";
+    const fullName = ev.fullName || "Kavindapadi Box Premier League";
+    const season = ev.season || "Season 1";
+    const month = ev.tournamentMonth || "";
+    const esc = (v) => String(v || "").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const prizeTotal = (state.prizePool || []).reduce((sum, pr) => {
+      const n = Number(String(pr.amount || "").replace(/[^0-9]/g, ""));
+      return sum + (Number.isFinite(n) ? n : 0);
+    }, 0);
+    const prizeLabel = prizeTotal > 0 ? `₹${prizeTotal.toLocaleString("en-IN")}` : "₹75,000";
+    const cupsCount = (state.prizePool || []).length || 4;
+    const prizeItems = (state.prizePool || []).slice(0, 4);
+    const cups = ["🏆", "🥈", "🥉", "🏅"];
+
+    const stats = [
+      { icon: "🏟️", value: String(tStats.length || 8), label: "Franchises" },
+      { icon: "🏏", value: String((state.players || []).length), label: "Players" },
+      { icon: "🏆", value: prizeLabel, label: `+ ${cupsCount} Cups` },
+      { icon: "💰", value: formatPts(rules.teamPurse || 100000), label: "Purse / Team" },
+      { icon: "👥", value: `${rules.maxSquad || 11}`, label: "Squad Size" },
+      { icon: "🎯", value: formatPts(rules.basePoints || 1000), label: "Base Points" },
+    ];
+
+    const ribbonItems = tStats.map((t) => {
+      const owners = getTeamOwners(t);
+      const ownerDisplay = String(t.owner || owners.map((o) => o.name).filter(Boolean).join(" & ") || "Owner TBA").trim();
+      return `
+        <div class="ov-intro-rib-card team-clickable" onclick="if(window.KBPL_openTeamSquad)KBPL_openTeamSquad('${t.id}')" style="--tc:${t.color}" title="${esc(t.name)} — ${esc(ownerDisplay)}">
+          <div class="ov-intro-rib-logo">${renderTeamLogoHTML(t, "", 0)}</div>
+          <div class="ov-intro-rib-info">
+            <div class="ov-intro-rib-team">${esc(t.name)}</div>
+            <div class="ov-intro-rib-owner">👑 ${esc(ownerDisplay)}</div>
+          </div>
+          <span class="ov-intro-rib-code" style="background:${t.color};color:${getContrastText(t.color)}">${esc(t.code)}</span>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="ov-intro-layout">
+        <div class="ov-intro-main">
+          <div class="ov-intro-left">
+            <div class="ov-intro-banner">
+              <img class="ov-intro-banner-logo" src="assets/kbpl-logo.jpg" alt="${esc(leagueName)}" />
+              <div class="ov-intro-banner-text">
+                <div class="ov-intro-kicker">
+                  <span class="intro-live-dot"></span>
+                  <span>${esc(leagueName)} ${esc(season)} · GRAND INTRODUCTION${month ? ` · ${esc(month)}` : ""}</span>
+                </div>
+                <div class="ov-intro-banner-title">${esc(fullName)}</div>
+              </div>
+              <div class="ov-intro-prize-pill">
+                <span class="ov-intro-prize-lbl">PRIZE POOL</span>
+                <span class="ov-intro-prize-val">${esc(prizeLabel)}</span>
+              </div>
+            </div>
+            <div class="ov-intro-cam-stage">
+              <div class="ov-cam-slot ov-intro-cam-slot" id="slotFeed">
+                <div class="ov-cam-tab">
+                  <span class="ov-cam-dot" style="background:#e53935;box-shadow:0 0 8px #e53935"></span>
+                  <span>Live Feed</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ov-intro-right">
+            <div class="ov-intro-spotlight-box">
+              <div class="ov-intro-box-head">
+                <span>👑 FRANCHISE &amp; OWNER SPOTLIGHT</span>
+                <span class="ov-intro-head-pill">${tStats.length} TEAMS</span>
+              </div>
+              <div class="intro-own-carousel">
+                ${buildIntroOwnerCards(tStats, esc)}
+              </div>
+            </div>
+            <div class="ov-intro-info-box">
+              <div class="ov-intro-box-head">
+                <span>⚡ AUCTION HIGHLIGHTS</span>
+                <span class="ov-intro-head-pill">16:9 HD</span>
+              </div>
+              <div class="ov-intro-stats-grid">
+                ${stats.map((s) => `
+                  <div class="ov-intro-stat">
+                    <span class="ov-intro-stat-ico">${s.icon}</span>
+                    <div class="ov-intro-stat-val tnum">${esc(s.value)}</div>
+                    <div class="ov-intro-stat-lbl">${esc(s.label)}</div>
+                  </div>
+                `).join("")}
+              </div>
+              <div class="ov-intro-prizes-row">
+                ${prizeItems.map((pr, idx) => `
+                  <div class="ov-intro-pz-chip">
+                    <span>${cups[idx] || "🏆"}</span>
+                    <strong>${esc(pr.amount)}</strong>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ov-intro-ribbon">
+          <div class="ov-intro-rib-label">
+            <span>🏏</span>
+            <div>
+              <strong>${tStats.length} TEAMS</strong>
+              <small>&amp; OWNERS</small>
+            </div>
+          </div>
+          <div class="ov-intro-rib-viewport">
+            <div class="ov-intro-rib-track">
+              ${ribbonItems}
+              ${ribbonItems}
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderIntroHTML(state) {
     const tStats = computeTeamStats(state);
     const ev = state.event || {};
@@ -1179,32 +1360,47 @@
     return `
       <div class="intro-wrap">
         <div class="intro-bg-glow"></div>
-        <div class="intro-hero anim-up">
-          <div class="intro-logo-stage">
-            <div class="intro-logo-ring"></div>
-            <img class="intro-logo-img" src="assets/kbpl-logo.jpg" alt="${esc(leagueName)} Logo" />
-          </div>
-          <div class="intro-title-block">
-            <div class="intro-kicker">
-              <span class="intro-live-dot"></span>
-              <span>${esc(leagueName)} ${esc(season)} · Live Player Auction${month ? ` · ${esc(month)}` : ""}</span>
+        <div class="intro-stage-grid">
+          <div class="intro-stage-left anim-up">
+            <div class="intro-hero">
+              <div class="intro-logo-stage">
+                <div class="intro-logo-ring"></div>
+                <img class="intro-logo-img" src="assets/kbpl-logo.jpg" alt="${esc(leagueName)} Logo" />
+              </div>
+              <div class="intro-title-block">
+                <div class="intro-kicker">
+                  <span class="intro-live-dot"></span>
+                  <span>${esc(leagueName)} ${esc(season)} · Live Player Auction${month ? ` · ${esc(month)}` : ""}</span>
+                </div>
+                <h1 class="intro-main-title">${esc(fullName)}</h1>
+                <p class="intro-subtitle">Welcome to the grand auction stage — ${tStats.length || 8} franchises, ${(state.players || []).length} players, one championship trophy.</p>
+              </div>
             </div>
-            <h1 class="intro-main-title">${esc(fullName)}</h1>
-            <p class="intro-subtitle">Welcome to the grand auction stage — ${tStats.length || 8} franchises, ${(state.players || []).length} players, one championship trophy.</p>
-          </div>
-        </div>
-        <div class="intro-stats-grid anim-up">
-          ${stats
-            .map(
-              (s, i) => `
-            <div class="intro-stat-card" style="--intro-delay:${(i * 60)}ms">
-              <div class="intro-stat-icon">${s.icon}</div>
-              <div class="intro-stat-val tnum">${esc(s.value)}</div>
-              <div class="intro-stat-lbl">${esc(s.label)}</div>
+            <div class="intro-stats-grid">
+              ${stats
+                .map(
+                  (s, i) => `
+                <div class="intro-stat-card" style="--intro-delay:${(i * 60)}ms">
+                  <div class="intro-stat-icon">${s.icon}</div>
+                  <div class="intro-stat-val tnum">${esc(s.value)}</div>
+                  <div class="intro-stat-lbl">${esc(s.label)}</div>
+                </div>
+              `
+                )
+                .join("")}
             </div>
-          `
-            )
-            .join("")}
+          </div>
+          <div class="intro-stage-right anim-up">
+            <div class="ov-intro-spotlight-box intro-stage-spotlight">
+              <div class="ov-intro-box-head">
+                <span>👑 FRANCHISE &amp; OWNER SPOTLIGHT</span>
+                <span class="ov-intro-head-pill">${tStats.length} TEAMS</span>
+              </div>
+              <div class="intro-own-carousel">
+                ${buildIntroOwnerCards(tStats, esc)}
+              </div>
+            </div>
+          </div>
         </div>
         <div class="intro-teams-strip anim-up">
           ${tStats
@@ -1540,6 +1736,7 @@
     renderTopBuysHTML,
     renderTeamOwnersHTML,
     renderIntroHTML,
+    renderIntroOverlayHTML,
     parseCSV,
     exportSquadsCSV,
     subscribe,
