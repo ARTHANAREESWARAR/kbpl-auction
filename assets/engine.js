@@ -1221,30 +1221,34 @@
         <div class="intro-own-slide intro-fran-slide" style="--tc:${t.color};--intro-dur:${durSec}s;--intro-off:${delaySec}s">
           <div class="intro-fran-stage">
             <div class="intro-fran-glow"></div>
-            <span class="intro-own-role">🏟️ FRANCHISE #${i + 1}</span>
-            <span class="intro-own-idx">${i + 1} / ${total}</span>
             <div class="intro-fran-logo-wrap">
               <div class="intro-fran-ring"></div>
-              <div class="intro-fran-logo" style="border-color:${t.color};box-shadow:0 0 28px ${t.color}99,0 14px 32px rgba(0,0,0,0.65)">
+              <div class="intro-fran-logo" style="border-color:${t.color};box-shadow:0 0 26px ${t.color}99,0 12px 28px rgba(0,0,0,0.65)">
                 ${renderTeamLogoHTML(t, "own-logo-inner", 0)}
               </div>
             </div>
-            <div class="intro-fran-name">${esc(t.name)}</div>
-            <div class="intro-fran-code-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
-              ${esc(t.code)} · SEASON 1 FRANCHISE
-            </div>
-            <div class="intro-fran-stats">
-              <div class="intro-fran-pill">
-                <small>PURSE</small>
-                <strong>${formatPts(t.remaining)}</strong>
+            <div class="intro-fran-info">
+              <div class="intro-fran-badges">
+                <span class="intro-fran-chip">🏟️ FRANCHISE #${i + 1}</span>
+                <span class="intro-fran-chip is-count">${i + 1} / ${total}</span>
               </div>
-              <div class="intro-fran-pill">
-                <small>SQUAD</small>
-                <strong>${t.squadCount} / ${maxSq}</strong>
+              <div class="intro-fran-name">${esc(t.name)}</div>
+              <div class="intro-fran-code-bar" style="background:linear-gradient(90deg,${t.color},${t.color}dd);color:${textCol}">
+                ${esc(t.code)} · SEASON 1 FRANCHISE
               </div>
-              <div class="intro-fran-pill">
-                <small>BASE BID</small>
-                <strong>${formatPts(rules.basePoints || 1000)}</strong>
+              <div class="intro-fran-stats">
+                <div class="intro-fran-pill">
+                  <small>PURSE</small>
+                  <strong>${formatPts(t.remaining)}</strong>
+                </div>
+                <div class="intro-fran-pill">
+                  <small>SQUAD</small>
+                  <strong>${t.squadCount} / ${maxSq}</strong>
+                </div>
+                <div class="intro-fran-pill">
+                  <small>BASE BID</small>
+                  <strong>${formatPts(rules.basePoints || 1000)}</strong>
+                </div>
               </div>
             </div>
             <div class="own-sheen"></div>
